@@ -1,0 +1,92 @@
+@startuml architecture
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 11
+skinparam roundCorner 8
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+    BackgroundColor #F8FAFC
+    BorderColor #64748B
+    BorderThickness 1.2
+    FontColor #0F172A
+}
+
+skinparam arrow {
+    Color #475569
+    FontColor #0F172A
+    FontSize 10
+    Thickness 1.2
+}
+
+' ==========================================
+' 1. MULTI-SOURCE INPUTS
+' ==========================================
+package "1. Multi-Source Inputs" as P_Inputs #F8FAFC {
+    rectangle "<b>Target Tourism Series</b>\n---\n• Panel: Y_{t-L+1:t}\n• Dual targets: Arrivals Y^arr & Stays Y^nig\n• Lookback: L = 24m (Monthly) / 4y (Annual)" as In_Targets #E0F2FE
+    rectangle "<b>Future Calendar Features</b>\n---\n• Deterministic: x^fut_{t+1:t+H}\n• Holidays, weekends, bridge days, events\n• Horizon: H = 12m (Monthly) / 1y (Annual)" as In_Calendar #E0F2FE
+    rectangle "<b>Past Exogenous Indicators</b>\n---\n• Macro series: X^past_{t-L+1:t}\n• HICP inflation, health stringency,\n  GDP, unemployment, exchange rates\n• (Prefix-only window, causal)" as In_Macro #E0F2FE
+}
+
+' ==========================================
+' 2. HMM REGIME CONDITIONING
+' ==========================================
+package "2. Causal Regime Detection" as P_HMM #FDF2F8 {
+    rectangle "<b>Gaussian HMM Conditioning</b>\n---\n• K = 3 states (Tranquil, Shock, Recovery)\n• Standardized training macro: u_t^(o)\n• Causal forward filter: s_o = argmax alpha(k)\n• Regime embedding: e_r = E_{s_o, :} in R^8" as Node_HMM #FCE7F3
+}
+
+' ==========================================
+' 3. REGIME-AWARE TEMPORAL CORE
+' ==========================================
+package "3. Regime-Aware Temporal Core (RA-Exo-DLinear)" as P_Temp #FFFBEB {
+    rectangle "<b>Linear Trend-Seasonal Decomposition</b>\n---\n• X_trend = AvgPool(X, K_ma=13)\n• X_seas = X - X_trend\n• Boundary replication padding: (K_ma-1)/2 = 6 steps\n• Initialized to persistence W_T & lag-12 W_S" as Node_Decomp #FEF3C7
+
+    rectangle "<b>Soft-MoE Trend Engine</b>\n---\n• Router: p = Softmax(W_r * e_r + b_r)\n• Shock gate: g_r = sigmoid(w_g^T * e_r - 3.0)\n• Dynamic trend: f_trend = (1-g_r)*z^(0) + g_r*sum(p_j*z^(j))\n• Anchored prior g_r ≈ 0.047 during calm" as Node_MoE #FEF3C7
+
+    rectangle "<b>Orthogonal Exogenous Modulations</b>\n---\n• Future calendar: δ_fut = α_F * tanh(W_F * x^fut + b_F)\n• Past macro window: δ_past = α_P * tanh(W_P * vec(X^past) + b_P)\n• Baseline-scaled temporal forecast:\n  Y_temporal = ReLU(f_trend + W_S * X_seas + S_base * δ)" as Node_Exo #FEF3C7
+}
+
+' ==========================================
+' 4. CROSS-COUNTRY SPATIAL FACTORIZATION
+' ==========================================
+package "4. Cross-Country Spatial Factorization (TRMF)" as P_Spatial #EEF2FF {
+    rectangle "<b>TRMF Factorization</b>\n---\n• Latent factorization: Y ≈ W * X^T (Rank R=4)\n• AR temporal regularizer lags: {1, 2, 12}\n• Cross-country regional co-movements\n• Spatial projection: Y_spatial" as Node_TRMF #E0E7FF
+}
+
+' ==========================================
+' 5. FUSION, SAFEGUARD & UNCERTAINTY
+' ==========================================
+package "5. Fusion, Safeguard & Uncertainty" as P_Fusion #F5F3FF {
+    rectangle "<b>Calibrated Convex Shrinkage & Adaptive Fusion</b>\n---\n• Convex combination: Y_temporal = w_d*Y_dlin + w_e*Y_exo + w_c*Y_core\n• Adaptive blend: Y_fused = w_time * Y_temporal + (1 - w_time) * Y_spatial\n• Fallback: selects w_time = 1.0 if validation gain <= ε\n• Mitigates negative spatial transfer" as Node_Fusion #DDD6FE
+
+    rectangle "<b>Operational Consistency Safeguards (Π_C)</b>\n---\n• Training coupled loss: λ_cons * ||ReLU(Y^arr - Y^nig) / S_base||^2\n• Inference safety floor projection:\n  Π_C(Y^arr, Y^nig) = (Y^arr, max(Y^nig, Y^arr * 1.0))\n• Enforces adopted accounting floor (LOS >= 1.0)\n• Output projected point forecast: Y*" as Node_Projection #D1FAE5
+
+    rectangle "<b>Empirical Residual-Based Calibration</b>\n---\n• Absolute residuals on calibration fold (shared with weights): s_{i,k} = |y_{i,k} - Y*_{i,k}|\n• Order-statistic quantile: Q_{1-α}\n• Empirical prediction intervals (nominal 1-α = 90%):\n  I_{1-α} = [max(0, Y* - Q_{1-α}), Y* + Q_{1-α}]\n• Descriptive empirical coverage across regimes" as Node_Conformal #A7F3D0
+
+    rectangle "<b>Final Outputs</b>\n---\n• Projected Point Forecasts: Y* (LOS >= 1.0)\n• Empirical Prediction Intervals: I_{1-α}" as Node_Outputs #EFF6FF
+}
+
+' ==========================================
+' CONNECTIONS & DATA FLOW
+' ==========================================
+In_Macro -down-> Node_HMM : "Macro signals u_t^(o)"
+In_Targets -right-> Node_Decomp : "Panel series Y"
+In_Calendar -right-> Node_Exo : "Calendar x^fut"
+In_Macro -right-> Node_Exo : "Macro X^past"
+In_Targets -down-> Node_TRMF : "Cross-country panel"
+
+Node_Decomp -down-> Node_MoE : "Trend X_trend"
+Node_HMM -right-> Node_MoE : "Regime embedding e_r"
+Node_MoE -down-> Node_Exo : "Trend f_trend"
+
+Node_Exo -right-> Node_Fusion : "Temporal Y_temporal"
+Node_TRMF -right-> Node_Fusion : "Spatial Y_spatial"
+
+Node_Fusion -down-> Node_Projection : "Fused forecast Y_fused"
+Node_Projection -down-> Node_Conformal : "Coherent forecast Y*"
+Node_Conformal -down-> Node_Outputs : "Point & Interval Forecasts"
+
+@enduml

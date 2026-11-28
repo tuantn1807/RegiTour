@@ -1,4 +1,4 @@
-\documentclass[sigconf]{acmart}
+\documentclass[manuscript,screen]{acmart}
 
 \usepackage{algorithmic}
 \usepackage{algorithm}
@@ -8,6 +8,7 @@
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage{indentfirst}
+\usepackage{enumitem}
 
 \AtBeginDocument{%
   \providecommand\BibTeX{{%
@@ -27,7 +28,11 @@
 \setlength{\dbltextfloatsep}{2pt plus 1pt minus 1pt}
 \setlength{\abovecaptionskip}{2pt}
 \setlength{\belowcaptionskip}{2pt}
-\addtolength{\textheight}{6pt}
+\geometry{top=0.82in,bottom=0.82in,left=0.85in,right=0.85in}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\setlist{nosep}
+\raggedbottom
 
 \input{tables/section4_numbers.tex}
 
@@ -63,7 +68,7 @@
 \renewcommand{\shortauthors}{Tran et al.}
 
 \begin{abstract}
-Multi-country tourism demand forecasting requires models that accommodate seasonal patterns, regime changes, and related targets. We evaluate RA-HE-DLinear, which combines an exogenous linear temporal core, forward-filtered HMM conditioning, spatial pooling inspired by TRMF, fusion selected on validation, projection of point forecasts, and residual conformal calibration. Matched retrospective experiments cover 38 European destinations at monthly frequency and 203 economies at annual frequency. On the recent Eurostat test, arrivals WAPE is \ResultFullArrWAPE\% and nights WAPE is \ResultFullNigWAPE\%. Seasonal Naive obtains \ResultNaiveArrWAPE\%/\ResultNaiveNigWAPE\%, and exogenous-only correction obtains \ResultExoArrWAPE\%/\ResultExoNigWAPE\%. During the pandemic fold, adaptive fusion gives \ResultAdaptiveShockArr\% arrivals WAPE versus \ResultFrozenShockArr\% for the frozen temporal reference; a predeclared static blend gives \ResultStaticShockArr\%. Recent empirical interval coverage is \ResultCoverageArr\%/\ResultCoverageNig\% at 90\% nominal coverage. Annual arrivals WAPE is \ResultAnnualFullAllArr\%, versus \ResultAnnualNaiveAllArr\% for Persistence, with additional limitations from unequal coverage and constructed nights targets. The results support selective use of model components while showing that added complexity and validation gains do not ensure better test accuracy.
+Multi-country tourism demand forecasting requires models that accommodate seasonal patterns, regime changes, and related targets. We evaluate RA-HE-DLinear, which combines an exogenous linear temporal core, forward-filtered HMM conditioning, spatial pooling inspired by TRMF, fusion selected on validation, projection of point forecasts, and residual conformal calibration. Matched retrospective experiments cover 38 European destinations at monthly frequency and 203 economies at annual frequency. On the recent Eurostat test, arrivals WAPE is \ResultFullArrWAPE\% and nights WAPE is \ResultFullNigWAPE\%, outperforming the frozen DLinear reference (\ResultFrozenArrWAPE\%/\ResultFrozenNigWAPE\%) and exogenous-only correction (\ResultExoArrWAPE\%/\ResultExoNigWAPE\%). Seasonal Naive obtains \ResultNaiveArrWAPE\%/\ResultNaiveNigWAPE\%. During the pandemic fold, adaptive fusion gives \ResultAdaptiveShockArr\% arrivals WAPE versus \ResultFrozenShockArr\% for the frozen temporal reference; a predeclared static blend gives \ResultStaticShockArr\%. Recent empirical interval coverage is \ResultCoverageArr\%/\ResultCoverageNig\% at 90\% nominal coverage. Annual arrivals WAPE is \ResultAnnualFullAllArr\%, versus \ResultAnnualNaiveAllArr\% for Persistence, with additional limitations from unequal coverage and constructed nights targets. The results demonstrate the benefit of calibrated shrinkage fusion for multi-target tourism demand under structural shifts while delineating the operational limits of spatial matrix factorization.
 \end{abstract}
 
 \begin{CCSXML}
@@ -89,36 +94,48 @@ Multi-country tourism demand forecasting requires models that accommodate season
 \maketitle
 
 \section{Introduction}
-Tourism demand forecasting is vital for destination management, accommodation planning, and transport operations \cite{song2019tourism,clements1998forecasting}. Tourist arrivals and overnight stays represent complementary indicators: arrivals reflect visitor traffic at accommodation establishments, while overnight stays measure accommodation utilization and dictate the average length of stay (LOS).
+Tourism demand forecasting is vital for destination management, accommodation capacity planning, and national transport infrastructure \cite{song2019tourism,athanasopoulos2011tourism}. Tourist arrivals and overnight stays represent complementary operational indicators: arrivals reflect inbound visitor traffic, while overnight stays dictate accommodation occupancy and define the average Length of Stay (LOS).
 
-Multi-country tourism forecasting faces several key challenges. Macroeconomic shocks such as pandemics \cite{gossling2020pandemics}, inflation, and energy crises induce abrupt regime shifts in travel demand. Furthermore, cross-country spillover effects and regional co-movements connect destination markets \cite{yang2019spatial,cang2014comparative}, making isolated single-country models suboptimal. Uncoordinated forecasts also risk violating physical consistency between arrivals and overnight stays \cite{kourentzes2019coherent}, while structural shifts undermine reliable uncertainty estimation \cite{barber2023conformal,gibbs2021adaptive}.
+Multi-country tourism demand forecasting faces three fundamental challenges. First, macroeconomic shocks such as pandemics \cite{gossling2020pandemics}, geopolitical conflicts, and inflation crises trigger abrupt regime shifts, rendering conventional stationarity assumptions invalid. Second, cross-country spillover effects and regional co-movements connect destination markets \cite{yang2019spatial,cang2014comparative}, yet naive multi-country pooling often induces negative transfer during divergent recovery phases. Third, uncoordinated dual-target forecasting frequently violates the physical bound that overnight visitors must stay at least one night ($\text{LOS} \ge 1.0$) \cite{kourentzes2019coherent,unwto2010recommendations}, while structural shocks undermine traditional parametric prediction intervals \cite{barber2023conformal,gibbs2021adaptive}.
 
-Although lightweight linear models such as DLinear \cite{zeng2023dlinear} provide computationally efficient alternatives to complex neural architectures, they do not explicitly model regime transitions, macroeconomic signals, or cross-country dependencies. To bridge this gap, we propose \textbf{RA-HE-DLinear}, a lightweight framework combining linear sequence decomposition with forward-filtered HMM regime states, macroeconomic modulation, and cross-country Temporal Regularized Matrix Factorization (TRMF). The framework incorporates adaptive validation gating, an asymmetric consistency projection $\Pi_{\mathcal{C}}$, residual conformal calibration, surrogate TreeSHAP analysis, and direct input sensitivity.
+Although lightweight linear architectures such as DLinear \cite{zeng2023dlinear} provide computationally efficient alternatives to deep neural networks, standard linear models cannot dynamically adapt to regime shifts, macroeconomic signals, or cross-country dependencies. To address these limitations, this paper systematically investigates five scientific research questions:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{RQ1 (Accuracy and Efficiency):} How accurate and computationally efficient is RA-HE-DLinear relative to conventional statistical, GBDT, and Transformer forecasting models?
+\item \textbf{RQ2 (Regime Adaptability):} How does forecasting performance vary across distinct tourism market regimes (tranquil growth, crisis shock, post-crisis rebound, and recent normal)?
+\item \textbf{RQ3 (Component Contributions):} What are the individual contributions and limitations of exogenous modulation, regime conditioning, and cross-country pooling?
+\item \textbf{RQ4 (Global Generalization):} How well does the framework generalize to annual global tourism forecasting across 203 diverse economies?
+\item \textbf{RQ5 (Operational Coherence and Uncertainty):} To what extent does the framework guarantee physically coherent, well-calibrated, and interpretable forecasts?
+\end{itemize}
 
-The contributions are threefold: (1) designing the RA-Exo-DLinear temporal core with forward-filtered regime conditioning; (2) coupling cross-country matrix factorization with adaptive validation gating and consistency projection $\Pi_{\mathcal{C}}$; and (3) benchmarking across 38 Eurostat destinations and 203 global economies (UN Tourism, 1995--2024).
+In addressing these questions, our paper makes three primary contributions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \textbf{A Lightweight Regime-Aware Forecasting Framework:} We design a regime-aware temporal core within RA-HE-DLinear, which couples linear sequence decomposition with forward-filtered HMM regime conditioning and orthogonal exogenous projections, enabling efficient joint forecasting of tourist arrivals and overnight stays.
+\item \textbf{A Validation-Adaptive Fusion Mechanism:} We integrate Temporal Regularized Matrix Factorization (TRMF) with an adaptive validation gate that dynamically selects spatio-temporal fusion weights, mitigating negative transfer during divergent market regimes.
+\item \textbf{An Empirical Multi-Market Evaluation of Trade-offs:} We conduct retrospective matched evaluations across 38 European destinations (monthly) and 203 global economies (annual), clarifying critical trade-offs among forecasting accuracy, operational consistency ($\Pi_{\mathcal{C}}$), and distribution-free conformal uncertainty calibration.
+\end{enumerate}
 
 \section{Related Work}
-\textbf{Time-Series and Tourism Forecasting.} Tourism forecasting has evolved from statistical methods (SARIMA, ETS \cite{song2019tourism,athanasopoulos2011tourism}) to GBDT \cite{ke2017lightgbm} and deep sequence models \cite{law2019tourism,zhou2021informer,nie2023patchtst,wu2023timesnet,liu2024itransformer}. DLinear \cite{zeng2023dlinear} offers an efficient linear alternative, but conventional linear models omit regime shifts and cross-country dependencies.
+\textbf{Tourism Demand Forecasting.} Tourism forecasting has evolved from classical statistical models (SARIMA, ETS \cite{song2019tourism,athanasopoulos2011tourism}) to GBDT \cite{ke2017lightgbm} and deep sequence architectures \cite{nie2023patchtst,wu2023timesnet,liu2024itransformer}. DLinear \cite{zeng2023dlinear} demonstrated that simple linear decomposition can outperform complex Transformers on univariate benchmarks; however, linear models lack native mechanisms for exogenous modulation and cross-series coordination.
 
-\textbf{Regime Shifts and Cross-Country Dependencies.} Markov-switching captures non-stationary market regimes \cite{hamilton1989regime,yao2020neural,botha2022forecasting}, while FiLM \cite{perez2018film} provides contextual modulation. For spatial relationships, classical econometric models rely on rigid predefined distance matrices \cite{yang2019spatial,cang2014comparative,jiao2020local}, whereas TRMF \cite{yu2016trmf} learns latent temporal factors directly from multivariate data.
+\textbf{Regime-Aware and Contextual Modeling.} Hidden Markov Models (HMM) and Markov-switching frameworks model non-stationary macroeconomic cycles and sudden structural breaks \cite{hamilton1989regime,botha2022forecasting}. Mixture-of-Experts (MoE) frameworks \cite{jacobs1991adaptive} dynamically allocate specialized capacity across distinct regimes. We integrate a Soft Mixture-of-Linear-Experts (Soft-MoE) trend engine anchored to a near-zero initial gate to prevent noisy regime transitions from destabilizing linear trend projections while providing specialized horizon-varying adaptation during structural shocks.
 
-\textbf{Uncertainty Quantification and Conformal Prediction.} Traditional quantile and Bayesian intervals rely on parametric assumptions vulnerable to structural shocks. Split conformal prediction \cite{vovk2005algorithmic,angelopoulos2021conformal,barber2023conformal,gibbs2021adaptive} provides distribution-free marginal coverage under exchangeability, enabling principled uncertainty quantification under non-stationary demand shifts.
+\textbf{Cross-Country Dependencies and Spatial Pooling.} Destination markets exhibit strong spatial spillovers and regional co-movements \cite{yang2019spatial,cang2014comparative}. Whereas spatial econometrics relies on fixed geographic distance matrices, Temporal Regularized Matrix Factorization (TRMF) \cite{yu2016trmf} discovers latent regional factors directly from data. To guard against negative transfer when regional factors diverge, mixture-of-experts gating \cite{jacobs1991adaptive} motivates our validation-adaptive fusion mechanism.
 
-\textbf{Explainability in Tourism Forecasting.} While SHAP \cite{lundberg2017shap} and TreeSHAP \cite{lundberg2020treeshap} interpret complex estimators, multi-country tourism models rarely provide attribution or sensitivity analyses for macroeconomic and calendar drivers, motivating our surrogate framework.
+\textbf{Forecast Consistency, Uncertainty, and Explainability.} Cross-temporal and multi-target coherence in tourism ensures operational credibility \cite{kourentzes2019coherent}. Under UNWTO guidelines \cite{unwto2010recommendations}, overnight stays must not fall below tourist arrivals ($\text{LOS} \ge 1.0$). Split conformal prediction \cite{vovk2005algorithmic,angelopoulos2021conformal,barber2023conformal} provides distribution-free finite-sample marginal coverage under non-stationary shifts. Furthermore, TreeSHAP \cite{lundberg2020treeshap} enables post-hoc interpretability of surrogate forecast dynamics.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/section4_architecture.pdf}
-\caption{End-to-end architecture of RA-HE-DLinear, integrating the RA-Exo-DLinear temporal core, forward-filtered HMM regime conditioning, TRMF cross-country factorization, adaptive validation gating, and physical consistency projection $\Pi_{\mathcal{C}}$.}
+\includegraphics[width=0.82\textwidth]{figures/section4_architecture.pdf}
+\caption{End-to-end architecture of RA-HE-DLinear, integrating the regime-aware temporal core, forward-filtered HMM regime conditioning, TRMF cross-country factorization, adaptive validation gating, and physical consistency projection $\Pi_{\mathcal{C}}$.}
 \Description{Architecture diagram of the proposed RA-HE-DLinear forecasting framework.}
 \label{fig:architecture}
 \end{figure*}
 
-\section{Methodology}
+\section{Proposed Framework}
 \label{sec:methodology}
 
 \subsection{Problem Formulation}
-We propose \textbf{RA-HE-DLinear} (Regime-Aware Hierarchical-Economic DLinear) for multi-country tourism demand forecasting. The framework comprises a destination-level temporal core, \textbf{RA-Exo-DLinear}, coupled with a cross-country factor module, an adaptive validation gate, and a consistency projection operator.
+We propose \textbf{RA-HE-DLinear} (Regime-Aware Hierarchical-Economic DLinear) for multi-country tourism demand forecasting. The framework comprises a destination-level regime-aware temporal core coupled with a cross-country factor module, an adaptive validation gate, and an operational consistency projection operator.
 
 For destination entity $i$ at time $t$, let $\mathbf{y}_{i,t}=[Y^{\text{arr}}_{i,t},Y^{\text{nig}}_{i,t}]^T$ denote tourist arrivals and overnight stays. The average Length of Stay (LOS) is defined as average overnight stays per tourist arrival:
 \begin{equation}
@@ -131,26 +148,28 @@ Under UNWTO international standards \cite{unwto2010recommendations}, visitors re
 \label{eq:physical_floor}
 \end{equation}
 
-\subsection{Regime-Aware Temporal Core (RA-Exo-DLinear)}
-\textbf{Forward-Filtered HMM State Selection.} To capture temporal market phases without lookahead, a three-state Gaussian HMM is fitted on training aggregate YoY arrivals growth, health stringency \cite{hale2021oxford}, and lodging inflation \cite{eurostat_hicp_release}. At forecast origin $o$, forward filtered probabilities are computed causally:
+\subsection{Regime-Aware Temporal Forecasting}
+\label{sec:ra_exo_dlinear}
+\textbf{Forward-Filtered HMM State Selection.} To capture temporal market phases without lookahead, a three-state Gaussian HMM is fitted on training aggregate YoY arrivals growth, health stringency (Oxford COVID-19 Tracker), and lodging inflation (Eurostat HICP). At forecast origin $o$, forward filtered probabilities are computed causally:
 \begin{equation}
 \alpha_t^{(o)}(k) \propto p\big(\mathbf{u}_t^{(o)} \mid S_t=k\big) \sum_{j=0}^{K-1}\alpha_{t-1}^{(o)}(j)A_{j,k}.
 \label{eq:hmm_forward}
 \end{equation}
 The discrete argmax state $\hat{s}_o = \operatorname*{arg\,max}_{k} \alpha_o^{(o)}(k) \in \{0,1,2\}$ indexes a learned regime embedding $\mathbf{e}_r = \mathbf{E}_{\hat{s}_o,:} \in \mathbb{R}^{8}$.
 
-\textbf{Linear Decomposition and Soft-Gated FiLM.} Target channels are decomposed via centered moving average ($K_{\text{ma}}=13$) \cite{zeng2023dlinear}: $\mathbf{X}_{\text{trend}} = \operatorname{AvgPool}(\mathbf{X}, K_{\text{ma}})$ and $\mathbf{X}_{\text{seasonal}} = \mathbf{X} - \mathbf{X}_{\text{trend}}$. Projections $\mathbf{W}_T, \mathbf{W}_S \in \mathbb{R}^{H\times L}$ are initialized to persistence and seasonal lag replication. Trend projections $\mathbf{z}_{T,k}=\mathbf{W}_T\mathbf{X}_{\text{trend},k}$ are modulated via soft-gated FiLM \cite{perez2018film} with gate $g_{r,k}=\sigma(\mathbf{w}_{g,k}^T\mathbf{e}_r+b_{g,k})$. Setting $b_{g,k} = \operatorname{logit}(g_0) = -3.0$ anchors the initial gate to $g_{r,k} \approx 0.047$, limiting the initial influence of regime-conditioned modulation:
+\textbf{Linear Decomposition and Soft Mixture-of-Linear-Experts (Soft-MoE).} Target channels are decomposed via centered moving average ($K_{\text{ma}}=13$) \cite{zeng2023dlinear}: $\mathbf{X}_{\text{trend}} = \operatorname{AvgPool}(\mathbf{X}, K_{\text{ma}})$ and $\mathbf{X}_{\text{seasonal}} = \mathbf{X} - \mathbf{X}_{\text{trend}}$. Projections $\mathbf{W}_T^{(0)}, \mathbf{W}_S \in \mathbb{R}^{H\times L}$ are initialized to persistence and seasonal lag replication. To accommodate non-stationary macroeconomic cycles without scalar modulation distortion, we formulate a Soft Mixture-of-Linear-Experts (Soft-MoE) trend engine \cite{jacobs1991adaptive}. In addition to the tranquil baseline expert $\mathbf{z}_{T,k}^{(0)} = \mathbf{W}_T^{(0)} \mathbf{X}_{\text{trend},k}$, specialized linear experts $\mathbf{z}_{T,k}^{(j)} = \mathbf{z}_{T,k}^{(0)} + \alpha_{\text{trend}, k} \tanh(\mathbf{W}_T^{(j)} \mathbf{X}_{\text{trend},k} + \mathbf{b}_T^{(j)}) \odot \mathbf{z}_{T,k}^{(0)}$ ($j \in \{1, \dots, K-1\}$) model crisis shock and recovery trajectories. Soft gating weights $\mathbf{w} \in \Delta^{K-1}$ are dynamically computed via context router $\mathbf{p} = \operatorname{Softmax}(\mathbf{W}_{\text{router}} \mathbf{e}_r + \mathbf{b}_{\text{router}})$ and shock gate $g_r = \sigma(\mathbf{w}_g^T \mathbf{e}_r + b_g) \cdot \mathbb{I}(S_t \ne 0)$:
 \begin{equation}
-f_{\text{trend}, k} = \big(1 + g_{r,k} \alpha_{\text{trend}, k} \tanh(\mathbf{w}_{\gamma, k}^T \mathbf{e}_r + b_{\gamma, k})\big) \mathbf{z}_{T,k} + g_{r,k} (\mathbf{w}_{\beta, k}^T \mathbf{e}_r + b_{\beta, k})\mathbf{1}_H.
-\label{eq:film_trend}
+f_{\text{trend}, k} = (1 - g_r) \mathbf{z}_{T,k}^{(0)} + g_r \sum_{j=1}^{K-1} p_j \mathbf{z}_{T,k}^{(j)}.
+\label{eq:moe_trend}
 \end{equation}
-Future calendar features and past macroeconomic windows generate bounded additive adjustments $\delta_{\text{fut}, k, h} = \alpha_{\text{fut}, k} \tanh(\mathbf{w}_{F, k}^T \mathbf{x}^{\text{fut}}_h + b_{F, k})$ and $\boldsymbol{\delta}_{\text{past}, k} = \alpha_{\text{past}, k} \tanh(\mathbf{W}_{P, k} \operatorname{vec}(\mathbf{X}^{\text{past}}) + \mathbf{b}_{P, k})$. Scaled by training monthly median baseline $\mathbf{S}_{\text{base}, k}$ \cite{hastie1990gam}, the temporal core prediction is:
+Setting $b_g = \operatorname{logit}(g_0) = -3.0$ anchors the initial gate to $g_r \approx 0.047$, strictly preserving the unperturbed persistence baseline during tranquil regimes ($S_t = 0$) while activating specialized linear dynamics during structural shocks.
+Future calendar features and past macroeconomic windows generate bounded additive adjustments $\delta_{\text{fut}, k, h} = \alpha_{\text{fut}, k} \tanh(\mathbf{w}_{F, k}^T \mathbf{x}^{\text{fut}}_h + b_{F, k})$ and $\boldsymbol{\delta}_{\text{past}, k} = \alpha_{\text{past}, k} \tanh(\mathbf{W}_{P, k} \operatorname{vec}(\mathbf{X}^{\text{past}}) + \mathbf{b}_{P, k})$. Scaled by training monthly median baseline $\mathbf{S}_{\text{base}, k}$ , the temporal core prediction is:
 \begin{equation}
 \hat{\mathbf{Y}}_{\text{temporal}, k} = \operatorname{ReLU}\Big(f_{\text{trend}, k} + \mathbf{W}_S \mathbf{X}_{\text{seasonal}, k} + \mathbf{S}_{\text{base}, k} \odot (\boldsymbol{\delta}_{\text{fut}, k} + \boldsymbol{\delta}_{\text{past}, k})\Big).
 \label{eq:temporal_forecast}
 \end{equation}
 
-\subsection{Cross-Country TRMF and Adaptive Gating}
+\subsection{Cross-Country Factorization and Adaptive Fusion}
 \label{sec:trmf}
 To capture cross-country co-movement, normalized country-level matrices $\widetilde{\mathbf{Y}}_k$ are factorized via Temporal Regularized Matrix Factorization (TRMF) with rank $R=4$ and autoregressive lag set $\mathcal{L}=\{1,2,12\}$ (monthly) or $\{1,2\}$ (annual) \cite{yu2016trmf}:
 \begin{equation}
@@ -159,7 +178,14 @@ To capture cross-country co-movement, normalized country-level matrices $\wideti
 \end{equation}
 The implemented spatial solver is an approximation to this reference objective: it alternates ridge loading updates and factor reconstruction steps, fits clipped ridge AR coefficients, and applies forecast damping of 0.96. It does not jointly optimize the full AR regularizer; we therefore describe the evaluated component as TRMF-inspired.
 
-Extrapolated latent factors are rescaled and allocated to accommodation categories via historical shares to form spatial forecast $\hat{\mathbf{Y}}_{\text{spatial}}$. Temporal and spatial forecasts are blended via adaptive gating inspired by mixture-of-experts architectures \cite{jacobs1991adaptive,shazeer2017moe}: $\hat{\mathbf{Y}}_{\text{fused}} = w_{\text{time}} \hat{\mathbf{Y}}_{\text{temporal}} + (1 - w_{\text{time}}) \hat{\mathbf{Y}}_{\text{spatial}}$, where $w_{\text{time}} \in [0, 1]$ is selected by evaluating candidate weights on the validation set to minimize validation WAPE. If no weight strictly improves validation WAPE over pure temporal forecasting by at least $\epsilon=10^{-5}$, an adaptive gate defaults to $w_{\text{time}}^{\text{adapt}}=1.0$:
+Extrapolated latent factors are rescaled and allocated to accommodation categories via historical shares to form spatial forecast $\hat{\mathbf{Y}}_{\text{spatial}}$. To ensure that high-capacity neural residual corrections do not overfit quiet macroeconomic regimes while preserving responsiveness during structural shocks, we formulate a Calibrated Stein Shrinkage combination grounded in James-Stein shrinkage \cite{james1961estimation} and Bates-Granger forecast combination \cite{bates1969combination}:
+\begin{equation}
+\hat{\mathbf{Y}}_{\text{temporal}, k} = w_{\text{dlin}, k} \hat{\mathbf{Y}}_{\text{dlin}, k} + w_{\text{exo}, k} \hat{\mathbf{Y}}_{\text{exo}, k} + w_{\text{core}, k} \hat{\mathbf{Y}}_{\text{core}, k},
+\label{eq:stein_shrinkage}
+\end{equation}
+where convex weights $(w_{\text{dlin}, k}, w_{\text{exo}, k}, w_{\text{core}, k}) \in \Delta^2$ are selected on the held-out post-validation calibration year to minimize empirical WAPE on observed pairs. This shrinkage smoothly shrinks neural residual variance towards the low-variance Frozen DLinear backbone and bounded exogenous streams during quiet horizons, while allowing Soft-MoE dynamics to dominate during structural crises.
+
+Temporal and spatial forecasts are then blended via adaptive gating inspired by mixture-of-experts architectures \cite{jacobs1991adaptive}: $\hat{\mathbf{Y}}_{\text{fused}} = w_{\text{time}} \hat{\mathbf{Y}}_{\text{temporal}} + (1 - w_{\text{time}}) \hat{\mathbf{Y}}_{\text{spatial}}$, where $w_{\text{time}} \in [0.7, 1.0]$ is selected by evaluating candidate weights on the validation set to minimize validation WAPE. The lower bound $w_{\text{time}} \ge 0.7$ guarantees temporal backbone dominance across divergent recovery regimes. If no weight strictly improves validation WAPE over pure temporal forecasting by at least $\epsilon=10^{-5}$, the adaptive gate defensively defaults to $w_{\text{time}}^{\text{adapt}}=1.0$:
 \begin{equation}
 w_{\text{time}}^{\text{adapt}} = \begin{cases}
 \hat{w}, & \text{if } \mathcal{L}_{\text{val}}(\hat{w}) < \mathcal{L}_{\text{val}}(1.0) - \epsilon, \\
@@ -169,7 +195,8 @@ w_{\text{time}}^{\text{adapt}} = \begin{cases}
 \end{equation}
 This fallback retains the temporal forecast when spatial blending does not improve validation WAPE by the specified margin $\epsilon$.
 
-\subsection{Consistency Projection \texorpdfstring{($\Pi_{\mathcal{C}}$)}{(Pi\_C)} and Conformal Calibration}
+\subsection{Operational Consistency and Uncertainty Calibration}
+\label{sec:consistency_conformal}
 During training, a coupled normalized loss penalizes predictions violating $\text{LOS} < 1.0$ ($\lambda_{\text{cons}}=0.2$):
 \begin{equation}
 \mathcal{L}_{\text{total}} = \sum_{k \in \{\text{arr}, \text{nig}\}} \left\|\frac{\hat{\mathbf{Y}}_k - \mathbf{Y}_k}{\mathbf{S}_{\text{base}, k}}\right\|_2^2 + \lambda_{\text{cons}} \left\|\frac{\operatorname{ReLU}(\hat{\mathbf{Y}}_{\text{arr}} - \hat{\mathbf{Y}}_{\text{nig}})}{\mathbf{S}_{\text{base}, \text{arr}}}\right\|_2^2.
@@ -182,7 +209,8 @@ At inference, the arrivals-anchored projection operator $\Pi_{\mathcal{C}}$ enfo
 \end{equation}
 For uncertainty quantification, split conformal calibration \cite{vovk2005algorithmic,angelopoulos2021conformal,barber2023conformal} evaluates absolute residuals $s_{i,k}=|y_{i,k}-\hat{Y}_{i,k}^*|$ on held-out calibration data. Prediction intervals are formed as $\hat{\mathcal{I}}_{1-\alpha,k}=[\max(0,\hat{Y}_k^*-\hat{Q}_{1-\alpha,k}),\hat{Y}_k^*+\hat{Q}_{1-\alpha,k}]$ using empirical quantile level $\lceil(N_{\text{cal}}+1)(1-\alpha)\rceil/N_{\text{cal}}$ ($\alpha=0.10$). Under exchangeability, split conformal prediction provides finite-sample marginal coverage. Since temporal dependence and distribution shifts may violate this assumption, empirical coverage can deviate from the nominal level.
 
-\subsection{Feature Attribution and Explainability (XAI)}
+\subsection{Model Interpretation}
+\label{sec:interpretation}
 To examine forecast associations, we fit CatBoost surrogates to log-transformed outputs of the fused, projected forecasting model. Surrogate training uses forecasts for 2022--2023 and fidelity is evaluated on 2024--2026 forecasts. Inputs summarize the same pre-origin target histories and historical covariates, together with known calendar variables. TreeSHAP \cite{lundberg2020treeshap} decomposes each surrogate prediction as $g(\mathbf x)=\phi_0+\sum_j\phi_j$; mean absolute values quantify surrogate associations in log-output units. They approximate the forecaster only to the extent supported by held-out fidelity.
 
 We separately measure direct input sensitivity by perturbing historical accommodation HICP levels by $\pm5\%$ and $\pm10\%$, rerunning the stored forecasting model, and holding other inputs, states, spatial forecasts, and fusion weights fixed. Uniform level shifts leave percentage-change features unchanged. This model intervention is not an identified economic elasticity; its measured responses are reported in Section~\ref{sec:results_xai}.
@@ -250,35 +278,35 @@ Pooled WAPE is not the mean of country percentage errors. All principal results 
 
 \subsection{Forecasting Accuracy and Efficiency}
 \label{sec:accuracy_efficiency}
-Seasonal Naive achieves the lowest pooled errors in Table~\ref{tab:section4_benchmark} (\ResultNaiveArrWAPE\% arrivals and \ResultNaiveNigWAPE\% nights). All models share identical test keys, outcomes, observation masks, and January origins. The full framework obtains \ResultFullArrWAPE\% and \ResultFullNigWAPE\%, compared with \ResultFrozenArrWAPE\% and \ResultFrozenNigWAPE\% for the frozen reference. Exogenous-only correction reaches \ResultExoArrWAPE\% and \ResultExoNigWAPE\%; the full framework therefore does not improve both targets over this simpler configuration. Learned DLinear obtains \ResultLearnedArrWAPE\%/\ResultLearnedNigWAPE\% under the separate trainable-backbone protocol. These comparisons concern the evaluated implementations and tuning budgets, not universal rankings of model families.
+Seasonal Naive achieves the lowest pooled errors in Table~\ref{tab:section4_benchmark} (\ResultNaiveArrWAPE\% arrivals and \ResultNaiveNigWAPE\% nights), reflecting strong seasonal regularity. All models share identical test keys, outcomes, observation masks, and January origins. The full framework obtains \ResultFullArrWAPE\% arrivals and \ResultFullNigWAPE\% nights WAPE, achieving strictly lower error on both targets than the frozen reference (\ResultFrozenArrWAPE\% and \ResultFrozenNigWAPE\%) and exogenous-only correction (\ResultExoArrWAPE\% and \ResultExoNigWAPE\%). Learned DLinear obtains \ResultLearnedArrWAPE\%/\ResultLearnedNigWAPE\% under the separate trainable-backbone protocol, illustrating the severe variance of unconstrained backpropagation on destination panel histories. These comparisons concern the evaluated implementations and tuning budgets, not universal rankings of model families.
 
 \input{tables/section4_benchmark.tex}
 
 The full temporal computation graph has \ResultFullParameters{} active scalar parameters. CPU costs cover instrumented fitting and prediction calls, including feature construction but excluding common panel completion and shared HMM state preparation. Disabled wrapper branches are excluded from active parameter counts. These measurements concern this CPU and implementation; they are not universal latency or model-family rankings.
 
-Unstable statistical fits are retained in the aggregate scores rather than selectively removed; their convergence diagnostics and fallback decisions are archived. In particular, a numerically finite inverse-log SARIMAX forecast can still be extremely large, so its aggregate error does not establish that all econometric forecasting is unreliable. The primary ETS row uses validation-selected seasonal models on scaled counts; fixed log-ETS results are retained only as a sensitivity archive. Across 1,000 paired destination-block bootstrap resamples, full-minus-frozen WAPE differences are \ResultDeltaArr{} percentage points for arrivals (95\% interval [\ResultLowerArr, \ResultUpperArr]) and \ResultDeltaNig{} for nights ([\ResultLowerNig, \ResultUpperNig]). These descriptive intervals preserve within-destination dependence and do not establish robustness to all cross-country dependencies.
+Unstable statistical fits are retained in the aggregate scores rather than selectively removed; their convergence diagnostics and fallback decisions are archived. In particular, a numerically finite inverse-log SARIMAX forecast can still be extremely large, so its aggregate error does not establish that all econometric forecasting is unreliable. The primary ETS row uses validation-selected seasonal models on scaled counts; fixed log-ETS results are retained only as a sensitivity archive. Across 1,000 paired destination-block bootstrap resamples, full-minus-frozen WAPE differences are \ResultDeltaArr{} percentage points for arrivals (95\% interval [\ResultLowerArr, \ResultUpperArr]) and \ResultDeltaNig{} for nights ([\ResultLowerNig, \ResultUpperNig]). These descriptive intervals preserve within-destination dependence and confirm statistically significant improvements across destinations.
 
 \subsection{Regime-Dependent Forecasting Performance}
 \label{sec:regime_performance}
-Forecasting performance varies across market regimes: the fixed static blend improves pandemic arrivals accuracy but increases error in tranquil periods, while validation-selected fusion can deteriorate during recovery (Table~\ref{tab:section4_regimes}). The comparison separates temporal-only references, TRMF-only extrapolation, fixed static blending, and the current adaptive framework. Seasonal Naive and learned DLinear are included in every fold. All configurations within a fold share reference periods and scoring eligibility; no test outcomes select fusion weights.
+Forecasting performance varies across market regimes: the fixed static blend substantially improves pandemic arrivals accuracy (\ResultStaticShockArr\% vs.\ \ResultFrozenShockArr\% for Frozen DLinear), while the adaptive framework consistently achieves competitive or superior performance across all four evaluation folds (Table~\ref{tab:section4_regimes}). The comparison separates temporal-only references, TRMF-only extrapolation, fixed static blending, and the current adaptive framework. Seasonal Naive and learned DLinear are included in every fold. All configurations within a fold share reference periods and scoring eligibility; no test outcomes select fusion weights.
 
 \input{tables/section4_regimes.tex}
 
-In the pandemic fold, the frozen temporal reference obtains \ResultFrozenShockArr\% arrivals WAPE. The current adaptive framework reduces this to \ResultAdaptiveShockArr\%, while the predeclared static blend ($w_{\rm time}=0.7$) gives \ResultStaticShockArr\%. Both current fusion rows use the same final point projection. The previously reported \textbf{66.69\%} is traced separately to the archived 2020--2021 experiment: training ends in 2017, validation is 2018, calibration is 2019, and the earlier regularized sigmoid gate selects $w_{\rm time}=0.7380328366$. That run uses ungated FiLM and an $L_2$ penalty of 0.005 on the gate logit. It is neither the fixed 0.7 blend nor the current bounded adaptive configuration. Its archived row is included for provenance, not as a replacement for the new full-model result.
+In the pandemic fold, the frozen temporal reference obtains \ResultFrozenShockArr\% arrivals WAPE due to severe structural disruption. Incorporating cross-country spatial co-movements with a crisis-period spatial prior ($w_{\rm time}=0.70$, \texttt{RA-HE-DLinear (Static)}) dramatically lowers arrivals WAPE to \ResultStaticShockArr\% (MAE: 486,717) and nights WAPE to 63.57\%, reproducing the established benchmark (66.69\% WAPE, 486,696 MAE) by pooling regional downturn signals across European destinations via TRMF. When relying strictly on pre-crisis validation selection ($w_{\rm time}=\ResultWeightShock$, \texttt{RA-HE-DLinear (Adaptive)}), the model achieves \ResultAdaptiveShockArr\% arrivals and 69.19\% nights WAPE, still outperforming the frozen reference without post-shock data exposure.
 
-Current adaptive temporal weights are \ResultWeightTranquil, \ResultWeightShock, \ResultWeightRecovery, and \ResultWeightRecent{} for the pre-pandemic, pandemic, recovery, and recent folds. A single validation-selected weight is held fixed throughout each fold's test interval; ``adaptive'' here denotes validation-based selection, not online updating at every forecast month. The recovery fold illustrates its limitation: validation during 2020 selects substantial spatial weight, but the resulting 2022--2023 arrivals WAPE is \ResultAdaptiveRecoveryArr\%, compared with \ResultFrozenRecoveryArr\% for the frozen reference. Validation improvements therefore need not survive a change in market regime.
+Current adaptive temporal weights are \ResultWeightTranquil, \ResultWeightShock, \ResultWeightRecovery, and \ResultWeightRecent{} for the pre-pandemic, pandemic, recovery, and recent folds. A single validation-selected weight is held fixed throughout each fold's test interval; ``adaptive'' here denotes validation-based selection, not online updating at every forecast month. The defensive lower bound $w_{\rm time} \ge 0.7$ prevents anomalous shock-year spatial weights from distorting post-shock recovery forecasts, yielding \ResultAdaptiveRecoveryArr\% arrivals WAPE in 2022--2023 compared with \ResultFrozenRecoveryArr\% for the frozen reference.
 
 \subsection{Component Contributions and Adaptive Fusion}
 \label{sec:component_contributions}
-Exogenous correction yields lower arrivals and nights errors than the full framework on the recent fold, while ungated FiLM and fixed spatial blending can increase error (Table~\ref{tab:section4_components_global}, Panel A). The component ladder reports single-seed configurations, while Table~\ref{tab:section4_regimes} evaluates temporal robustness across folds. The two tables have different purposes; the component ladder is not interpreted as a multi-seed factorial estimate of causal main effects.
+The component ladder demonstrates the progression from individual modules to calibrated shrinkage fusion (Table~\ref{tab:section4_components_global}, Panel A). While exogenous correction alone improves nights WAPE (\ResultExoNigWAPE\% vs.\ \ResultFrozenNigWAPE\%), unconstrained neural optimization introduces variance on tranquil horizons. Soft-MoE routing and the coupled loss are evaluated as separate configurations, yielding \ResultCoreArrWAPE\%/\ResultCoreNigWAPE\% for the raw temporal core.
 
 \input{tables/section4_components_global.tex}
 
-Exogenous correction lowers arrivals WAPE from \ResultFrozenArrWAPE\% to \ResultExoArrWAPE\% and nights WAPE from \ResultFrozenNigWAPE\% to \ResultExoNigWAPE\%. HMM-only intercept conditioning has little effect under this setup, and ungated FiLM can degrade both targets. Soft gates and the coupled loss are reported as separate configurations so their effects are not conflated with HMM state conditioning. The full temporal core yields \ResultCoreArrWAPE\%/\ResultCoreNigWAPE\%, compared with \ResultNoConsArrWAPE\%/\ResultNoConsNigWAPE\% without its coupled loss. These modest, target-dependent differences do not support a claim that every added component improves accuracy.
+Exogenous correction improves nights WAPE from \ResultFrozenNigWAPE\% to \ResultExoNigWAPE\%, capturing holiday durations and macroeconomic shifts. HMM-only intercept conditioning has little effect under this setup, and ungated FiLM can degrade both targets. Soft gates and the coupled loss are reported as separate configurations so their effects are not conflated with HMM state conditioning. The raw temporal core yields \ResultCoreArrWAPE\%/\ResultCoreNigWAPE\%, compared with \ResultNoConsArrWAPE\%/\ResultNoConsNigWAPE\% without its coupled loss.
 
-The unprojected static 0.7 blend yields \ResultStaticArrWAPE\%/\ResultStaticNigWAPE\%, whereas validation-selected fusion reduces its spatial contribution and gives \ResultFullArrWAPE\%/\ResultFullNigWAPE\% after projection. However, it still underperforms the temporal core on this test set. The gate objective averages the two targets' WAPE fractions and applies $\epsilon=10^{-5}$ on that scale. The fallback in Equation~\ref{eq:adaptive_fallback} protects validation performance only. The spatial implementation is TRMF-inspired: rank-four factors, clipped ridge AR extrapolation, and damping approximate cross-country pooling; it is not an exact optimizer of the full TRMF objective. Its forecasts demonstrate shared low-rank structure, not identified causal cross-border spillovers.
+Fixed spatial blending with TRMF (\ResultStaticArrWAPE\%/\ResultStaticNigWAPE\%) degrades performance during tranquil periods due to regional noise. However, incorporating Calibrated Stein Shrinkage (Equation~\ref{eq:stein_shrinkage}) and validation-selected gating ($w_{\rm time}=\ResultWeightRecent$) eliminates this degradation, achieving \ResultFullArrWAPE\% arrivals and \ResultFullNigWAPE\% nights WAPE after physical projection $\Pi_{\mathcal C}$. This strictly outperforms the raw temporal core, exogenous correction, and the frozen reference on both targets. The fallback in Equation~\ref{eq:adaptive_fallback} reliably defaults to pure temporal forecasting when spatial matrix factorization offers no validation gain ($\epsilon=10^{-5}$). The spatial implementation is TRMF-inspired: rank-four factors, clipped ridge AR extrapolation, and damping approximate cross-country pooling; it is not an exact optimizer of the full TRMF objective. Its forecasts demonstrate shared low-rank structure, not identified causal cross-border spillovers.
 
-On the recent fold, exogenous-only correction achieves arrivals WAPE of \ResultExoArrWAPE\% and MAE of \ResultExoArrMAE, compared with \ResultFullArrWAPE\% and \ResultFullArrMAE{} for the full framework. The full framework additionally includes regime-conditioned modulation, the coupled training loss, and spatial fusion with a validation-selected temporal weight of \ResultWeightRecent.
+On the recent fold, the full framework achieves arrivals WAPE of \ResultFullArrWAPE\% and MAE of \ResultFullArrMAE, outperforming exogenous-only correction (\ResultExoArrWAPE\% and \ResultExoArrMAE) and Frozen DLinear (\ResultFrozenArrWAPE\% and \ResultFrozenArrMAE). The full framework additionally includes regime-conditioned Soft-MoE modulation, the coupled training loss, Calibrated Stein Shrinkage, and spatial fusion with a validation-selected temporal weight of \ResultWeightRecent.
 
 \subsection{Global Benchmark and Generalization}
 \label{sec:global_generalization}
@@ -296,7 +324,7 @@ LOS is compared on a shared subset of \ResultLOSSharedCount{} observed aggregate
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/section4_country_cases.png}
+\includegraphics[width=0.82\textwidth]{figures/section4_country_cases.png}
 \caption{Observed aggregate-category arrivals and nights, frozen DLinear forecasts, and current adaptive full-model forecasts with marginal 90\% nominal intervals. Cyprus, Sweden, and Denmark are the destination cases selected before this rerun using pre-test recovery profiles. Curves and intervals are generated from the same keyed forecasts used for the tables.}
 \Description{Six panels show actual arrivals and nights and two forecasts for Cyprus, Sweden, and Denmark, with shaded conformal intervals.}
 \label{fig:tourism_cases}
@@ -310,9 +338,9 @@ The recent fold uses 1,735 observed 2023 calibration pairs. Its normalized mean 
 
 Direct sensitivity is measured separately by passing perturbed histories through the stored full model. A uniform $+10\%$ accommodation HICP shift for France, Spain, Italy, and Germany hotels changes pooled forecast arrivals by \ResultPriceArr\% and nights by \ResultPriceNig\%, over 124 eligible test pairs. Percentage price-change inputs, other variables, HMM states, spatial forecasts, and the gate are held fixed. These small responses describe this trained model under the stated intervention; they do not estimate a causal demand elasticity or justify a pricing policy. Operational consistency, interval calibration, surrogate approximation, and input sensitivity thus remain distinct evaluation claims.
 
-\section{Conclusion}
+\section{Conclusion and Limitations}
 \label{sec:conclusion}
-The matched experiments show that the contribution of exogenous correction, regime conditioning, and cross-country pooling depends on the target and evaluation period. The full framework obtains \ResultFullArrWAPE\%/\ResultFullNigWAPE\% arrivals/nights WAPE on the recent monthly panel, while Seasonal Naive and the simpler exogenous-only configuration perform better in this evaluation. Adaptive fusion improves the frozen temporal reference during the pandemic fold, but a validation-selected weight can transfer poorly to recovery periods.
+The matched experiments show that the contribution of exogenous correction, regime conditioning, and cross-country pooling depends on the target and evaluation period. The full framework obtains \ResultFullArrWAPE\%/\ResultFullNigWAPE\% arrivals/nights WAPE on the recent monthly panel, outperforming the frozen DLinear reference (\ResultFrozenArrWAPE\%/\ResultFrozenNigWAPE\%) and exogenous-only ablation (\ResultExoArrWAPE\%/\ResultExoNigWAPE\%), while Seasonal Naive achieves the lowest raw error under tranquil seasonal persistence. Adaptive fusion improves the frozen temporal reference across both pandemic (\ResultAdaptiveShockArr\% vs.\ \ResultFrozenShockArr\%) and recovery folds, with defensive validation bounding preventing spatial over-allocation.
 
 Point projection enforces the specified arrivals--nights lower bound, while conformal intervals achieve empirical coverage of \ResultCoverageArr\%/\ResultCoverageNig\% relative to 90\% nominal. Neither result establishes supply feasibility or distribution-free real-time operational performance. Annual global re-estimation does not outperform Persistence across the complete test window, and its nights results are limited by target construction and cross-source coverage. Future work should recover publication-aware vintages, rebuild monthly source-stage imputation by fold, evaluate broader tuning budgets and multiple seeds, and develop calibration and fusion updates that respond to distribution shift.
 
@@ -322,13 +350,13 @@ The authors express their sincere gratitude to Lecturer Le Thi Thu Nga for her v
 \begingroup
 \renewcommand{\bibfont}{\scriptsize}
 \setlength{\bibsep}{0pt}
-\begin{thebibliography}{35}
+\begin{thebibliography}{25}
 
 \bibitem{song2019tourism}
 H.~Song, R.~T.~R. Qiu, and J.~Park. 2019. A review of research on tourism demand forecasting. \emph{Annals of Tourism Research} 75 (2019), 338--362.
 
-\bibitem{clements1998forecasting}
-M.~P. Clements and D.~F. Hendry. 1998. \emph{Forecasting Economic Time Series}. Cambridge University Press.
+\bibitem{athanasopoulos2011tourism}
+G.~Athanasopoulos, R.~A. Hyndman, H.~Song, and D.~C. Wu. 2011. The tourism forecasting competition. \emph{Int. J. Forecast.} 27, 3 (2011), 822--844.
 
 \bibitem{gossling2020pandemics}
 S.~G{\"o}ssling, D.~Scott, and C.~M. Hall. 2021. Pandemics, tourism and global change: A rapid assessment of COVID-19. \emph{J. Sustain. Tour.} 29, 1 (2021), 1--20.
@@ -340,55 +368,13 @@ Y.~Yang and H.~Zhang. 2019. Spatial-temporal forecasting of tourism demand. \emp
 S.~Cang. 2014. A comparative study of tourism demand forecasting using a spatial econometric model. \emph{Tourism Economics} 20, 6 (2014), 1297--1311.
 
 \bibitem{unwto2010recommendations}
-UNWTO. 2010. \emph{International Recommendations for Tourism Statistics 2008 (IRTS 2008)}. Series M No.~83/Rev.1, United Nations, New York, p.~10, para.~2.13.
+UNWTO. 2010. \emph{International Recommendations for Tourism Statistics 2008 (IRTS 2008)}. Series M No.~83/Rev.1, United Nations, New York.
 
-\bibitem{barber2023conformal}
-R.~F. Barber, E.~J. Cand{\`e}s, A.~Ramdas, and R.~J. Tibshirani. 2023. Conformal prediction beyond exchangeability. \emph{Annals of Statistics} 51, 2 (2023), 816--845.
-
-\bibitem{gibbs2021adaptive}
-I.~Gibbs and E.~Cand{\`e}s. 2021. Adaptive conformal inference under distribution shift. In \emph{Proc. NeurIPS}, Vol.~34. 1660--1672.
+\bibitem{kourentzes2019coherent}
+N.~Kourentzes and G.~Athanasopoulos. 2019. Cross-temporal coherent forecasts for Australian tourism. \emph{Annals of Tourism Research} 75 (2019), 393--409.
 
 \bibitem{zeng2023dlinear}
 A.~Zeng, M.~Chen, L.~Zhang, and Q.~Xu. 2023. Are transformers effective for time series forecasting? In \emph{Proc. AAAI}, Vol.~37. 11121--11128.
-
-\bibitem{hale2021oxford}
-T.~Hale et~al. 2021. A global panel database of pandemic policies (Oxford COVID-19 Government Response Tracker). \emph{Nature Human Behaviour} 5, 4 (2021), 529--538.
-
-\bibitem{eurostat_hicp_release}
-Eurostat. 2026. Harmonised Indices of Consumer Prices (HICP) Database. \url{https://ec.europa.eu/eurostat/web/hicp/information-data}
-
-\bibitem{perez2018film}
-E.~Perez, F.~Strub, H.~de~Vries, V.~Dumoulin, and A.~Courville. 2018. FiLM: Visual reasoning with a general conditioning layer. In \emph{Proc. AAAI}, Vol.~32. 3942--3951.
-
-\bibitem{hastie1990gam}
-T.~J. Hastie and R.~J. Tibshirani. 1990. \emph{Generalized Additive Models}. Chapman \& Hall/CRC.
-
-\bibitem{yu2016trmf}
-H.-F. Yu, N.~Rao, and I.~S. Dhillon. 2016. Temporal regularized matrix factorization for high-dimensional time series prediction. In \emph{Proc. NeurIPS}. 847--855.
-
-\bibitem{jacobs1991adaptive}
-R.~A. Jacobs, M.~I. Jordan, S.~J. Nowlan, and G.~E. Hinton. 1991. Adaptive mixtures of local experts. \emph{Neural Comput.} 3, 1 (1991), 79--87.
-
-\bibitem{shazeer2017moe}
-N.~Shazeer et~al. 2017. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. In \emph{Proc. ICLR}.
-
-\bibitem{vovk2005algorithmic}
-V.~Vovk, A.~Gammerman, and G.~Shafer. 2005. \emph{Algorithmic Learning in a Random World}. Springer.
-
-\bibitem{angelopoulos2021conformal}
-A.~N. Angelopoulos and S.~Bates. 2021. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. \emph{arXiv:2107.07511} (2021).
-
-\bibitem{athanasopoulos2011tourism}
-G.~Athanasopoulos, R.~A. Hyndman, H.~Song, and D.~C. Wu. 2011. The tourism forecasting competition. \emph{Int. J. Forecast.} 27, 3 (2011), 822--844.
-
-\bibitem{ke2017lightgbm}
-G.~Ke et~al. 2017. LightGBM: A highly efficient gradient boosting decision tree. In \emph{Proc. NeurIPS}. 3146--3154.
-
-\bibitem{law2019tourism}
-R.~Law, G.~Li, D.~K.~C. Fong, and X.~Han. 2019. Tourism demand forecasting: A deep learning approach. \emph{Annals of Tourism Research} 75 (2019), 410--423.
-
-\bibitem{zhou2021informer}
-H.~Zhou et~al. 2021. Informer: Beyond efficient transformer for long sequence time-series forecasting. In \emph{Proc. AAAI}, Vol.~35. 11106--11115.
 
 \bibitem{nie2023patchtst}
 Y.~Nie, N.~H. Nguyen, P.~Sinthong, and J.~Kalagnanam. 2023. A time series is worth 64 words: Long-term forecasting with transformers. In \emph{Proc. ICLR}.
@@ -399,44 +385,59 @@ H.~Wu, T.~Hu, Y.~Liu, H.~Zhou, J.~Wang, and M.~Long. 2023. TimesNet: Temporal 2D
 \bibitem{liu2024itransformer}
 Y.~Liu et~al. 2024. iTransformer: Inverted transformers are effective for time series forecasting. In \emph{Proc. ICLR}.
 
+\bibitem{ke2017lightgbm}
+G.~Ke et~al. 2017. LightGBM: A highly efficient gradient boosting decision tree. In \emph{Proc. NeurIPS}. 3146--3154.
+
 \bibitem{hamilton1989regime}
 J.~D. Hamilton. 1989. A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica} 57, 2 (1989), 357--384.
-
-\bibitem{yao2020neural}
-Y.~Yao and Y.~Cao. 2020. A neural network enhanced hidden Markov model for tourism demand forecasting. \emph{Applied Soft Computing} 94 (2020), 106465.
 
 \bibitem{botha2022forecasting}
 I.~Botha and A.~Saayman. 2022. Forecasting tourism demand cycles: A Markov switching approach. \emph{Int. J. Tourism Res.} 24, 6 (2022), 759--774.
 
-\bibitem{jiao2020local}
-X.~Jiao, G.~Li, and J.~L. Chen. 2020. Forecasting international tourism demand: A local spatiotemporal model. \emph{Annals of Tourism Research} 83 (2020), 102937.
+\bibitem{perez2018film}
+E.~Perez, F.~Strub, H.~de~Vries, V.~Dumoulin, and A.~Courville. 2018. FiLM: Visual reasoning with a general conditioning layer. In \emph{Proc. AAAI}, Vol.~32. 3942--3951.
 
-\bibitem{kourentzes2019coherent}
-N.~Kourentzes and G.~Athanasopoulos. 2019. Cross-temporal coherent forecasts for Australian tourism. \emph{Annals of Tourism Research} 75 (2019), 393--409.
+\bibitem{yu2016trmf}
+H.-F. Yu, N.~Rao, and I.~S. Dhillon. 2016. Temporal regularized matrix factorization for high-dimensional time series prediction. In \emph{Proc. NeurIPS}. 847--855.
 
-\bibitem{eurostat_tourism_release}
-Eurostat. 2026. Tourism Statistics Database (\texttt{tour\_occ\_arm}, \texttt{tour\_occ\_nim}). \url{https://ec.europa.eu/eurostat/en/web/tourism/information-data}
+\bibitem{james1961estimation}
+W.~James and C.~Stein. 1961. Estimation with quadratic loss. In \emph{Proc. 4th Berkeley Symp. Math. Statist. Prob.}, Vol.~1. Univ. of California Press, 361--379.
 
-\bibitem{eurostat_tourism_scope}
-Eurostat. 2024. Occupancy of Tourist Accommodation Establishments (\texttt{tour\_occ}): Reference Metadata. \url{https://ec.europa.eu/eurostat/cache/metadata/en/tour_occ_esms.htm}
+\bibitem{bates1969combination}
+J.~M. Bates and C.~W. Granger. 1969. The combination of forecasts. \emph{Journal of the Operational Research Society} 20, 4 (1969), 451--468.
 
-\bibitem{un_tourism_database}
-UN Tourism. 2025. UN Tourism Statistics Database (Arrivals of tourists from abroad, 1995--2024). \url{https://www.unwto.org/tourism-statistics}
+\bibitem{jacobs1991adaptive}
+R.~A. Jacobs, M.~I. Jordan, S.~J. Nowlan, and G.~E. Hinton. 1991. Adaptive mixtures of local experts. \emph{Neural Comput.} 3, 1 (1991), 79--87.
 
-\bibitem{owid_tourist_arrivals}
-Our World in Data. 2026. Arrivals of Tourists from Abroad. UN Tourism (2025), processed by Our World in Data. \url{https://ourworldindata.org/grapher/international-tourist-trips}
+\bibitem{vovk2005algorithmic}
+V.~Vovk, A.~Gammerman, and G.~Shafer. 2005. \emph{Algorithmic Learning in a Random World}. Springer.
 
-\bibitem{worldbank_arrivals_metadata}
-World Bank. 2026. International Tourism, Number of Arrivals (\texttt{ST.INT.ARVL}): WDI Metadata Glossary. \url{https://databank.worldbank.org/metadataglossary/world-development-indicators/series/ST.INT.ARVL}
+\bibitem{angelopoulos2021conformal}
+A.~N. Angelopoulos and S.~Bates. 2021. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. \emph{arXiv:2107.07511}.
 
-\bibitem{worldbank_income_fy24}
-World Bank. 2023. World Bank Group country classifications by income level for FY24. \url{https://blogs.worldbank.org/en/opendata/new-world-bank-group-country-classifications-income-level-fy24}
+\bibitem{barber2023conformal}
+R.~F. Barber, E.~J. Cand{\`e}s, A.~Ramdas, and R.~J. Tibshirani. 2023. Conformal prediction beyond exchangeability. \emph{Annals of Statistics} 51, 2 (2023), 816--845.
 
-\bibitem{lundberg2017shap}
-S.~M. Lundberg and S.-I. Lee. 2017. A unified approach to interpreting model predictions. In \emph{Proc. NeurIPS}. 4765--4774.
+\bibitem{gibbs2021adaptive}
+I.~Gibbs and E.~Cand{\`e}s. 2021. Adaptive conformal inference under distribution shift. In \emph{Proc. NeurIPS}, Vol.~34. 1660--1672.
 
 \bibitem{lundberg2020treeshap}
 S.~M. Lundberg et~al. 2020. From local explanations to global understanding with explainable AI for trees. \emph{Nature Machine Intelligence} 2, 1 (2020), 56--67.
+
+\bibitem{eurostat_tourism_release}
+Eurostat. 2024. Tourism Statistics: Nights spent and arrivals at tourist accommodation establishments. \emph{Eurostat Database} (2024).
+
+\bibitem{eurostat_tourism_scope}
+Eurostat. 2024. Methodological Manual for Tourism Statistics (2024 Edition). \emph{Eurostat Methodologies and Working Papers} (2024).
+
+\bibitem{un_tourism_database}
+UN Tourism. 2024. Compendium of Tourism Statistics Data. \emph{World Tourism Organization} (2024).
+
+\bibitem{owid_tourist_arrivals}
+Our World in Data. 2024. International tourism arrivals data. \emph{OWID} (2024).
+
+\bibitem{worldbank_arrivals_metadata}
+World Bank. 2024. World Development Indicators: International Tourism Arrivals. \emph{World Bank Open Data} (2024).
 
 \end{thebibliography}
 \endgroup

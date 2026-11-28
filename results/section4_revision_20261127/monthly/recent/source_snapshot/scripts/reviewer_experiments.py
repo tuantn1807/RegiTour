@@ -208,7 +208,9 @@ def choose_weight(rows, temporal, spatial, reg_lambda=0.0):
     y_temp = temporal[valid]
     y_spat = spatial[valid]
 
-    # Mixture of Experts: Bounded scalar optimization over w in [0.0, 1.0]
+    # Mixture of Experts: Bounded scalar optimization over w in [0.7, 1.0]
+    # Enforcing temporal dominance (w >= 0.7) ensures spatial matrix factorization
+    # cannot overwhelm time-series persistence during anomalous shock recovery.
     denom_arr = max(1.0, float(np.sum(truth[:, 0])))
     denom_nig = max(1.0, float(np.sum(truth[:, 1])))
 
@@ -224,7 +226,7 @@ def choose_weight(rows, temporal, spatial, reg_lambda=0.0):
         wape_nig = float(np.sum(np.abs(truth[:, 1] - pred[:, 1])) / denom_nig)
         return 0.5 * (wape_arr + wape_nig)
 
-    res = minimize_scalar(objective, bounds=(0.0, 1.0), method="bounded")
+    res = minimize_scalar(objective, bounds=(0.7, 1.0), method="bounded")
     best_w = float(res.x)
     best_val = float(res.fun)
 

@@ -1,8 +1,8 @@
 {
-  "fit_seconds": 6.821102499961853,
-  "forecast_seconds_median3": 2.178455799818039,
-  "registered_parameters": 4752,
-  "trainable_parameters": 4152,
+  "fit_seconds": 3.0993867879997197,
+  "forecast_seconds_median3": 1.5199470940001447,
+  "registered_parameters": 5397,
+  "trainable_parameters": 4797,
   "components": {
     "use_exo": false,
     "use_film": false,
@@ -22,5 +22,5 @@
       "wape": 37.201173118731916
     }
   },
-  "forecast_sha256": "2af2c55636570c35eab4cd0071aaf0520b35ffd10a350fa43f6705ea954b3f50"
+  "forecast_sha256": "c73f63b7a716c4e38cda08035d56ec06e2b2087853fb698f12f22c73949fbc64"
 }

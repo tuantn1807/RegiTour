@@ -8,9 +8,9 @@
     },
     "nights_total": {
       "n": 1170,
-      "mae": 12449807.396466162,
-      "wape": 46.04565776996064
+      "mae": 12449807.371549636,
+      "wape": 46.04565767780678
     }
   },
-  "forecast_sha256": "4e7d07ebdad5e841d8f9313dc8fa9d74186b1985c34d46b2f55e22073d52899a"
+  "forecast_sha256": "405fac8044af6268830fdb9bdcae5c92d64f4ebdcdd4d979eb768c1464de6de2"
 }

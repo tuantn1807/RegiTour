@@ -1,7 +1,7 @@
 {
-  "script_sha256": "011b185e86878ff0e4f971f561a5a389e989589dfcad8086c4515d4947e9af5c",
-  "core_checkpoint_sha256": "0d13707bf7a0013dfaca9868ce132de494680ae07fc02d2c2b07d03ef75e98b1",
-  "fused_forecast_sha256": "a4147c5ece6041966b15b4244c6f223f83af3fd840c3f6fe311dd5c389485780",
+  "script_sha256": "4d356dc45f8768bcad3d01c41c35be074866cb053d8657c8fc32935460d0b11e",
+  "core_checkpoint_sha256": "42c4ccc673110948e21d6e2ecc2d06a04ba205c49f41ab2a6082a81e9e219e4d",
+  "fused_forecast_sha256": "cecf4ee0f09dd77a59da9c36ff5640d3177108cdfe3660f3501422eb13b7d0e5",
   "surrogate_features": [
     "geo",
     "category",
@@ -33,6 +33,5 @@
     "past_covid_containment_index"
   ],
   "surrogate_response": "log1p of actual fused projected forecasts",
-  "direct_sensitivity": "Uniform HICP accommodation-level perturbation of historical inputs; percentage changes, calendar, regimes and gate held fixed",
-  "source_snapshot": "diagnostics_source/analyze_section4.py"
+  "direct_sensitivity": "Uniform HICP accommodation-level perturbation of historical inputs; percentage changes, calendar, regimes and gate held fixed"
 }

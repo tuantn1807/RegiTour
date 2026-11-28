@@ -1,9 +1,9 @@
 [
   {
     "target": "arrivals_total",
-    "r2_counts": 0.9271016575696323,
-    "r2_log": 0.9700270965342276,
-    "mae_counts": 214925.73819310652,
+    "r2_counts": 0.7889356693355636,
+    "r2_log": 0.8889538628686535,
+    "mae_counts": 392462.2235202932,
     "training_prediction_years": [
       2022,
       2023
@@ -16,9 +16,9 @@
   },
   {
     "target": "nights_total",
-    "r2_counts": 0.8417979940197975,
-    "r2_log": 0.9657390560724887,
-    "mae_counts": 902555.3278908337,
+    "r2_counts": 0.8529329682850938,
+    "r2_log": 0.8784002341841944,
+    "mae_counts": 1025205.9054780384,
     "training_prediction_years": [
       2022,
       2023

@@ -6,9 +6,9 @@ ABW,total,2022-01-01,Aruba,2021-12-31 23:59:59,1,True,1101000.0,7134480.00000000
 ABW,total,2023-01-01,Aruba,2022-12-31 23:59:59,1,False,,,1027538.4375,6658449.0,,,dlinear
 ABW,total,2024-01-01,Aruba,2023-12-31 23:59:59,1,False,,,852846.125,5526443.0,,,dlinear
 AGO,total,2019-01-01,Angola,2018-12-31 23:59:59,1,True,218000.0,1704759.9999999998,350153.84375,2738203.0,un_tourism_alos_imputed,1.0,dlinear
-AGO,total,2020-01-01,Angola,2019-12-31 23:59:59,1,True,64000.0,500480.0,276384.625,2161327.75,un_tourism_alos_imputed,1.0,dlinear
-AGO,total,2021-01-01,Angola,2020-12-31 23:59:59,1,True,64000.0,500480.0,148307.6875,1159766.125,un_tourism_alos_imputed,1.0,dlinear
-AGO,total,2022-01-01,Angola,2021-12-31 23:59:59,1,True,130000.0,1016600.0,123230.765625,963664.625,un_tourism_alos_imputed,1.0,dlinear
+AGO,total,2020-01-01,Angola,2019-12-31 23:59:59,1,True,64000.0,500479.99999999994,276384.625,2161327.75,un_tourism_alos_imputed,1.0,dlinear
+AGO,total,2021-01-01,Angola,2020-12-31 23:59:59,1,True,64000.0,500479.99999999994,148307.6875,1159766.125,un_tourism_alos_imputed,1.0,dlinear
+AGO,total,2022-01-01,Angola,2021-12-31 23:59:59,1,True,130000.0,1016599.9999999999,123230.765625,963664.625,un_tourism_alos_imputed,1.0,dlinear
 AGO,total,2023-01-01,Angola,2022-12-31 23:59:59,1,False,,,146923.078125,1148938.5,,,dlinear
 AGO,total,2024-01-01,Angola,2023-12-31 23:59:59,1,False,,,104615.3828125,818092.3125,,,dlinear
 ALB,total,2019-01-01,Albania,2018-12-31 23:59:59,1,True,6128000.0,23286400.0,4709923.0,17897708.0,un_tourism_alos_imputed,1.0,dlinear
@@ -41,17 +41,17 @@ ARM,total,2021-01-01,Armenia,2020-12-31 23:59:59,1,True,876000.0,3328800.0,92661
 ARM,total,2022-01-01,Armenia,2021-12-31 23:59:59,1,True,1666000.0,6330800.0,1153384.625,4382861.5,un_tourism_alos_imputed,1.0,dlinear
 ARM,total,2023-01-01,Armenia,2022-12-31 23:59:59,1,True,2316000.0,8800800.0,1574923.125,5984707.5,un_tourism_alos_imputed,1.0,dlinear
 ARM,total,2024-01-01,Armenia,2023-12-31 23:59:59,1,True,2208000.0,8390400.0,1553384.625,5902861.5,un_tourism_alos_imputed,1.0,dlinear
-ASM,total,2019-01-01,American Samoa,2018-12-31 23:59:59,1,True,19200.0,112320.0,20207.69140625,118215.0,un_tourism_alos_imputed,1.0,dlinear
+ASM,total,2019-01-01,American Samoa,2018-12-31 23:59:59,1,True,19200.0,112320.00000000001,20207.69140625,118215.0,un_tourism_alos_imputed,1.0,dlinear
 ASM,total,2020-01-01,American Samoa,2019-12-31 23:59:59,1,True,900.0,5265.000000000001,19615.384765625,114750.0,un_tourism_alos_imputed,1.0,dlinear
 ASM,total,2021-01-01,American Samoa,2020-12-31 23:59:59,1,False,,,9669.23046875,56565.0,,,dlinear
 ASM,total,2022-01-01,American Samoa,2021-12-31 23:59:59,1,False,,,8246.154296875,48240.0,,,dlinear
 ASM,total,2023-01-01,American Samoa,2022-12-31 23:59:59,1,False,,,6530.76904296875,38205.0,,,dlinear
 ASM,total,2024-01-01,American Samoa,2023-12-31 23:59:59,1,False,,,900.0,5265.0,,,dlinear
-ATG,total,2019-01-01,Antigua and Barbuda,2018-12-31 23:59:59,1,True,301000.0,1950480.0,261153.84375,1692276.875,un_tourism_alos_imputed,1.0,dlinear
+ATG,total,2019-01-01,Antigua and Barbuda,2018-12-31 23:59:59,1,True,301000.0,1950480.0000000002,261153.84375,1692276.875,un_tourism_alos_imputed,1.0,dlinear
 ATG,total,2020-01-01,Antigua and Barbuda,2019-12-31 23:59:59,1,True,125000.0,810000.0,283307.6875,1835833.875,un_tourism_alos_imputed,1.0,dlinear
 ATG,total,2021-01-01,Antigua and Barbuda,2020-12-31 23:59:59,1,True,169400.0,1097712.0,187153.84375,1212756.875,un_tourism_alos_imputed,1.0,dlinear
 ATG,total,2022-01-01,Antigua and Barbuda,2021-12-31 23:59:59,1,True,265100.0,1717848.0,206753.84375,1339764.875,un_tourism_alos_imputed,1.0,dlinear
-ATG,total,2023-01-01,Antigua and Barbuda,2022-12-31 23:59:59,1,True,281800.0,1826064.0,258007.6875,1671889.875,un_tourism_alos_imputed,1.0,dlinear
+ATG,total,2023-01-01,Antigua and Barbuda,2022-12-31 23:59:59,1,True,281800.0,1826064.0000000002,258007.6875,1671889.875,un_tourism_alos_imputed,1.0,dlinear
 ATG,total,2024-01-01,Antigua and Barbuda,2023-12-31 23:59:59,1,True,330200.0,2139696.0,223623.078125,1449077.5,un_tourism_alos_imputed,1.0,dlinear
 AUS,total,2019-01-01,Australia,2018-12-31 23:59:59,1,True,9466000.0,106862600.0,8584769.0,107163960.0,oecd_observed,0.0,dlinear
 AUS,total,2020-01-01,Australia,2019-12-31 23:59:59,1,True,1828000.0,10693800.000000002,9030692.0,106223104.0,un_tourism_alos_imputed,1.0,dlinear
@@ -90,13 +90,13 @@ BEN,total,2022-01-01,Benin,2021-12-31 23:59:59,1,False,,,314538.46875,2459690.75
 BEN,total,2023-01-01,Benin,2022-12-31 23:59:59,1,False,,,320076.9375,2503001.5,,,dlinear
 BEN,total,2024-01-01,Benin,2023-12-31 23:59:59,1,False,,,325000.0,2541500.0,,,dlinear
 BFA,total,2019-01-01,Burkina Faso,2018-12-31 23:59:59,1,True,143000.0,1118260.0,150384.609375,1176007.75,un_tourism_alos_imputed,1.0,dlinear
-BFA,total,2020-01-01,Burkina Faso,2019-12-31 23:59:59,1,True,67000.0,523940.0,145846.15625,1140516.875,un_tourism_alos_imputed,1.0,dlinear
+BFA,total,2020-01-01,Burkina Faso,2019-12-31 23:59:59,1,True,67000.0,523939.99999999994,145846.15625,1140516.875,un_tourism_alos_imputed,1.0,dlinear
 BFA,total,2021-01-01,Burkina Faso,2020-12-31 23:59:59,1,True,106000.0,828919.9999999999,102153.84375,798843.0625,un_tourism_alos_imputed,1.0,dlinear
-BFA,total,2022-01-01,Burkina Faso,2021-12-31 23:59:59,1,True,116000.0,907120.0,117538.4609375,919150.75,un_tourism_alos_imputed,1.0,dlinear
-BFA,total,2023-01-01,Burkina Faso,2022-12-31 23:59:59,1,True,121000.0,946220.0,119769.234375,936595.375,un_tourism_alos_imputed,1.0,dlinear
-BFA,total,2024-01-01,Burkina Faso,2023-12-31 23:59:59,1,True,132000.0,1032240.0,102846.15625,804256.9375,un_tourism_alos_imputed,1.0,dlinear
+BFA,total,2022-01-01,Burkina Faso,2021-12-31 23:59:59,1,True,116000.0,907119.9999999999,117538.4609375,919150.75,un_tourism_alos_imputed,1.0,dlinear
+BFA,total,2023-01-01,Burkina Faso,2022-12-31 23:59:59,1,True,121000.0,946219.9999999999,119769.234375,936595.375,un_tourism_alos_imputed,1.0,dlinear
+BFA,total,2024-01-01,Burkina Faso,2023-12-31 23:59:59,1,True,132000.0,1032239.9999999999,102846.15625,804256.9375,un_tourism_alos_imputed,1.0,dlinear
 BGD,total,2019-01-01,Bangladesh,2018-12-31 23:59:59,1,True,323000.0,3417339.9999999995,214769.234375,2272258.5,un_tourism_alos_imputed,1.0,dlinear
-BGD,total,2020-01-01,Bangladesh,2019-12-31 23:59:59,1,True,182000.0,1925560.0,268692.3125,2842764.5,un_tourism_alos_imputed,1.0,dlinear
+BGD,total,2020-01-01,Bangladesh,2019-12-31 23:59:59,1,True,182000.0,1925559.9999999998,268692.3125,2842764.5,un_tourism_alos_imputed,1.0,dlinear
 BGD,total,2021-01-01,Bangladesh,2020-12-31 23:59:59,1,True,135000.0,1428299.9999999998,216307.6875,2288535.5,un_tourism_alos_imputed,1.0,dlinear
 BGD,total,2022-01-01,Bangladesh,2021-12-31 23:59:59,1,False,,,193692.3125,2049264.625,,,dlinear
 BGD,total,2023-01-01,Bangladesh,2022-12-31 23:59:59,1,False,,,196461.53125,2078563.125,,,dlinear
@@ -154,14 +154,14 @@ BRA,total,2020-01-01,Brazil,2019-12-31 23:59:59,1,True,2146435.0,15454332.0,6451
 BRA,total,2021-01-01,Brazil,2020-12-31 23:59:59,1,True,745871.0,5370271.2,4181157.75,30104334.0,un_tourism_alos_imputed,1.0,dlinear
 BRA,total,2022-01-01,Brazil,2021-12-31 23:59:59,1,True,3630031.0,26136223.2,3092657.0,22267126.0,un_tourism_alos_imputed,1.0,dlinear
 BRA,total,2023-01-01,Brazil,2022-12-31 23:59:59,1,True,5908341.0,42540055.2,4131887.0,29749582.0,un_tourism_alos_imputed,1.0,dlinear
-BRA,total,2024-01-01,Brazil,2023-12-31 23:59:59,1,True,6773619.0,48770056.8,4178463.5,30084942.0,un_tourism_alos_imputed,1.0,dlinear
+BRA,total,2024-01-01,Brazil,2023-12-31 23:59:59,1,True,6773619.0,48770056.800000004,4178463.5,30084942.0,un_tourism_alos_imputed,1.0,dlinear
 BRB,total,2019-01-01,Barbados,2018-12-31 23:59:59,1,True,523000.0,3389040.0,648000.0,4199040.0,un_tourism_alos_imputed,1.0,dlinear
 BRB,total,2020-01-01,Barbados,2019-12-31 23:59:59,1,True,207400.0,1343952.0,579461.5625,3754910.75,un_tourism_alos_imputed,1.0,dlinear
-BRB,total,2021-01-01,Barbados,2020-12-31 23:59:59,1,True,144800.0,938304.0,408523.0625,2647229.5,un_tourism_alos_imputed,1.0,dlinear
+BRB,total,2021-01-01,Barbados,2020-12-31 23:59:59,1,True,144800.0,938304.0000000001,408523.0625,2647229.5,un_tourism_alos_imputed,1.0,dlinear
 BRB,total,2022-01-01,Barbados,2021-12-31 23:59:59,1,True,539700.0,3497256.0,343384.625,2225132.25,un_tourism_alos_imputed,1.0,dlinear
-BRB,total,2023-01-01,Barbados,2022-12-31 23:59:59,1,True,636045.9,4121577.432000001,478623.0625,3101477.5,un_tourism_alos_imputed,1.0,dlinear
+BRB,total,2023-01-01,Barbados,2022-12-31 23:59:59,1,True,636045.9,4121577.4320000005,478623.0625,3101477.5,un_tourism_alos_imputed,1.0,dlinear
 BRB,total,2024-01-01,Barbados,2023-12-31 23:59:59,1,True,704340.0,4564123.2,458955.53125,2974031.75,un_tourism_alos_imputed,1.0,dlinear
-BRN,total,2019-01-01,Brunei Darussalam,2018-12-31 23:59:59,1,True,333000.0,1948050.0,253538.46875,1483200.0,un_tourism_alos_imputed,1.0,dlinear
+BRN,total,2019-01-01,Brunei Darussalam,2018-12-31 23:59:59,1,True,333000.0,1948050.0000000002,253538.46875,1483200.0,un_tourism_alos_imputed,1.0,dlinear
 BRN,total,2020-01-01,Brunei Darussalam,2019-12-31 23:59:59,1,True,62300.0,364455.00000000006,288000.0,1684800.0,un_tourism_alos_imputed,1.0,dlinear
 BRN,total,2021-01-01,Brunei Darussalam,2020-12-31 23:59:59,1,True,3500.0,20475.000000000004,160238.46875,937395.0,un_tourism_alos_imputed,1.0,dlinear
 BRN,total,2022-01-01,Brunei Darussalam,2021-12-31 23:59:59,1,False,,,117830.765625,689310.0,,,dlinear
@@ -170,7 +170,7 @@ BRN,total,2024-01-01,Brunei Darussalam,2023-12-31 23:59:59,1,False,,,21592.30859
 BTN,total,2019-01-01,Bhutan,2018-12-31 23:59:59,1,True,316000.0,3343279.9999999995,231000.0,2443980.0,un_tourism_alos_imputed,1.0,dlinear
 BTN,total,2020-01-01,Bhutan,2019-12-31 23:59:59,1,True,29800.0,315283.99999999994,275461.53125,2914383.0,un_tourism_alos_imputed,1.0,dlinear
 BTN,total,2021-01-01,Bhutan,2020-12-31 23:59:59,1,True,1.0,10.579999999999998,139892.3125,1480060.625,un_tourism_alos_imputed,1.0,dlinear
-BTN,total,2022-01-01,Bhutan,2021-12-31 23:59:59,1,True,20900.0,221122.0,110908.234375,1173409.25,un_tourism_alos_imputed,1.0,dlinear
+BTN,total,2022-01-01,Bhutan,2021-12-31 23:59:59,1,True,20900.0,221121.99999999997,110908.234375,1173409.25,un_tourism_alos_imputed,1.0,dlinear
 BTN,total,2023-01-01,Bhutan,2022-12-31 23:59:59,1,False,,,110777.0,1172020.75,,,dlinear
 BTN,total,2024-01-01,Bhutan,2023-12-31 23:59:59,1,False,,,22030.845703125,233086.34375,,,dlinear
 BWA,total,2019-01-01,Botswana,2018-12-31 23:59:59,1,True,1454600.0,9891280.0,1607230.75,10929169.0,un_tourism_alos_imputed,1.0,dlinear
@@ -221,7 +221,7 @@ CMR,total,2021-01-01,Cameroon,2020-12-31 23:59:59,1,False,,,1037615.375,8114154.
 CMR,total,2022-01-01,Cameroon,2021-12-31 23:59:59,1,False,,,1013615.375,7926474.0,,,dlinear
 CMR,total,2023-01-01,Cameroon,2022-12-31 23:59:59,1,False,,,1021000.0,7984221.5,,,dlinear
 CMR,total,2024-01-01,Cameroon,2023-12-31 23:59:59,1,False,,,1021000.0,7984221.5,,,dlinear
-COD,total,2019-01-01,"Congo, Dem. Rep.",2018-12-31 23:59:59,1,True,479000.0,3745780.0,380076.9375,2972201.5,un_tourism_alos_imputed,1.0,dlinear
+COD,total,2019-01-01,"Congo, Dem. Rep.",2018-12-31 23:59:59,1,True,479000.0,3745779.9999999995,380076.9375,2972201.5,un_tourism_alos_imputed,1.0,dlinear
 COD,total,2020-01-01,"Congo, Dem. Rep.",2019-12-31 23:59:59,1,True,202000.0,1579639.9999999998,429153.84375,3355983.0,un_tourism_alos_imputed,1.0,dlinear
 COD,total,2021-01-01,"Congo, Dem. Rep.",2020-12-31 23:59:59,1,True,382000.0,2987240.0,308076.9375,2409161.5,un_tourism_alos_imputed,1.0,dlinear
 COD,total,2022-01-01,"Congo, Dem. Rep.",2021-12-31 23:59:59,1,False,,,378692.3125,2961373.75,,,dlinear
@@ -241,7 +241,7 @@ COL,total,2023-01-01,Colombia,2022-12-31 23:59:59,1,False,,,3976000.0,28627200.0
 COL,total,2024-01-01,Colombia,2023-12-31 23:59:59,1,False,,,3329769.25,23974338.0,,,dlinear
 COM,total,2019-01-01,Comoros,2018-12-31 23:59:59,1,True,45100.0,352682.0,30807.69140625,240916.15625,un_tourism_alos_imputed,1.0,dlinear
 COM,total,2020-01-01,Comoros,2019-12-31 23:59:59,1,True,7000.0,54739.99999999999,37446.15234375,292828.9375,un_tourism_alos_imputed,1.0,dlinear
-COM,total,2021-01-01,Comoros,2020-12-31 23:59:59,1,True,28800.0,225216.0,18615.384765625,145572.3125,un_tourism_alos_imputed,1.0,dlinear
+COM,total,2021-01-01,Comoros,2020-12-31 23:59:59,1,True,28800.0,225215.99999999997,18615.384765625,145572.3125,un_tourism_alos_imputed,1.0,dlinear
 COM,total,2022-01-01,Comoros,2021-12-31 23:59:59,1,False,,,30561.5390625,238991.234375,,,dlinear
 COM,total,2023-01-01,Comoros,2022-12-31 23:59:59,1,False,,,32138.4609375,251322.765625,,,dlinear
 COM,total,2024-01-01,Comoros,2023-12-31 23:59:59,1,False,,,22092.30859375,172761.84375,,,dlinear
@@ -271,8 +271,8 @@ CUW,total,2023-01-01,Curaçao,2022-12-31 23:59:59,1,False,,,440246.15625,2852795
 CUW,total,2024-01-01,Curaçao,2023-12-31 23:59:59,1,False,,,375523.0625,2433389.5,,,dlinear
 CYM,total,2019-01-01,Cayman Islands,2018-12-31 23:59:59,1,True,503000.0,3259440.0,429538.46875,2783409.25,un_tourism_alos_imputed,1.0,dlinear
 CYM,total,2020-01-01,Cayman Islands,2019-12-31 23:59:59,1,True,122000.0,790560.0,457076.9375,2961858.5,un_tourism_alos_imputed,1.0,dlinear
-CYM,total,2021-01-01,Cayman Islands,2020-12-31 23:59:59,1,True,17300.0,112104.0,268615.375,1740627.75,un_tourism_alos_imputed,1.0,dlinear
-CYM,total,2022-01-01,Cayman Islands,2021-12-31 23:59:59,1,True,284300.0,1842264.0,199853.84375,1295052.875,un_tourism_alos_imputed,1.0,dlinear
+CYM,total,2021-01-01,Cayman Islands,2020-12-31 23:59:59,1,True,17300.0,112104.00000000001,268615.375,1740627.75,un_tourism_alos_imputed,1.0,dlinear
+CYM,total,2022-01-01,Cayman Islands,2021-12-31 23:59:59,1,True,284300.0,1842264.0000000002,199853.84375,1295052.875,un_tourism_alos_imputed,1.0,dlinear
 CYM,total,2023-01-01,Cayman Islands,2022-12-31 23:59:59,1,False,,,318569.21875,2064328.625,,,dlinear
 CYM,total,2024-01-01,Cayman Islands,2023-12-31 23:59:59,1,False,,,213823.078125,1385573.5,,,dlinear
 CYP,total,2019-01-01,Cyprus,2018-12-31 23:59:59,1,True,3977000.0,13601340.0,3465230.75,11851088.0,un_tourism_alos_imputed,1.0,dlinear
@@ -294,9 +294,9 @@ DEU,total,2022-01-01,Germany,2021-12-31 23:59:59,1,True,28383000.0,97069860.0,22
 DEU,total,2023-01-01,Germany,2022-12-31 23:59:59,1,True,34712000.0,118715040.0,29307390.0,100231240.0,un_tourism_alos_imputed,1.0,dlinear
 DEU,total,2024-01-01,Germany,2023-12-31 23:59:59,1,True,37420000.0,127976400.0,25589462.0,87515944.0,un_tourism_alos_imputed,1.0,dlinear
 DJI,total,2019-01-01,Djibouti,2018-12-31 23:59:59,1,True,167000.0,1056274.9999999998,110923.078125,701588.4375,un_tourism_alos_imputed,1.0,dlinear
-DJI,total,2020-01-01,Djibouti,2019-12-31 23:59:59,1,True,75000.0,474375.0,130461.5390625,825169.25,un_tourism_alos_imputed,1.0,dlinear
+DJI,total,2020-01-01,Djibouti,2019-12-31 23:59:59,1,True,75000.0,474374.99999999994,130461.5390625,825169.25,un_tourism_alos_imputed,1.0,dlinear
 DJI,total,2021-01-01,Djibouti,2020-12-31 23:59:59,1,True,114000.0,721049.9999999999,105076.921875,664611.5625,un_tourism_alos_imputed,1.0,dlinear
-DJI,total,2022-01-01,Djibouti,2021-12-31 23:59:59,1,True,145000.0,917125.0,123692.3046875,782353.875,un_tourism_alos_imputed,1.0,dlinear
+DJI,total,2022-01-01,Djibouti,2021-12-31 23:59:59,1,True,145000.0,917124.9999999999,123692.3046875,782353.875,un_tourism_alos_imputed,1.0,dlinear
 DJI,total,2023-01-01,Djibouti,2022-12-31 23:59:59,1,False,,,144000.0,910800.0,,,dlinear
 DJI,total,2024-01-01,Djibouti,2023-12-31 23:59:59,1,False,,,121076.921875,765811.5625,,,dlinear
 DMA,total,2019-01-01,Dominica,2018-12-31 23:59:59,1,True,90000.0,648000.0,68538.4609375,493476.9375,un_tourism_alos_imputed,1.0,dlinear
@@ -314,8 +314,8 @@ DNK,total,2024-01-01,Denmark,2023-12-31 23:59:59,1,False,,,11230078.0,19091788.0
 DOM,total,2019-01-01,Dominican Republic,2018-12-31 23:59:59,1,True,6446000.0,46411200.0,6194639.0,44601400.0,un_tourism_alos_imputed,1.0,dlinear
 DOM,total,2020-01-01,Dominican Republic,2019-12-31 23:59:59,1,True,2405310.0,17318232.0,6285861.5,45258204.0,un_tourism_alos_imputed,1.0,dlinear
 DOM,total,2021-01-01,Dominican Republic,2020-12-31 23:59:59,1,True,4994313.0,35959053.6,4200322.0,30242314.0,un_tourism_alos_imputed,1.0,dlinear
-DOM,total,2022-01-01,Dominican Republic,2021-12-31 23:59:59,1,True,7163414.0,51576580.8,5391346.0,38817688.0,un_tourism_alos_imputed,1.0,dlinear
-DOM,total,2023-01-01,Dominican Republic,2022-12-31 23:59:59,1,True,8058671.5,58022434.8,6409810.5,46150628.0,un_tourism_alos_imputed,1.0,dlinear
+DOM,total,2022-01-01,Dominican Republic,2021-12-31 23:59:59,1,True,7163414.0,51576580.800000004,5391346.0,38817688.0,un_tourism_alos_imputed,1.0,dlinear
+DOM,total,2023-01-01,Dominican Republic,2022-12-31 23:59:59,1,True,8058671.5,58022434.800000004,6409810.5,46150628.0,un_tourism_alos_imputed,1.0,dlinear
 DOM,total,2024-01-01,Dominican Republic,2023-12-31 23:59:59,1,True,8535701.0,61457047.2,6014590.0,43305048.0,un_tourism_alos_imputed,1.0,dlinear
 DZA,total,2019-01-01,Algeria,2018-12-31 23:59:59,1,True,2371000.0,13040500.0,2302230.75,12662271.0,un_tourism_alos_imputed,1.0,dlinear
 DZA,total,2020-01-01,Algeria,2019-12-31 23:59:59,1,True,591000.0,3250500.0,2297000.0,12633498.0,un_tourism_alos_imputed,1.0,dlinear
@@ -330,7 +330,7 @@ ECU,total,2022-01-01,Ecuador,2021-12-31 23:59:59,1,False,,,2239384.5,16123569.0,
 ECU,total,2023-01-01,Ecuador,2022-12-31 23:59:59,1,False,,,2108000.0,15177600.0,,,dlinear
 ECU,total,2024-01-01,Ecuador,2023-12-31 23:59:59,1,False,,,2108000.0,15177600.0,,,dlinear
 EGY,total,2019-01-01,"Egypt, Arab Rep.",2018-12-31 23:59:59,1,True,12876000.0,81440699.99999999,9872538.0,62443804.0,un_tourism_alos_imputed,1.0,dlinear
-EGY,total,2020-01-01,"Egypt, Arab Rep.",2019-12-31 23:59:59,1,True,3619000.0,22890175.0,10039769.0,63501540.0,un_tourism_alos_imputed,1.0,dlinear
+EGY,total,2020-01-01,"Egypt, Arab Rep.",2019-12-31 23:59:59,1,True,3619000.0,22890174.999999996,10039769.0,63501540.0,un_tourism_alos_imputed,1.0,dlinear
 EGY,total,2021-01-01,"Egypt, Arab Rep.",2020-12-31 23:59:59,1,True,7967000.0,50391274.99999999,6310231.0,39912208.0,un_tourism_alos_imputed,1.0,dlinear
 EGY,total,2022-01-01,"Egypt, Arab Rep.",2021-12-31 23:59:59,1,True,11625000.0,73528124.99999999,9003692.0,56948356.0,un_tourism_alos_imputed,1.0,dlinear
 EGY,total,2023-01-01,"Egypt, Arab Rep.",2022-12-31 23:59:59,1,False,,,11112692.0,70287776.0,,,dlinear
@@ -355,10 +355,10 @@ EST,total,2023-01-01,Estonia,2022-12-31 23:59:59,1,False,,,2333615.5,7980965.0,,
 EST,total,2024-01-01,Estonia,2023-12-31 23:59:59,1,False,,,1709846.125,5847674.0,,,dlinear
 ETH,total,2019-01-01,Ethiopia,2018-12-31 23:59:59,1,True,812000.0,6349839.999999999,861769.25,6739036.5,un_tourism_alos_imputed,1.0,dlinear
 ETH,total,2020-01-01,Ethiopia,2019-12-31 23:59:59,1,True,271000.0,2119220.0,842307.6875,6586846.0,un_tourism_alos_imputed,1.0,dlinear
-ETH,total,2021-01-01,Ethiopia,2020-12-31 23:59:59,1,True,518000.0,4050760.0,560769.25,4385215.5,un_tourism_alos_imputed,1.0,dlinear
+ETH,total,2021-01-01,Ethiopia,2020-12-31 23:59:59,1,True,518000.0,4050759.9999999995,560769.25,4385215.5,un_tourism_alos_imputed,1.0,dlinear
 ETH,total,2022-01-01,Ethiopia,2021-12-31 23:59:59,1,True,897000.0,7014539.999999999,623461.5625,4875469.0,un_tourism_alos_imputed,1.0,dlinear
-ETH,total,2023-01-01,Ethiopia,2022-12-31 23:59:59,1,True,247000.0,1931540.0,793538.4375,6205471.0,un_tourism_alos_imputed,1.0,dlinear
-ETH,total,2024-01-01,Ethiopia,2023-12-31 23:59:59,1,True,536000.0,4191520.0,325230.78125,2543304.5,un_tourism_alos_imputed,1.0,dlinear
+ETH,total,2023-01-01,Ethiopia,2022-12-31 23:59:59,1,True,247000.0,1931539.9999999998,793538.4375,6205471.0,un_tourism_alos_imputed,1.0,dlinear
+ETH,total,2024-01-01,Ethiopia,2023-12-31 23:59:59,1,True,536000.0,4191519.9999999995,325230.78125,2543304.5,un_tourism_alos_imputed,1.0,dlinear
 FIN,total,2019-01-01,Finland,2018-12-31 23:59:59,1,True,3290000.0,11251800.0,3001923.0,10266577.0,un_tourism_alos_imputed,1.0,dlinear
 FIN,total,2020-01-01,Finland,2019-12-31 23:59:59,1,True,896000.0,3064320.0,3122307.75,10678292.0,un_tourism_alos_imputed,1.0,dlinear
 FIN,total,2021-01-01,Finland,2020-12-31 23:59:59,1,False,,,1962000.0,6710040.0,,,dlinear
@@ -414,12 +414,12 @@ GIN,total,2022-01-01,Guinea,2021-12-31 23:59:59,1,False,,,99000.0,774180.0,,,dli
 GIN,total,2023-01-01,Guinea,2022-12-31 23:59:59,1,False,,,99000.0,774180.0,,,dlinear
 GIN,total,2024-01-01,Guinea,2023-12-31 23:59:59,1,False,,,99000.0,774180.0,,,dlinear
 GMB,total,2019-01-01,"Gambia, The",2018-12-31 23:59:59,1,True,620000.0,4848400.0,510153.84375,3989403.0,un_tourism_alos_imputed,1.0,dlinear
-GMB,total,2020-01-01,"Gambia, The",2019-12-31 23:59:59,1,True,246000.0,1923720.0,554923.0625,4339498.5,un_tourism_alos_imputed,1.0,dlinear
+GMB,total,2020-01-01,"Gambia, The",2019-12-31 23:59:59,1,True,246000.0,1923719.9999999998,554923.0625,4339498.5,un_tourism_alos_imputed,1.0,dlinear
 GMB,total,2021-01-01,"Gambia, The",2020-12-31 23:59:59,1,True,332000.0,2596240.0,383230.78125,2996864.5,un_tourism_alos_imputed,1.0,dlinear
 GMB,total,2022-01-01,"Gambia, The",2021-12-31 23:59:59,1,True,570000.0,4457400.0,415230.78125,3247104.5,un_tourism_alos_imputed,1.0,dlinear
 GMB,total,2023-01-01,"Gambia, The",2022-12-31 23:59:59,1,False,,,542153.875,4239643.0,,,dlinear
 GMB,total,2024-01-01,"Gambia, The",2023-12-31 23:59:59,1,False,,,452000.0,3534640.0,,,dlinear
-GNB,total,2019-01-01,Guinea-Bissau,2018-12-31 23:59:59,1,True,52400.0,409768.0,50376.921875,393947.53125,un_tourism_alos_imputed,1.0,dlinear
+GNB,total,2019-01-01,Guinea-Bissau,2018-12-31 23:59:59,1,True,52400.0,409767.99999999994,50376.921875,393947.53125,un_tourism_alos_imputed,1.0,dlinear
 GNB,total,2020-01-01,Guinea-Bissau,2019-12-31 23:59:59,1,False,,,50161.5390625,392263.21875,,,dlinear
 GNB,total,2021-01-01,Guinea-Bissau,2020-12-31 23:59:59,1,False,,,51707.69140625,404354.15625,,,dlinear
 GNB,total,2022-01-01,Guinea-Bissau,2021-12-31 23:59:59,1,False,,,53200.0,416024.0,,,dlinear
@@ -444,26 +444,26 @@ GTM,total,2022-01-01,Guatemala,2021-12-31 23:59:59,1,True,1494000.0,10756800.0,1
 GTM,total,2023-01-01,Guatemala,2022-12-31 23:59:59,1,False,,,1420415.375,10226991.0,,,dlinear
 GTM,total,2024-01-01,Guatemala,2023-12-31 23:59:59,1,False,,,1087453.875,7829667.5,,,dlinear
 GUM,total,2019-01-01,Guam,2018-12-31 23:59:59,1,True,1667000.0,9751950.0,1504615.375,8801999.0,un_tourism_alos_imputed,1.0,dlinear
-GUM,total,2020-01-01,Guam,2019-12-31 23:59:59,1,True,328173.0,1919812.0500000005,1608230.75,9408151.0,un_tourism_alos_imputed,1.0,dlinear
+GUM,total,2020-01-01,Guam,2019-12-31 23:59:59,1,True,328173.0,1919812.0500000003,1608230.75,9408151.0,un_tourism_alos_imputed,1.0,dlinear
 GUM,total,2021-01-01,Guam,2020-12-31 23:59:59,1,True,79389.0,464425.65,899477.75,5261944.5,un_tourism_alos_imputed,1.0,dlinear
-GUM,total,2022-01-01,Guam,2021-12-31 23:59:59,1,True,326878.0,1912236.3000000005,672838.125,3936102.5,un_tourism_alos_imputed,1.0,dlinear
-GUM,total,2023-01-01,Guam,2022-12-31 23:59:59,1,True,656518.0,3840630.3,720285.25,4213668.5,un_tourism_alos_imputed,1.0,dlinear
+GUM,total,2022-01-01,Guam,2021-12-31 23:59:59,1,True,326878.0,1912236.3000000003,672838.125,3936102.5,un_tourism_alos_imputed,1.0,dlinear
+GUM,total,2023-01-01,Guam,2022-12-31 23:59:59,1,True,656518.0,3840630.3000000003,720285.25,4213668.5,un_tourism_alos_imputed,1.0,dlinear
 GUM,total,2024-01-01,Guam,2023-12-31 23:59:59,1,True,739146.0,4324004.100000001,485737.3125,2841563.0,un_tourism_alos_imputed,1.0,dlinear
-GUY,total,2019-01-01,Guyana,2018-12-31 23:59:59,1,True,315000.0,2041200.0,255307.6875,1654393.875,un_tourism_alos_imputed,1.0,dlinear
+GUY,total,2019-01-01,Guyana,2018-12-31 23:59:59,1,True,315000.0,2041200.0000000002,255307.6875,1654393.875,un_tourism_alos_imputed,1.0,dlinear
 GUY,total,2020-01-01,Guyana,2019-12-31 23:59:59,1,True,86500.0,560520.0,283000.0,1833840.0,un_tourism_alos_imputed,1.0,dlinear
-GUY,total,2021-01-01,Guyana,2020-12-31 23:59:59,1,True,158300.0,1025784.0,168884.609375,1094372.25,un_tourism_alos_imputed,1.0,dlinear
-GUY,total,2022-01-01,Guyana,2021-12-31 23:59:59,1,True,288000.0,1866240.0,204430.765625,1324711.375,un_tourism_alos_imputed,1.0,dlinear
+GUY,total,2021-01-01,Guyana,2020-12-31 23:59:59,1,True,158300.0,1025784.0000000001,168884.609375,1094372.25,un_tourism_alos_imputed,1.0,dlinear
+GUY,total,2022-01-01,Guyana,2021-12-31 23:59:59,1,True,288000.0,1866240.0000000002,204430.765625,1324711.375,un_tourism_alos_imputed,1.0,dlinear
 GUY,total,2023-01-01,Guyana,2022-12-31 23:59:59,1,False,,,270830.78125,1754983.375,,,dlinear
 GUY,total,2024-01-01,Guyana,2023-12-31 23:59:59,1,False,,,216023.078125,1399829.5,,,dlinear
 HKG,total,2019-01-01,"Hong Kong SAR, China",2018-12-31 23:59:59,1,True,23752000.0,138949200.0,28155542.0,164709872.0,un_tourism_alos_imputed,1.0,dlinear
 HKG,total,2020-01-01,"Hong Kong SAR, China",2019-12-31 23:59:59,1,True,1359000.0,7950150.000000001,25355616.0,148330384.0,un_tourism_alos_imputed,1.0,dlinear
 HKG,total,2021-01-01,"Hong Kong SAR, China",2020-12-31 23:59:59,1,True,89200.0,521820.00000000006,13389543.0,78328800.0,un_tourism_alos_imputed,1.0,dlinear
 HKG,total,2022-01-01,"Hong Kong SAR, China",2021-12-31 23:59:59,1,True,567800.0,3321630.0000000005,10983647.0,64254312.0,un_tourism_alos_imputed,1.0,dlinear
-HKG,total,2023-01-01,"Hong Kong SAR, China",2022-12-31 23:59:59,1,True,17159300.0,100381905.0,7725446.0,45193840.0,un_tourism_alos_imputed,1.0,dlinear
-HKG,total,2024-01-01,"Hong Kong SAR, China",2023-12-31 23:59:59,1,True,21943900.0,128371815.0,9708315.0,56793640.0,un_tourism_alos_imputed,1.0,dlinear
+HKG,total,2023-01-01,"Hong Kong SAR, China",2022-12-31 23:59:59,1,True,17159300.0,100381905.00000001,7725446.0,45193840.0,un_tourism_alos_imputed,1.0,dlinear
+HKG,total,2024-01-01,"Hong Kong SAR, China",2023-12-31 23:59:59,1,True,21943900.0,128371815.00000001,9708315.0,56793640.0,un_tourism_alos_imputed,1.0,dlinear
 HND,total,2019-01-01,Honduras,2018-12-31 23:59:59,1,True,724000.0,5994720.0,856692.3125,7093412.5,un_tourism_alos_imputed,1.0,dlinear
 HND,total,2020-01-01,Honduras,2019-12-31 23:59:59,1,True,204000.0,1689119.9999999998,778230.75,6443751.0,un_tourism_alos_imputed,1.0,dlinear
-HND,total,2021-01-01,Honduras,2020-12-31 23:59:59,1,True,459000.0,3800520.0,492230.78125,4075670.75,un_tourism_alos_imputed,1.0,dlinear
+HND,total,2021-01-01,Honduras,2020-12-31 23:59:59,1,True,459000.0,3800519.9999999995,492230.78125,4075670.75,un_tourism_alos_imputed,1.0,dlinear
 HND,total,2022-01-01,Honduras,2021-12-31 23:59:59,1,True,844000.0,6988319.999999999,579153.875,4795394.0,un_tourism_alos_imputed,1.0,dlinear
 HND,total,2023-01-01,Honduras,2022-12-31 23:59:59,1,False,,,728230.75,6029751.0,,,dlinear
 HND,total,2024-01-01,Honduras,2023-12-31 23:59:59,1,False,,,617461.5625,5112581.5,,,dlinear
@@ -491,12 +491,12 @@ IDN,total,2021-01-01,Indonesia,2020-12-31 23:59:59,1,True,1546300.0,10050950.0,8
 IDN,total,2022-01-01,Indonesia,2021-12-31 23:59:59,1,True,5764000.0,37466000.0,6444502.0,41889252.0,un_tourism_alos_imputed,1.0,dlinear
 IDN,total,2023-01-01,Indonesia,2022-12-31 23:59:59,1,True,11382000.0,73983000.0,8279207.5,53814844.0,un_tourism_alos_imputed,1.0,dlinear
 IDN,total,2024-01-01,Indonesia,2023-12-31 23:59:59,1,True,13603000.0,88419500.0,7895839.0,51322948.0,un_tourism_alos_imputed,1.0,dlinear
-IND,total,2019-01-01,India,2018-12-31 23:59:59,1,True,17754000.0,187837320.0,15785386.0,167009376.0,un_tourism_alos_imputed,1.0,dlinear
-IND,total,2020-01-01,India,2019-12-31 23:59:59,1,True,2699000.0,28555420.0,16578769.0,175403360.0,un_tourism_alos_imputed,1.0,dlinear
+IND,total,2019-01-01,India,2018-12-31 23:59:59,1,True,17754000.0,187837319.99999997,15785386.0,167009376.0,un_tourism_alos_imputed,1.0,dlinear
+IND,total,2020-01-01,India,2019-12-31 23:59:59,1,True,2699000.0,28555419.999999996,16578769.0,175403360.0,un_tourism_alos_imputed,1.0,dlinear
 IND,total,2021-01-01,India,2020-12-31 23:59:59,1,True,1507000.0,15944059.999999998,8941692.0,94603096.0,un_tourism_alos_imputed,1.0,dlinear
 IND,total,2022-01-01,India,2021-12-31 23:59:59,1,True,6374000.0,67436919.99999999,7745692.5,81949424.0,un_tourism_alos_imputed,1.0,dlinear
-IND,total,2023-01-01,India,2022-12-31 23:59:59,1,True,9405000.0,99504900.0,9218462.0,97531320.0,un_tourism_alos_imputed,1.0,dlinear
-IND,total,2024-01-01,India,2023-12-31 23:59:59,1,True,9824000.0,103937920.0,6500923.0,68779768.0,un_tourism_alos_imputed,1.0,dlinear
+IND,total,2023-01-01,India,2022-12-31 23:59:59,1,True,9405000.0,99504899.99999999,9218462.0,97531320.0,un_tourism_alos_imputed,1.0,dlinear
+IND,total,2024-01-01,India,2023-12-31 23:59:59,1,True,9824000.0,103937919.99999999,6500923.0,68779768.0,un_tourism_alos_imputed,1.0,dlinear
 IRL,total,2019-01-01,Ireland,2018-12-31 23:59:59,1,True,10951000.0,37452420.0,10387077.0,35523800.0,un_tourism_alos_imputed,1.0,dlinear
 IRL,total,2020-01-01,Ireland,2019-12-31 23:59:59,1,False,,,10640076.0,36389060.0,,,dlinear
 IRL,total,2021-01-01,Ireland,2020-12-31 23:59:59,1,False,,,10760462.0,36800776.0,,,dlinear
@@ -546,7 +546,7 @@ JOR,total,2022-01-01,Jordan,2021-12-31 23:59:59,1,True,4276700.0,23521850.0,2787
 JOR,total,2023-01-01,Jordan,2022-12-31 23:59:59,1,True,5346000.0,29403000.0,3920730.75,21564022.0,un_tourism_alos_imputed,1.0,dlinear
 JOR,total,2024-01-01,Jordan,2023-12-31 23:59:59,1,True,5217000.0,28693500.0,3690669.25,20298684.0,un_tourism_alos_imputed,1.0,dlinear
 JPN,total,2019-01-01,Japan,2018-12-31 23:59:59,1,True,31881000.0,186503850.00000003,26924234.0,157506736.0,un_tourism_alos_imputed,1.0,dlinear
-JPN,total,2020-01-01,Japan,2019-12-31 23:59:59,1,True,4115799.8,24077428.83,29169612.0,170642240.0,un_tourism_alos_imputed,1.0,dlinear
+JPN,total,2020-01-01,Japan,2019-12-31 23:59:59,1,True,4115799.8,24077428.830000002,29169612.0,170642240.0,un_tourism_alos_imputed,1.0,dlinear
 JPN,total,2021-01-01,Japan,2020-12-31 23:59:59,1,True,245800.0,1437930.0000000002,15895888.0,92990976.0,un_tourism_alos_imputed,1.0,dlinear
 JPN,total,2022-01-01,Japan,2021-12-31 23:59:59,1,True,3832100.0,22417785.000000004,12498565.0,73116640.0,un_tourism_alos_imputed,1.0,dlinear
 JPN,total,2023-01-01,Japan,2022-12-31 23:59:59,1,True,25066000.0,146636100.0,12208482.0,71419640.0,un_tourism_alos_imputed,1.0,dlinear
@@ -583,7 +583,7 @@ KIR,total,2023-01-01,Kiribati,2022-12-31 23:59:59,1,False,,,3513.076904296875,26
 KIR,total,2024-01-01,Kiribati,2023-12-31 23:59:59,1,False,,,1543.84619140625,11540.25,,,dlinear
 KNA,total,2019-01-01,St. Kitts and Nevis,2018-12-31 23:59:59,1,True,120000.0,777600.0,121384.6171875,786572.3125,un_tourism_alos_imputed,1.0,dlinear
 KNA,total,2020-01-01,St. Kitts and Nevis,2019-12-31 23:59:59,1,True,30000.0,194400.0,118769.234375,769624.625,un_tourism_alos_imputed,1.0,dlinear
-KNA,total,2021-01-01,St. Kitts and Nevis,2020-12-31 23:59:59,1,True,20200.0,130896.0,70384.6171875,456092.3125,un_tourism_alos_imputed,1.0,dlinear
+KNA,total,2021-01-01,St. Kitts and Nevis,2020-12-31 23:59:59,1,True,20200.0,130896.00000000001,70384.6171875,456092.3125,un_tourism_alos_imputed,1.0,dlinear
 KNA,total,2022-01-01,St. Kitts and Nevis,2021-12-31 23:59:59,1,True,79800.0,517104.00000000006,60876.921875,394482.46875,un_tourism_alos_imputed,1.0,dlinear
 KNA,total,2023-01-01,St. Kitts and Nevis,2022-12-31 23:59:59,1,False,,,83753.84375,542724.9375,,,dlinear
 KNA,total,2024-01-01,St. Kitts and Nevis,2023-12-31 23:59:59,1,False,,,59892.30859375,388102.15625,,,dlinear
@@ -659,15 +659,15 @@ LVA,total,2021-01-01,Latvia,2020-12-31 23:59:59,1,True,478000.0,1860675.0,124069
 LVA,total,2022-01-01,Latvia,2021-12-31 23:59:59,1,False,,,1053923.125,2829918.75,,,dlinear
 LVA,total,2023-01-01,Latvia,2022-12-31 23:59:59,1,False,,,938461.5625,2628079.0,,,dlinear
 LVA,total,2024-01-01,Latvia,2023-12-31 23:59:59,1,False,,,526615.375,1808456.875,,,dlinear
-MAC,total,2019-01-01,"Macao SAR, China",2018-12-31 23:59:59,1,True,18633000.0,109003050.0,16895506.0,98838728.0,un_tourism_alos_imputed,1.0,dlinear
-MAC,total,2020-01-01,"Macao SAR, China",2019-12-31 23:59:59,1,True,2822037.0,16508916.45,17614876.0,103047032.0,un_tourism_alos_imputed,1.0,dlinear
+MAC,total,2019-01-01,"Macao SAR, China",2018-12-31 23:59:59,1,True,18633000.0,109003050.00000001,16895506.0,98838728.0,un_tourism_alos_imputed,1.0,dlinear
+MAC,total,2020-01-01,"Macao SAR, China",2019-12-31 23:59:59,1,True,2822037.0,16508916.450000001,17614876.0,103047032.0,un_tourism_alos_imputed,1.0,dlinear
 MAC,total,2021-01-01,"Macao SAR, China",2020-12-31 23:59:59,1,True,3696800.0,21626280.000000004,9684637.0,56655124.0,un_tourism_alos_imputed,1.0,dlinear
 MAC,total,2022-01-01,"Macao SAR, China",2021-12-31 23:59:59,1,True,2484028.0,14531563.8,9331126.0,54587100.0,un_tourism_alos_imputed,1.0,dlinear
 MAC,total,2023-01-01,"Macao SAR, China",2022-12-31 23:59:59,1,True,14227229.0,83229289.65,7572235.0,44297564.0,un_tourism_alos_imputed,1.0,dlinear
-MAC,total,2024-01-01,"Macao SAR, China",2023-12-31 23:59:59,1,True,16043768.0,93856042.8,9004583.0,52676808.0,un_tourism_alos_imputed,1.0,dlinear
+MAC,total,2024-01-01,"Macao SAR, China",2023-12-31 23:59:59,1,True,16043768.0,93856042.80000001,9004583.0,52676808.0,un_tourism_alos_imputed,1.0,dlinear
 MAR,total,2019-01-01,Morocco,2018-12-31 23:59:59,1,True,12932000.0,17414773.0,11416308.0,95152384.0,oecd_observed,0.0,dlinear
 MAR,total,2020-01-01,Morocco,2019-12-31 23:59:59,1,True,2778000.0,3479557.0,11960769.0,51990192.0,oecd_observed,0.0,dlinear
-MAR,total,2021-01-01,Morocco,2020-12-31 23:59:59,1,True,3722000.0,23541650.0,6927923.0,38804204.0,un_tourism_alos_imputed,1.0,dlinear
+MAR,total,2021-01-01,Morocco,2020-12-31 23:59:59,1,True,3722000.0,23541649.999999996,6927923.0,38804204.0,un_tourism_alos_imputed,1.0,dlinear
 MAR,total,2022-01-01,Morocco,2021-12-31 23:59:59,1,True,10869000.0,11068976.0,6993846.0,45043840.0,oecd_observed,0.0,dlinear
 MAR,total,2023-01-01,Morocco,2022-12-31 23:59:59,1,False,,,10331616.0,13397163.0,,,dlinear
 MAR,total,2024-01-01,Morocco,2023-12-31 23:59:59,1,False,,,7829692.5,9693207.0,,,dlinear
@@ -676,10 +676,10 @@ MCO,total,2020-01-01,Monaco,2019-12-31 23:59:59,1,True,172037.0,588366.54,352846
 MCO,total,2021-01-01,Monaco,2020-12-31 23:59:59,1,True,220052.0,752577.84,256481.46875,877166.75,un_tourism_alos_imputed,1.0,dlinear
 MCO,total,2022-01-01,Monaco,2021-12-31 23:59:59,1,True,290180.0,992415.6,266415.46875,911140.9375,un_tourism_alos_imputed,1.0,dlinear
 MCO,total,2023-01-01,Monaco,2022-12-31 23:59:59,1,True,341248.0,1167068.16,298103.78125,1019515.0,un_tourism_alos_imputed,1.0,dlinear
-MCO,total,2024-01-01,Monaco,2023-12-31 23:59:59,1,True,348258.0,1191042.36,275932.0,943687.375,un_tourism_alos_imputed,1.0,dlinear
+MCO,total,2024-01-01,Monaco,2023-12-31 23:59:59,1,True,348258.0,1191042.3599999999,275932.0,943687.375,un_tourism_alos_imputed,1.0,dlinear
 MDA,total,2019-01-01,Moldova,2018-12-31 23:59:59,1,True,174000.0,661200.0,135661.53125,515513.84375,un_tourism_alos_imputed,1.0,dlinear
-MDA,total,2020-01-01,Moldova,2019-12-31 23:59:59,1,True,28732.0,109181.6,154384.609375,586661.5625,un_tourism_alos_imputed,1.0,dlinear
-MDA,total,2021-01-01,Moldova,2020-12-31 23:59:59,1,True,68852.0,261637.6,85778.765625,325959.28125,un_tourism_alos_imputed,1.0,dlinear
+MDA,total,2020-01-01,Moldova,2019-12-31 23:59:59,1,True,28732.0,109181.59999999999,154384.609375,586661.5625,un_tourism_alos_imputed,1.0,dlinear
+MDA,total,2021-01-01,Moldova,2020-12-31 23:59:59,1,True,68852.0,261637.59999999998,85778.765625,325959.28125,un_tourism_alos_imputed,1.0,dlinear
 MDA,total,2022-01-01,Moldova,2021-12-31 23:59:59,1,True,162086.0,615926.7999999999,101899.6953125,387218.78125,un_tourism_alos_imputed,1.0,dlinear
 MDA,total,2023-01-01,Moldova,2022-12-31 23:59:59,1,True,195447.0,742698.6,148322.0,563623.625,un_tourism_alos_imputed,1.0,dlinear
 MDA,total,2024-01-01,Moldova,2023-12-31 23:59:59,1,True,254020.0,965276.0,131845.765625,501013.875,un_tourism_alos_imputed,1.0,dlinear
@@ -711,8 +711,8 @@ MKD,total,2019-01-01,North Macedonia,2018-12-31 23:59:59,1,True,758000.0,2880400
 MKD,total,2020-01-01,North Macedonia,2019-12-31 23:59:59,1,True,118000.0,448400.0,668000.0,2538400.0,un_tourism_alos_imputed,1.0,dlinear
 MKD,total,2021-01-01,North Macedonia,2020-12-31 23:59:59,1,True,294000.0,1117200.0,370384.625,1407461.5,un_tourism_alos_imputed,1.0,dlinear
 MKD,total,2022-01-01,North Macedonia,2021-12-31 23:59:59,1,True,537000.0,2040600.0,443230.78125,1684276.875,un_tourism_alos_imputed,1.0,dlinear
-MKD,total,2023-01-01,North Macedonia,2022-12-31 23:59:59,1,True,734139.0,2789728.2,554076.9375,2105492.25,un_tourism_alos_imputed,1.0,dlinear
-MKD,total,2024-01-01,North Macedonia,2023-12-31 23:59:59,1,True,830179.0,3154680.2,495536.375,1883038.125,un_tourism_alos_imputed,1.0,dlinear
+MKD,total,2023-01-01,North Macedonia,2022-12-31 23:59:59,1,True,734139.0,2789728.1999999997,554076.9375,2105492.25,un_tourism_alos_imputed,1.0,dlinear
+MKD,total,2024-01-01,North Macedonia,2023-12-31 23:59:59,1,True,830179.0,3154680.1999999997,495536.375,1883038.125,un_tourism_alos_imputed,1.0,dlinear
 MLI,total,2019-01-01,Mali,2018-12-31 23:59:59,1,True,217000.0,1696939.9999999998,186384.609375,1457527.75,un_tourism_alos_imputed,1.0,dlinear
 MLI,total,2020-01-01,Mali,2019-12-31 23:59:59,1,True,75000.0,586500.0,200538.46875,1568210.75,un_tourism_alos_imputed,1.0,dlinear
 MLI,total,2021-01-01,Mali,2020-12-31 23:59:59,1,True,168000.0,1313760.0,132076.921875,1032841.5625,un_tourism_alos_imputed,1.0,dlinear
@@ -751,7 +751,7 @@ MNP,total,2023-01-01,Northern Mariana Islands,2022-12-31 23:59:59,1,False,,,2083
 MNP,total,2024-01-01,Northern Mariana Islands,2023-12-31 23:59:59,1,False,,,86846.15625,508050.0,,,dlinear
 MOZ,total,2019-01-01,Mozambique,2018-12-31 23:59:59,1,True,2019000.0,15788579.999999998,2191923.0,17140836.0,un_tourism_alos_imputed,1.0,dlinear
 MOZ,total,2020-01-01,Mozambique,2019-12-31 23:59:59,1,True,952000.0,7444639.999999999,1913769.25,14965674.0,un_tourism_alos_imputed,1.0,dlinear
-MOZ,total,2021-01-01,Mozambique,2020-12-31 23:59:59,1,True,492000.0,3847440.0,1324153.875,10354882.0,un_tourism_alos_imputed,1.0,dlinear
+MOZ,total,2021-01-01,Mozambique,2020-12-31 23:59:59,1,True,492000.0,3847439.9999999995,1324153.875,10354882.0,un_tourism_alos_imputed,1.0,dlinear
 MOZ,total,2022-01-01,Mozambique,2021-12-31 23:59:59,1,False,,,1337461.5,10458949.0,,,dlinear
 MOZ,total,2023-01-01,Mozambique,2022-12-31 23:59:59,1,False,,,997230.75,7798344.5,,,dlinear
 MOZ,total,2024-01-01,Mozambique,2023-12-31 23:59:59,1,False,,,633538.4375,4954271.0,,,dlinear
@@ -781,14 +781,14 @@ MYS,total,2023-01-01,Malaysia,2022-12-31 23:59:59,1,False,,,13797617.0,89684496.
 MYS,total,2024-01-01,Malaysia,2023-12-31 23:59:59,1,False,,,7541154.0,49017500.0,,,dlinear
 NAM,total,2019-01-01,Namibia,2018-12-31 23:59:59,1,True,1596000.0,12480719.999999998,1493769.25,11681278.0,un_tourism_alos_imputed,1.0,dlinear
 NAM,total,2020-01-01,Namibia,2019-12-31 23:59:59,1,True,169600.0,1326272.0,1546461.5,12093329.0,un_tourism_alos_imputed,1.0,dlinear
-NAM,total,2021-01-01,Namibia,2020-12-31 23:59:59,1,True,232800.0,1820496.0,795092.3125,6217622.0,un_tourism_alos_imputed,1.0,dlinear
-NAM,total,2022-01-01,Namibia,2021-12-31 23:59:59,1,True,461000.0,3605020.0,740246.125,5788725.0,un_tourism_alos_imputed,1.0,dlinear
+NAM,total,2021-01-01,Namibia,2020-12-31 23:59:59,1,True,232800.0,1820495.9999999998,795092.3125,6217622.0,un_tourism_alos_imputed,1.0,dlinear
+NAM,total,2022-01-01,Namibia,2021-12-31 23:59:59,1,True,461000.0,3605019.9999999995,740246.125,5788725.0,un_tourism_alos_imputed,1.0,dlinear
 NAM,total,2023-01-01,Namibia,2022-12-31 23:59:59,1,True,864000.0,6756479.999999999,770261.5625,6023446.0,un_tourism_alos_imputed,1.0,dlinear
 NAM,total,2024-01-01,Namibia,2023-12-31 23:59:59,1,False,,,570784.625,4463535.5,,,dlinear
 NCL,total,2019-01-01,New Caledonia,2018-12-31 23:59:59,1,True,131000.0,766350.0000000001,117923.078125,689850.0,un_tourism_alos_imputed,1.0,dlinear
 NCL,total,2020-01-01,New Caledonia,2019-12-31 23:59:59,1,True,32136.002,187995.6117,124769.234375,729900.0,un_tourism_alos_imputed,1.0,dlinear
 NCL,total,2021-01-01,New Caledonia,2020-12-31 23:59:59,1,True,13825.0,80876.25000000001,73842.4609375,431978.34375,un_tourism_alos_imputed,1.0,dlinear
-NCL,total,2022-01-01,New Caledonia,2021-12-31 23:59:59,1,True,78748.0,460675.8000000001,56916.23046875,332959.9375,un_tourism_alos_imputed,1.0,dlinear
+NCL,total,2022-01-01,New Caledonia,2021-12-31 23:59:59,1,True,78748.0,460675.80000000005,56916.23046875,332959.9375,un_tourism_alos_imputed,1.0,dlinear
 NCL,total,2023-01-01,New Caledonia,2022-12-31 23:59:59,1,True,125097.0,731817.4500000001,86245.921875,504538.71875,un_tourism_alos_imputed,1.0,dlinear
 NCL,total,2024-01-01,New Caledonia,2023-12-31 23:59:59,1,True,59399.0,347484.15,84368.921875,493558.21875,un_tourism_alos_imputed,1.0,dlinear
 NER,total,2019-01-01,Niger,2018-12-31 23:59:59,1,True,192000.0,1501440.0,150384.609375,1176007.75,un_tourism_alos_imputed,1.0,dlinear
@@ -798,14 +798,14 @@ NER,total,2022-01-01,Niger,2021-12-31 23:59:59,1,False,,,115384.6171875,902307.6
 NER,total,2023-01-01,Niger,2022-12-31 23:59:59,1,False,,,117923.078125,922158.4375,,,dlinear
 NER,total,2024-01-01,Niger,2023-12-31 23:59:59,1,False,,,85000.0,664700.0,,,dlinear
 NGA,total,2019-01-01,Nigeria,2018-12-31 23:59:59,1,True,2005000.0,15679099.999999998,1738307.75,13593566.0,un_tourism_alos_imputed,1.0,dlinear
-NGA,total,2020-01-01,Nigeria,2019-12-31 23:59:59,1,True,502000.0,3925640.0,1960307.75,15329607.0,un_tourism_alos_imputed,1.0,dlinear
-NGA,total,2021-01-01,Nigeria,2020-12-31 23:59:59,1,True,518000.0,4050760.0,1168692.25,9139174.0,un_tourism_alos_imputed,1.0,dlinear
-NGA,total,2022-01-01,Nigeria,2021-12-31 23:59:59,1,True,528360.0,4131775.2,1076692.25,8419734.0,un_tourism_alos_imputed,1.0,dlinear
-NGA,total,2023-01-01,Nigeria,2022-12-31 23:59:59,1,True,528360.0,4131775.2,979886.125,7662710.0,un_tourism_alos_imputed,1.0,dlinear
+NGA,total,2020-01-01,Nigeria,2019-12-31 23:59:59,1,True,502000.0,3925639.9999999995,1960307.75,15329607.0,un_tourism_alos_imputed,1.0,dlinear
+NGA,total,2021-01-01,Nigeria,2020-12-31 23:59:59,1,True,518000.0,4050759.9999999995,1168692.25,9139174.0,un_tourism_alos_imputed,1.0,dlinear
+NGA,total,2022-01-01,Nigeria,2021-12-31 23:59:59,1,True,528360.0,4131775.1999999997,1076692.25,8419734.0,un_tourism_alos_imputed,1.0,dlinear
+NGA,total,2023-01-01,Nigeria,2022-12-31 23:59:59,1,True,528360.0,4131775.1999999997,979886.125,7662710.0,un_tourism_alos_imputed,1.0,dlinear
 NGA,total,2024-01-01,Nigeria,2023-12-31 23:59:59,1,True,538927.2,4214410.703999999,519452.3125,4062117.5,un_tourism_alos_imputed,1.0,dlinear
 NIC,total,2019-01-01,Nicaragua,2018-12-31 23:59:59,1,True,1295000.0,10722600.0,1355923.125,11227042.0,un_tourism_alos_imputed,1.0,dlinear
 NIC,total,2020-01-01,Nicaragua,2019-12-31 23:59:59,1,True,384000.0,3179519.9999999995,1394153.875,11543594.0,un_tourism_alos_imputed,1.0,dlinear
-NIC,total,2021-01-01,Nicaragua,2020-12-31 23:59:59,1,True,222400.0,1841472.0,952846.125,7889566.0,un_tourism_alos_imputed,1.0,dlinear
+NIC,total,2021-01-01,Nicaragua,2020-12-31 23:59:59,1,True,222400.0,1841471.9999999998,952846.125,7889566.0,un_tourism_alos_imputed,1.0,dlinear
 NIC,total,2022-01-01,Nicaragua,2021-12-31 23:59:59,1,True,817900.0,6772211.999999999,635369.25,5260857.0,un_tourism_alos_imputed,1.0,dlinear
 NIC,total,2023-01-01,Nicaragua,2022-12-31 23:59:59,1,False,,,885515.375,7332066.5,,,dlinear
 NIC,total,2024-01-01,Nicaragua,2023-12-31 23:59:59,1,False,,,638584.625,5287480.5,,,dlinear
@@ -831,12 +831,12 @@ NZL,total,2019-01-01,New Zealand,2018-12-31 23:59:59,1,True,3702000.0,21656700.0
 NZL,total,2020-01-01,New Zealand,2019-12-31 23:59:59,1,True,948612.0,5549380.2,3587307.75,20985752.0,un_tourism_alos_imputed,1.0,dlinear
 NZL,total,2021-01-01,New Zealand,2020-12-31 23:59:59,1,True,204882.0,1198559.7000000002,2172945.0,12711726.0,un_tourism_alos_imputed,1.0,dlinear
 NZL,total,2022-01-01,New Zealand,2021-12-31 23:59:59,1,True,1389056.0,8125977.600000001,1602214.25,9372954.0,un_tourism_alos_imputed,1.0,dlinear
-NZL,total,2023-01-01,New Zealand,2022-12-31 23:59:59,1,True,2827557.0,16541208.45,1975760.5,11558198.0,un_tourism_alos_imputed,1.0,dlinear
-NZL,total,2024-01-01,New Zealand,2023-12-31 23:59:59,1,True,3175839.0,18578658.15,1937021.875,11331578.0,un_tourism_alos_imputed,1.0,dlinear
+NZL,total,2023-01-01,New Zealand,2022-12-31 23:59:59,1,True,2827557.0,16541208.450000001,1975760.5,11558198.0,un_tourism_alos_imputed,1.0,dlinear
+NZL,total,2024-01-01,New Zealand,2023-12-31 23:59:59,1,True,3175839.0,18578658.150000002,1937021.875,11331578.0,un_tourism_alos_imputed,1.0,dlinear
 OMN,total,2019-01-01,Oman,2018-12-31 23:59:59,1,True,2500000.0,12375000.0,2184153.75,10811562.0,un_tourism_alos_imputed,1.0,dlinear
 OMN,total,2020-01-01,Oman,2019-12-31 23:59:59,1,True,622400.0,3080880.0,2419769.25,11977858.0,un_tourism_alos_imputed,1.0,dlinear
 OMN,total,2021-01-01,Oman,2020-12-31 23:59:59,1,True,464000.0,2296800.0,1417061.5,7014455.0,un_tourism_alos_imputed,1.0,dlinear
-OMN,total,2022-01-01,Oman,2021-12-31 23:59:59,1,True,2105580.8,10422624.96,1198030.75,5930252.5,un_tourism_alos_imputed,1.0,dlinear
+OMN,total,2022-01-01,Oman,2021-12-31 23:59:59,1,True,2105580.8,10422624.959999999,1198030.75,5930252.5,un_tourism_alos_imputed,1.0,dlinear
 OMN,total,2023-01-01,Oman,2022-12-31 23:59:59,1,True,2849060.2,14102847.990000002,1986574.0,9833542.0,un_tourism_alos_imputed,1.0,dlinear
 OMN,total,2024-01-01,Oman,2023-12-31 23:59:59,1,True,2659001.5,13162057.425,1923277.125,9520222.0,un_tourism_alos_imputed,1.0,dlinear
 PAK,total,2019-01-01,Pakistan,2018-12-31 23:59:59,1,False,,,966000.0,6109951.0,,,dlinear
@@ -847,7 +847,7 @@ PAK,total,2023-01-01,Pakistan,2022-12-31 23:59:59,1,False,,,966000.0,6109951.0,,
 PAK,total,2024-01-01,Pakistan,2023-12-31 23:59:59,1,False,,,966000.0,6109951.0,,,dlinear
 PAN,total,2019-01-01,Panama,2018-12-31 23:59:59,1,True,1753000.0,11359440.0,1899923.125,12311502.0,un_tourism_alos_imputed,1.0,dlinear
 PAN,total,2020-01-01,Panama,2019-12-31 23:59:59,1,True,414000.0,2682720.0,1814076.875,11755218.0,un_tourism_alos_imputed,1.0,dlinear
-PAN,total,2021-01-01,Panama,2020-12-31 23:59:59,1,True,618000.0,4004640.000000001,1062153.875,6882757.0,un_tourism_alos_imputed,1.0,dlinear
+PAN,total,2021-01-01,Panama,2020-12-31 23:59:59,1,True,618000.0,4004640.0000000005,1062153.875,6882757.0,un_tourism_alos_imputed,1.0,dlinear
 PAN,total,2022-01-01,Panama,2021-12-31 23:59:59,1,True,1488000.0,9642240.0,1048692.25,6795526.0,un_tourism_alos_imputed,1.0,dlinear
 PAN,total,2023-01-01,Panama,2022-12-31 23:59:59,1,False,,,1420000.0,9201600.0,,,dlinear
 PAN,total,2024-01-01,Panama,2023-12-31 23:59:59,1,False,,,1090615.375,7067187.5,,,dlinear
@@ -864,7 +864,7 @@ PHL,total,2022-01-01,Philippines,2021-12-31 23:59:59,1,True,2654000.0,17251000.0
 PHL,total,2023-01-01,Philippines,2022-12-31 23:59:59,1,False,,,4097615.5,26634504.0,,,dlinear
 PHL,total,2024-01-01,Philippines,2023-12-31 23:59:59,1,False,,,2102153.75,13664000.0,,,dlinear
 PLW,total,2019-01-01,Palau,2018-12-31 23:59:59,1,True,94000.0,549900.0,127000.0,742950.0,un_tourism_alos_imputed,1.0,dlinear
-PLW,total,2020-01-01,Palau,2019-12-31 23:59:59,1,True,18400.0,107640.0,110692.3046875,647550.0,un_tourism_alos_imputed,1.0,dlinear
+PLW,total,2020-01-01,Palau,2019-12-31 23:59:59,1,True,18400.0,107640.00000000001,110692.3046875,647550.0,un_tourism_alos_imputed,1.0,dlinear
 PLW,total,2021-01-01,Palau,2020-12-31 23:59:59,1,False,,,63138.4609375,369360.0,,,dlinear
 PLW,total,2022-01-01,Palau,2021-12-31 23:59:59,1,False,,,51169.23046875,299340.0,,,dlinear
 PLW,total,2023-01-01,Palau,2022-12-31 23:59:59,1,False,,,41661.5390625,243720.0,,,dlinear
@@ -931,7 +931,7 @@ RUS,total,2023-01-01,Russian Federation,2022-12-31 23:59:59,1,False,,,11915924.0
 RUS,total,2024-01-01,Russian Federation,2023-12-31 23:59:59,1,False,,,6359000.0,21747778.0,,,dlinear
 RWA,total,2019-01-01,Rwanda,2018-12-31 23:59:59,1,True,1544000.0,12074079.999999998,1459615.375,11414191.0,un_tourism_alos_imputed,1.0,dlinear
 RWA,total,2020-01-01,Rwanda,2019-12-31 23:59:59,1,True,460000.0,3597199.9999999995,1467461.5,11475550.0,un_tourism_alos_imputed,1.0,dlinear
-RWA,total,2021-01-01,Rwanda,2020-12-31 23:59:59,1,True,480000.0,3753600.0,947000.0,7405539.5,un_tourism_alos_imputed,1.0,dlinear
+RWA,total,2021-01-01,Rwanda,2020-12-31 23:59:59,1,True,480000.0,3753599.9999999995,947000.0,7405539.5,un_tourism_alos_imputed,1.0,dlinear
 RWA,total,2022-01-01,Rwanda,2021-12-31 23:59:59,1,False,,,910769.25,7122215.5,,,dlinear
 RWA,total,2023-01-01,Rwanda,2022-12-31 23:59:59,1,False,,,805846.125,6301717.0,,,dlinear
 RWA,total,2024-01-01,Rwanda,2023-12-31 23:59:59,1,False,,,473846.15625,3705477.0,,,dlinear
@@ -955,7 +955,7 @@ SEN,total,2023-01-01,Senegal,2022-12-31 23:59:59,1,False,,,1365000.0,10674302.0,
 SEN,total,2024-01-01,Senegal,2023-12-31 23:59:59,1,False,,,1365000.0,10674302.0,,,dlinear
 SGP,total,2019-01-01,Singapore,2018-12-31 23:59:59,1,True,15119000.0,88446150.00000001,13671921.0,79980752.0,un_tourism_alos_imputed,1.0,dlinear
 SGP,total,2020-01-01,Singapore,2019-12-31 23:59:59,1,True,2086000.0,12203100.000000002,14312386.0,83727448.0,un_tourism_alos_imputed,1.0,dlinear
-SGP,total,2021-01-01,Singapore,2020-12-31 23:59:59,1,True,325000.0,1901250.0,7692769.0,45002692.0,un_tourism_alos_imputed,1.0,dlinear
+SGP,total,2021-01-01,Singapore,2020-12-31 23:59:59,1,True,325000.0,1901250.0000000002,7692769.0,45002692.0,un_tourism_alos_imputed,1.0,dlinear
 SGP,total,2022-01-01,Singapore,2021-12-31 23:59:59,1,True,5344000.0,31262400.000000004,6013231.0,35177400.0,un_tourism_alos_imputed,1.0,dlinear
 SGP,total,2023-01-01,Singapore,2022-12-31 23:59:59,1,True,10812000.0,63250200.00000001,7715000.0,45132752.0,un_tourism_alos_imputed,1.0,dlinear
 SGP,total,2024-01-01,Singapore,2023-12-31 23:59:59,1,True,13025000.0,76196250.0,6899769.0,40363652.0,un_tourism_alos_imputed,1.0,dlinear
@@ -965,7 +965,7 @@ SLB,total,2021-01-01,Solomon Islands,2020-12-31 23:59:59,1,True,700.0,5232.5,146
 SLB,total,2022-01-01,Solomon Islands,2021-12-31 23:59:59,1,False,,,11523.0771484375,86135.0,,,dlinear
 SLB,total,2023-01-01,Solomon Islands,2022-12-31 23:59:59,1,False,,,9661.5380859375,72220.0,,,dlinear
 SLB,total,2024-01-01,Solomon Islands,2023-12-31 23:59:59,1,False,,,1838.4615478515625,13742.5,,,dlinear
-SLE,total,2019-01-01,Sierra Leone,2018-12-31 23:59:59,1,True,63000.0,492660.0,46230.76953125,361524.625,un_tourism_alos_imputed,1.0,dlinear
+SLE,total,2019-01-01,Sierra Leone,2018-12-31 23:59:59,1,True,63000.0,492659.99999999994,46230.76953125,361524.625,un_tourism_alos_imputed,1.0,dlinear
 SLE,total,2020-01-01,Sierra Leone,2019-12-31 23:59:59,1,True,24000.0,187680.0,59153.84765625,462583.0625,un_tourism_alos_imputed,1.0,dlinear
 SLE,total,2021-01-01,Sierra Leone,2020-12-31 23:59:59,1,True,40000.0,312800.0,37846.15234375,295956.9375,un_tourism_alos_imputed,1.0,dlinear
 SLE,total,2022-01-01,Sierra Leone,2021-12-31 23:59:59,1,False,,,45769.23046875,357915.375,,,dlinear
@@ -991,7 +991,7 @@ SRB,total,2023-01-01,Serbia,2022-12-31 23:59:59,1,True,2134305.0,8110359.0,16243
 SRB,total,2024-01-01,Serbia,2023-12-31 23:59:59,1,True,2384735.0,9061993.0,1489856.625,5661455.5,un_tourism_alos_imputed,1.0,dlinear
 STP,total,2019-01-01,São Tomé and Principe,2018-12-31 23:59:59,1,True,34900.0,272918.0,30307.69140625,237006.15625,un_tourism_alos_imputed,1.0,dlinear
 STP,total,2020-01-01,São Tomé and Principe,2019-12-31 23:59:59,1,True,10700.0,83674.0,32476.923828125,253969.53125,un_tourism_alos_imputed,1.0,dlinear
-STP,total,2021-01-01,São Tomé and Principe,2020-12-31 23:59:59,1,True,15100.0,118082.0,19907.69140625,155678.15625,un_tourism_alos_imputed,1.0,dlinear
+STP,total,2021-01-01,São Tomé and Principe,2020-12-31 23:59:59,1,True,15100.0,118081.99999999999,19907.69140625,155678.15625,un_tourism_alos_imputed,1.0,dlinear
 STP,total,2022-01-01,São Tomé and Principe,2021-12-31 23:59:59,1,False,,,21915.384765625,171378.3125,,,dlinear
 STP,total,2023-01-01,São Tomé and Principe,2022-12-31 23:59:59,1,False,,,20853.845703125,163077.078125,,,dlinear
 STP,total,2024-01-01,São Tomé and Principe,2023-12-31 23:59:59,1,False,,,13746.154296875,107494.921875,,,dlinear
@@ -1025,7 +1025,7 @@ SWZ,total,2021-01-01,Eswatini,2020-12-31 23:59:59,1,True,170300.0,1331746.0,5001
 SWZ,total,2022-01-01,Eswatini,2021-12-31 23:59:59,1,True,393000.0,3073259.9999999995,399523.0625,3124269.5,un_tourism_alos_imputed,1.0,dlinear
 SWZ,total,2023-01-01,Eswatini,2022-12-31 23:59:59,1,False,,,448846.15625,3509977.0,,,dlinear
 SWZ,total,2024-01-01,Eswatini,2023-12-31 23:59:59,1,False,,,314546.15625,2459751.0,,,dlinear
-SXM,total,2019-01-01,Sint Maarten (Dutch part),2018-12-31 23:59:59,1,True,320000.0,2073600.0,322769.21875,2091544.625,un_tourism_alos_imputed,1.0,dlinear
+SXM,total,2019-01-01,Sint Maarten (Dutch part),2018-12-31 23:59:59,1,True,320000.0,2073600.0000000002,322769.21875,2091544.625,un_tourism_alos_imputed,1.0,dlinear
 SXM,total,2020-01-01,Sint Maarten (Dutch part),2019-12-31 23:59:59,1,True,106000.0,686880.0,379384.625,2458412.25,un_tourism_alos_imputed,1.0,dlinear
 SXM,total,2021-01-01,Sint Maarten (Dutch part),2020-12-31 23:59:59,1,True,249000.0,1613520.0,219076.921875,1419618.5,un_tourism_alos_imputed,1.0,dlinear
 SXM,total,2022-01-01,Sint Maarten (Dutch part),2021-12-31 23:59:59,1,True,373000.0,2417040.0,221615.390625,1436067.75,un_tourism_alos_imputed,1.0,dlinear
@@ -1056,7 +1056,7 @@ TCD,total,2022-01-01,Chad,2021-12-31 23:59:59,1,False,,,52153.84765625,407843.06
 TCD,total,2023-01-01,Chad,2022-12-31 23:59:59,1,False,,,49769.23046875,389195.375,,,dlinear
 TCD,total,2024-01-01,Chad,2023-12-31 23:59:59,1,False,,,31076.923828125,243021.53125,,,dlinear
 TGO,total,2019-01-01,Togo,2018-12-31 23:59:59,1,True,876000.0,6850319.999999999,458076.9375,3582161.5,un_tourism_alos_imputed,1.0,dlinear
-TGO,total,2020-01-01,Togo,2019-12-31 23:59:59,1,True,482000.0,3769240.0,659307.6875,5155786.0,un_tourism_alos_imputed,1.0,dlinear
+TGO,total,2020-01-01,Togo,2019-12-31 23:59:59,1,True,482000.0,3769239.9999999995,659307.6875,5155786.0,un_tourism_alos_imputed,1.0,dlinear
 TGO,total,2021-01-01,Togo,2020-12-31 23:59:59,1,False,,,529153.875,4137983.0,,,dlinear
 TGO,total,2022-01-01,Togo,2021-12-31 23:59:59,1,False,,,540307.6875,4225206.0,,,dlinear
 TGO,total,2023-01-01,Togo,2022-12-31 23:59:59,1,False,,,603230.75,4717264.5,,,dlinear
@@ -1095,7 +1095,7 @@ TTO,total,2019-01-01,Trinidad and Tobago,2018-12-31 23:59:59,1,True,388600.0,251
 TTO,total,2020-01-01,Trinidad and Tobago,2019-12-31 23:59:59,1,True,95300.0,617544.0,394646.15625,2557307.0,un_tourism_alos_imputed,1.0,dlinear
 TTO,total,2021-01-01,Trinidad and Tobago,2020-12-31 23:59:59,1,True,40600.0,263088.0,231538.46875,1500369.25,un_tourism_alos_imputed,1.0,dlinear
 TTO,total,2022-01-01,Trinidad and Tobago,2021-12-31 23:59:59,1,True,226500.0,1467720.0,174623.078125,1131557.5,un_tourism_alos_imputed,1.0,dlinear
-TTO,total,2023-01-01,Trinidad and Tobago,2022-12-31 23:59:59,1,True,309000.0,2002320.0,251984.609375,1632860.25,un_tourism_alos_imputed,1.0,dlinear
+TTO,total,2023-01-01,Trinidad and Tobago,2022-12-31 23:59:59,1,True,309000.0,2002320.0000000002,251984.609375,1632860.25,un_tourism_alos_imputed,1.0,dlinear
 TTO,total,2024-01-01,Trinidad and Tobago,2023-12-31 23:59:59,1,True,334000.0,2164320.0,216253.84375,1401324.875,un_tourism_alos_imputed,1.0,dlinear
 TUN,total,2019-01-01,Tunisia,2018-12-31 23:59:59,1,True,9429000.0,59638424.99999999,7100384.5,44909932.0,un_tourism_alos_imputed,1.0,dlinear
 TUN,total,2020-01-01,Tunisia,2019-12-31 23:59:59,1,True,2012000.0,12725899.999999998,8019231.0,50721636.0,un_tourism_alos_imputed,1.0,dlinear
@@ -1122,8 +1122,8 @@ TZA,total,2022-01-01,Tanzania,2021-12-31 23:59:59,1,True,1455000.0,11378100.0,10
 TZA,total,2023-01-01,Tanzania,2022-12-31 23:59:59,1,False,,,1343976.875,10509898.0,,,dlinear
 TZA,total,2024-01-01,Tanzania,2023-12-31 23:59:59,1,False,,,1148515.375,8981390.0,,,dlinear
 UGA,total,2019-01-01,Uganda,2018-12-31 23:59:59,1,True,1543000.0,12066259.999999998,1421461.5,11115829.0,un_tourism_alos_imputed,1.0,dlinear
-UGA,total,2020-01-01,Uganda,2019-12-31 23:59:59,1,True,473000.0,3698860.0,1461615.375,11429830.0,un_tourism_alos_imputed,1.0,dlinear
-UGA,total,2021-01-01,Uganda,2020-12-31 23:59:59,1,True,513000.0,4011660.0,920615.375,7199215.0,un_tourism_alos_imputed,1.0,dlinear
+UGA,total,2020-01-01,Uganda,2019-12-31 23:59:59,1,True,473000.0,3698859.9999999995,1461615.375,11429830.0,un_tourism_alos_imputed,1.0,dlinear
+UGA,total,2021-01-01,Uganda,2020-12-31 23:59:59,1,True,513000.0,4011659.9999999995,920615.375,7199215.0,un_tourism_alos_imputed,1.0,dlinear
 UGA,total,2022-01-01,Uganda,2021-12-31 23:59:59,1,False,,,894692.3125,6996495.0,,,dlinear
 UGA,total,2023-01-01,Uganda,2022-12-31 23:59:59,1,False,,,826846.125,6465938.5,,,dlinear
 UGA,total,2024-01-01,Uganda,2023-12-31 23:59:59,1,False,,,500692.3125,3915413.75,,,dlinear
@@ -1145,7 +1145,7 @@ USA,total,2021-01-01,United States,2020-12-31 23:59:59,1,True,22280146.0,1079263
 USA,total,2022-01-01,United States,2021-12-31 23:59:59,1,True,50770684.0,193129051.0,44122988.0,136316016.0,oecd_observed,0.0,dlinear
 USA,total,2023-01-01,United States,2022-12-31 23:59:59,1,True,66349860.0,200703422.0,54973468.0,177882256.0,oecd_observed,0.0,dlinear
 USA,total,2024-01-01,United States,2023-12-31 23:59:59,1,True,72390320.0,198471677.0,47257564.0,173791456.0,oecd_observed,0.0,dlinear
-UZB,total,2019-01-01,Uzbekistan,2018-12-31 23:59:59,1,True,6749000.0,29493130.0,3831615.5,16744158.0,un_tourism_alos_imputed,1.0,dlinear
+UZB,total,2019-01-01,Uzbekistan,2018-12-31 23:59:59,1,True,6749000.0,29493129.999999996,3831615.5,16744158.0,un_tourism_alos_imputed,1.0,dlinear
 UZB,total,2020-01-01,Uzbekistan,2019-12-31 23:59:59,1,True,1504126.0,6573030.619999999,4875923.0,21307786.0,un_tourism_alos_imputed,1.0,dlinear
 UZB,total,2021-01-01,Uzbekistan,2020-12-31 23:59:59,1,True,1881345.0,8221477.6499999985,2567991.0,11222119.0,un_tourism_alos_imputed,1.0,dlinear
 UZB,total,2022-01-01,Uzbekistan,2021-12-31 23:59:59,1,True,5232781.0,22867252.969999995,3292810.5,14389580.0,un_tourism_alos_imputed,1.0,dlinear
@@ -1163,14 +1163,14 @@ VEN,total,2021-01-01,"Venezuela, RB",2020-12-31 23:59:59,1,False,,,427000.0,3535
 VEN,total,2022-01-01,"Venezuela, RB",2021-12-31 23:59:59,1,False,,,427000.0,3535560.0,,,dlinear
 VEN,total,2023-01-01,"Venezuela, RB",2022-12-31 23:59:59,1,False,,,427000.0,3535560.0,,,dlinear
 VEN,total,2024-01-01,"Venezuela, RB",2023-12-31 23:59:59,1,False,,,427000.0,3535560.0,,,dlinear
-VGB,total,2019-01-01,British Virgin Islands,2018-12-31 23:59:59,1,True,302400.0,1959552.0,281461.53125,1823870.75,un_tourism_alos_imputed,1.0,dlinear
+VGB,total,2019-01-01,British Virgin Islands,2018-12-31 23:59:59,1,True,302400.0,1959552.0000000002,281461.53125,1823870.75,un_tourism_alos_imputed,1.0,dlinear
 VGB,total,2020-01-01,British Virgin Islands,2019-12-31 23:59:59,1,True,83000.0,537840.0,328907.6875,2131321.75,un_tourism_alos_imputed,1.0,dlinear
 VGB,total,2021-01-01,British Virgin Islands,2020-12-31 23:59:59,1,True,56000.0,362880.0,185800.0,1203984.0,un_tourism_alos_imputed,1.0,dlinear
 VGB,total,2022-01-01,British Virgin Islands,2021-12-31 23:59:59,1,True,173000.0,1121040.0,118876.921875,770322.4375,un_tourism_alos_imputed,1.0,dlinear
 VGB,total,2023-01-01,British Virgin Islands,2022-12-31 23:59:59,1,False,,,196892.3125,1275862.125,,,dlinear
 VGB,total,2024-01-01,British Virgin Islands,2023-12-31 23:59:59,1,False,,,136307.6875,883273.875,,,dlinear
 VIR,total,2019-01-01,Virgin Islands (US),2018-12-31 23:59:59,1,True,514000.0,3330720.0,495153.84375,3208597.0,un_tourism_alos_imputed,1.0,dlinear
-VIR,total,2020-01-01,Virgin Islands (US),2019-12-31 23:59:59,1,True,302700.0,1961496.0,552461.5625,3579950.75,un_tourism_alos_imputed,1.0,dlinear
+VIR,total,2020-01-01,Virgin Islands (US),2019-12-31 23:59:59,1,True,302700.0,1961496.0000000002,552461.5625,3579950.75,un_tourism_alos_imputed,1.0,dlinear
 VIR,total,2021-01-01,Virgin Islands (US),2020-12-31 23:59:59,1,True,684800.0,4437504.0,396453.84375,2569021.0,un_tourism_alos_imputed,1.0,dlinear
 VIR,total,2022-01-01,Virgin Islands (US),2021-12-31 23:59:59,1,False,,,548792.3125,3556174.25,,,dlinear
 VIR,total,2023-01-01,Virgin Islands (US),2022-12-31 23:59:59,1,False,,,602853.875,3906493.0,,,dlinear
@@ -1206,7 +1206,7 @@ ZAF,total,2022-01-01,South Africa,2021-12-31 23:59:59,1,True,5698000.0,6621900.0
 ZAF,total,2023-01-01,South Africa,2022-12-31 23:59:59,1,True,8483000.0,57684400.0,6604154.0,25708140.0,un_tourism_alos_imputed,1.0,dlinear
 ZAF,total,2024-01-01,South Africa,2023-12-31 23:59:59,1,True,8919000.0,60649200.0,6041769.0,33269346.0,un_tourism_alos_imputed,1.0,dlinear
 ZMB,total,2019-01-01,Zambia,2018-12-31 23:59:59,1,True,1266000.0,9900120.0,1015153.875,7938503.5,un_tourism_alos_imputed,1.0,dlinear
-ZMB,total,2020-01-01,Zambia,2019-12-31 23:59:59,1,True,502000.0,3925640.0,1135923.125,8882918.0,un_tourism_alos_imputed,1.0,dlinear
+ZMB,total,2020-01-01,Zambia,2019-12-31 23:59:59,1,True,502000.0,3925639.9999999995,1135923.125,8882918.0,un_tourism_alos_imputed,1.0,dlinear
 ZMB,total,2021-01-01,Zambia,2020-12-31 23:59:59,1,True,554000.0,4332280.0,760615.375,5948012.5,un_tourism_alos_imputed,1.0,dlinear
 ZMB,total,2022-01-01,Zambia,2021-12-31 23:59:59,1,False,,,764153.875,5975683.0,,,dlinear
 ZMB,total,2023-01-01,Zambia,2022-12-31 23:59:59,1,False,,,769076.9375,6014181.5,,,dlinear

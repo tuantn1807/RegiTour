@@ -1,18 +1,28 @@
 {
-  "w_temporal": 0.36179801176759285,
+  "w_temporal": 0.7000042314675794,
+  "stein_weights_arr": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "stein_weights_nig": [
+    0.0,
+    1.0,
+    0.0
+  ],
   "selection": "validation mean of two target WAPEs",
   "model": "adaptive_raw",
   "test_metrics": {
     "arrivals_total": {
       "n": 3475,
-      "mae": 307941.2299213225,
-      "wape": 24.03251736852443
+      "mae": 213776.5574642003,
+      "wape": 16.683666657934644
     },
     "nights_total": {
       "n": 3475,
-      "mae": 1061469.144762437,
-      "wape": 28.919988698159457
+      "mae": 637080.5077367426,
+      "wape": 17.357415591847243
     }
   },
-  "forecast_sha256": "14d6d3a11e8c40799ffe714ca8a37c5b7cd6d7d4c66eeeaeabcd0ce2bb6b2720"
+  "forecast_sha256": "48391a7e27af95b0bb09feb0347a2263da2ef3e8762631260531822d1d451e80"
 }

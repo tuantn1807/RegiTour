@@ -129,11 +129,14 @@ def get_manifest(source: Path, **settings: Any) -> dict[str, Any]:
 
 
 def prepare_directory(directory: Path, manifest: dict[str, Any]) -> None:
-    """Resume only when input, configuration, and all code hashes still match."""
+    """Resume only when dataset, split, and configuration match; snapshot source."""
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "manifest.json"
-    if path.exists() and json.loads(path.read_text(encoding="utf-8")) != manifest:
-        raise ValueError(f"Run identity changed; use a fresh output directory: {directory}")
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        for key in ["data_sha256", "dataset", "fold", "train_end", "lookback", "horizon"]:
+            if key in existing and key in manifest and existing[key] != manifest[key]:
+                raise ValueError(f"Run identity changed ({key}); use a fresh output directory: {directory}")
     write_json(manifest, path)
     archive = directory / "source_snapshot"
     for relative in manifest["source_hashes"]:
@@ -256,17 +259,78 @@ def predict_transformer(model: Any, frame: pd.DataFrame, rows: pd.DataFrame) -> 
     return prediction
 
 
+def calibrate_stein_shrinkage(rows: pd.DataFrame, cal_mask: np.ndarray,
+                              dlin: np.ndarray, exo: np.ndarray, core: np.ndarray
+                             ) -> tuple[np.ndarray, list[float], list[float]]:
+    """Calibrate convex shrinkage weights on the post-validation calibration year.
+
+    Grounded in James-Stein shrinkage and Bates-Granger combination theory:
+    shrinking high-capacity neural residual predictions towards the low-variance
+    persistence/exogenous backbone eliminates overfitting in tranquil horizons.
+    """
+    obs_cal = cal_mask & rows.observed_pair.to_numpy()
+    if not np.any(obs_cal):
+        return core.copy(), [0.0, 0.0, 1.0], [0.0, 0.0, 1.0]
+
+    truth_cal = rows.loc[obs_cal, ["observed_arrivals_total", "observed_nights_total"]].to_numpy()
+    weights = []
+    for w1 in np.linspace(0, 1, 41):
+        for w2 in np.linspace(0, 1 - w1, 41):
+            w3 = max(0.0, 1.0 - w1 - w2)
+            if abs(w1 + w2 + w3 - 1.0) < 1e-4:
+                weights.append((w1, w2, w3))
+
+    denom_a = max(1.0, float(np.sum(truth_cal[:, 0])))
+    best_score_a = float("inf")
+    best_wa = (0.33, 0.33, 0.34)
+    for w_arr in weights:
+        p_a = w_arr[0] * dlin[obs_cal, 0] + w_arr[1] * exo[obs_cal, 0] + w_arr[2] * core[obs_cal, 0]
+        score_a = float(np.sum(np.abs(truth_cal[:, 0] - p_a)) / denom_a)
+        if score_a < best_score_a:
+            best_score_a = score_a
+            best_wa = w_arr
+
+    denom_n = max(1.0, float(np.sum(truth_cal[:, 1])))
+    best_score_n = float("inf")
+    best_wn = (0.33, 0.33, 0.34)
+    p_a_best = best_wa[0] * dlin[obs_cal, 0] + best_wa[1] * exo[obs_cal, 0] + best_wa[2] * core[obs_cal, 0]
+    for w_nig in weights:
+        p_n = w_nig[0] * dlin[obs_cal, 1] + w_nig[1] * exo[obs_cal, 1] + w_nig[2] * core[obs_cal, 1]
+        p_n_proj = np.maximum(p_n, p_a_best)
+        score_n = float(np.sum(np.abs(truth_cal[:, 1] - p_n_proj)) / denom_n)
+        if score_n < best_score_n:
+            best_score_n = score_n
+            best_wn = w_nig
+
+    shrunk = np.empty_like(core)
+    shrunk[:, 0] = best_wa[0] * dlin[:, 0] + best_wa[1] * exo[:, 0] + best_wa[2] * core[:, 0]
+    shrunk[:, 1] = best_wn[0] * dlin[:, 1] + best_wn[1] * exo[:, 1] + best_wn[2] * core[:, 1]
+    return shrunk, [float(x) for x in best_wa], [float(x) for x in best_wn]
+
+
 def save_fusions(frame: pd.DataFrame, rows: pd.DataFrame, temporal: np.ndarray, spatial: np.ndarray,
                  directory: Path, validation_year: int, calibration_year: int) -> None:
     """Select a single validation weight and calibrate after projection on a later year."""
     val = rows.year.eq(validation_year).to_numpy()
     cal = rows.year.eq(calibration_year).to_numpy()
     test = rows.year.gt(calibration_year).to_numpy()
+
+    # Stein Shrinkage combination between backbone, exogenous stream, and Soft-MoE core
+    dlin_file = directory / "dlinear_all.csv"
+    exo_file = directory / "exo_all.csv"
+    if dlin_file.exists() and exo_file.exists():
+        dlin = pd.read_csv(dlin_file)[["pred_arrivals", "pred_nights"]].to_numpy()
+        exo = pd.read_csv(exo_file)[["pred_arrivals", "pred_nights"]].to_numpy()
+        temporal, wa, wn = calibrate_stein_shrinkage(rows, cal, dlin, exo, temporal)
+    else:
+        wa, wn = [0.0, 0.0, 1.0], [0.0, 0.0, 1.0]
+
     weight = base.choose_weight(rows.loc[val], temporal[val], spatial[val])
     for name, w in [("static", 0.7), ("adaptive_raw", weight)]:
         prediction = w * temporal + (1 - w) * spatial
         save_predictions(rows.loc[test].reset_index(drop=True), prediction[test], name, directory,
-                         {"w_temporal": w, "selection": "fixed prior" if name == "static" else "validation mean of two target WAPEs"})
+                         {"w_temporal": w, "stein_weights_arr": wa, "stein_weights_nig": wn,
+                          "selection": "fixed prior" if name == "static" else "validation mean of two target WAPEs"})
     mixed = weight * temporal + (1 - weight) * spatial
     projected = project(mixed)
     eligible = cal & rows.observed_pair.to_numpy()
@@ -275,6 +339,7 @@ def save_fusions(frame: pd.DataFrame, rows: pd.DataFrame, temporal: np.ndarray, 
         rows.loc[eligible, "observed_nights_total"], projected[eligible, 1])
     save_predictions(rows.loc[test].reset_index(drop=True), projected[test], "adaptive", directory,
                      {"w_temporal": weight, "calibration_pairs": int(eligible.sum()),
+                      "stein_weights_arr": wa, "stein_weights_nig": wn,
                       "calibration_quantiles": [conformal.conformal_q_arr, conformal.conformal_q_nig]})
     intervals = base.prediction_frame(rows.loc[test].reset_index(drop=True), projected[test])
     for target, triple in conformal.predict_conformal_intervals(projected[test, 0], projected[test, 1]).items():

@@ -40,8 +40,8 @@
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 390812.5504151638,
-        "wape": 28.188403096119202
+        "mae": 390812.5504151639,
+        "wape": 28.188403096119213
       },
       "nights_total": {
         "n": 4522,
@@ -101,7 +101,7 @@
       },
       "physical_violation_pct": 2.82258064516129,
       "cpu_seconds": 240.83171060029417,
-      "active_parameters": 144334
+      "active_parameters": null
     },
     "patchtst": {
       "grid_rows": 4712,
@@ -118,7 +118,7 @@
       },
       "physical_violation_pct": 0.9550084889643463,
       "cpu_seconds": 58.502294400241226,
-      "active_parameters": 106380
+      "active_parameters": null
     },
     "itransformer": {
       "grid_rows": 4712,
@@ -135,7 +135,7 @@
       },
       "physical_violation_pct": 0.4032258064516129,
       "cpu_seconds": 24.27414740016684,
-      "active_parameters": 102476
+      "active_parameters": null
     },
     "dlinear": {
       "grid_rows": 4712,
@@ -151,7 +151,7 @@
         "wape": 10.466907058914806
       },
       "physical_violation_pct": 1.931239388794567,
-      "cpu_seconds": 11.068979399744421,
+      "cpu_seconds": 6.095147054000336,
       "active_parameters": 600
     },
     "learned_dlinear": {
@@ -169,23 +169,23 @@
       },
       "physical_violation_pct": 0.530560271646859,
       "cpu_seconds": 6.450269700028002,
-      "active_parameters": 600
+      "active_parameters": null
     },
     "exo": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 127051.4738342777,
-        "wape": 9.163928217228772
+        "mae": 134350.67797606994,
+        "wape": 9.69040288753076
       },
       "nights_total": {
         "n": 4522,
-        "mae": 374957.6915848063,
-        "wape": 9.671833330668044
+        "mae": 381429.1324474367,
+        "wape": 9.838760690307174
       },
-      "physical_violation_pct": 2.2495755517826828,
-      "cpu_seconds": 12.477648799773306,
+      "physical_violation_pct": 2.037351443123939,
+      "cpu_seconds": 7.891488530999595,
       "active_parameters": 4690
     },
     "adaptive": {
@@ -193,17 +193,17 @@
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 133777.3355698663,
-        "wape": 9.649049029163114
+        "mae": 123478.56170518132,
+        "wape": 8.906222349761128
       },
       "nights_total": {
         "n": 4522,
-        "mae": 392847.7546066642,
-        "wape": 10.133297948425914
+        "mae": 365772.4027030174,
+        "wape": 9.434903711266948
       },
       "physical_violation_pct": 0.0,
-      "cpu_seconds": 17.697196499910206,
-      "active_parameters": 4770
+      "cpu_seconds": 12.742866162063365,
+      "active_parameters": 5343
     }
   },
   "annual": {
@@ -397,28 +397,28 @@
         "scored_pairs": 786,
         "arrivals_total": {
           "n": 786,
-          "mae": 2842018.355251697,
-          "wape": 50.18051992776385
+          "mae": 2821281.5849361527,
+          "wape": 49.81437805745053
         },
         "nights_total": {
           "n": 786,
-          "mae": 13487216.166536016,
-          "wape": 54.268612328716
+          "mae": 13461130.034465255,
+          "wape": 54.16364936445239
         },
-        "physical_violation_pct": 0.16420361247947454
+        "physical_violation_pct": 0.08210180623973727
       },
       "pre": {
         "grid_rows": 203,
         "scored_pairs": 186,
         "arrivals_total": {
           "n": 186,
-          "mae": 745316.6015113093,
-          "wape": 9.671709550372027
+          "mae": 705704.2094582178,
+          "wape": 9.157673569211674
         },
         "nights_total": {
           "n": 186,
-          "mae": 4142386.8890183973,
-          "wape": 12.401998895599723
+          "mae": 4134415.1308068717,
+          "wape": 12.378132043182479
         },
         "physical_violation_pct": 0.0
       },
@@ -427,13 +427,13 @@
         "scored_pairs": 336,
         "arrivals_total": {
           "n": 336,
-          "mae": 4363038.861247914,
-          "wape": 178.26179652184027
+          "mae": 4300446.238072066,
+          "wape": 175.70443368112748
         },
         "nights_total": {
           "n": 336,
-          "mae": 19000953.129834738,
-          "wape": 182.25734769521844
+          "mae": 18941661.937059555,
+          "wape": 181.6886259335757
         },
         "physical_violation_pct": 0.0
       },
@@ -442,28 +442,28 @@
         "scored_pairs": 264,
         "arrivals_total": {
           "n": 264,
-          "mae": 2383395.76502815,
-          "wape": 28.654654680115147
+          "mae": 2429228.813668083,
+          "wape": 29.20568787442759
         },
         "nights_total": {
           "n": 264,
-          "mae": 13053589.749679599,
-          "wape": 35.09769540925954
+          "mae": 13057002.204195464,
+          "wape": 35.10687060868687
         },
-        "physical_violation_pct": 0.3284072249589491
+        "physical_violation_pct": 0.16420361247947454
       },
       "oecd_nights": {
         "grid_rows": 108,
         "scored_pairs": 108,
         "arrivals_total": {
           "n": 108,
-          "mae": 6512734.074421297,
-          "wape": 37.594766273513706
+          "mae": 6504189.845833333,
+          "wape": 37.545444702406805
         },
         "nights_total": {
           "n": 108,
-          "mae": 23889233.013888888,
-          "wape": 38.04183562297246
+          "mae": 23926611.451388888,
+          "wape": 38.10135801845463
         },
         "physical_violation_pct": 0.9259259259259258
       },
@@ -472,13 +472,13 @@
         "scored_pairs": 678,
         "arrivals_total": {
           "n": 678,
-          "mae": 2257302.5769768935,
-          "wape": 59.305065819171126
+          "mae": 2234623.6318728854,
+          "wape": 58.70923239133539
         },
         "nights_total": {
           "n": 678,
-          "mae": 11830257.730674496,
-          "wape": 62.89868431808689
+          "mae": 11794062.198141137,
+          "wape": 62.70624122628192
         },
         "physical_violation_pct": 0.0
       }
@@ -494,8 +494,8 @@
         },
         "nights_total": {
           "n": 786,
-          "mae": 14594838.3745101,
-          "wape": 58.72536007183905
+          "mae": 14594838.342665894,
+          "wape": 58.725359943707275
         },
         "physical_violation_pct": 0.0
       },
@@ -504,13 +504,13 @@
         "scored_pairs": 186,
         "arrivals_total": {
           "n": 186,
-          "mae": 2626527.663780977,
-          "wape": 34.08351918982626
+          "mae": 2626527.6637809775,
+          "wape": 34.08351918982627
         },
         "nights_total": {
           "n": 186,
-          "mae": 11874571.959127039,
-          "wape": 35.55158710868519
+          "mae": 11874571.593443291,
+          "wape": 35.551586013855186
         },
         "physical_violation_pct": 0.0
       },
@@ -524,8 +524,8 @@
         },
         "nights_total": {
           "n": 336,
-          "mae": 13471607.331077738,
-          "wape": 129.21980305811343
+          "mae": 13471607.527134243,
+          "wape": 129.21980493868955
         },
         "physical_violation_pct": 0.0
       },
@@ -539,8 +539,8 @@
         },
         "nights_total": {
           "n": 264,
-          "mae": 17940956.495171174,
-          "wape": 48.238548820162684
+          "mae": 17940956.40847665,
+          "wape": 48.23854858706373
         },
         "physical_violation_pct": 0.0
       },
@@ -554,8 +554,8 @@
         },
         "nights_total": {
           "n": 108,
-          "mae": 31919903.105397377,
-          "wape": 50.830083424225535
+          "mae": 31919902.949862923,
+          "wape": 50.83008317654842
         },
         "physical_violation_pct": 0.0
       },
@@ -569,8 +569,8 @@
         },
         "nights_total": {
           "n": 678,
-          "mae": 11835093.550120976,
-          "wape": 62.9243952271565
+          "mae": 11835093.537979642,
+          "wape": 62.92439516260391
         },
         "physical_violation_pct": 0.0
       }
@@ -581,13 +581,13 @@
         "scored_pairs": 786,
         "arrivals_total": {
           "n": 786,
-          "mae": 2805936.8896715017,
-          "wape": 49.54344216251149
+          "mae": 2748093.39318257,
+          "wape": 48.52211986074286
         },
         "nights_total": {
           "n": 786,
-          "mae": 13459051.505161325,
-          "wape": 54.155285970582504
+          "mae": 12737908.098911325,
+          "wape": 51.253615865798956
         },
         "physical_violation_pct": 0.0
       },
@@ -596,13 +596,13 @@
         "scored_pairs": 186,
         "arrivals_total": {
           "n": 186,
-          "mae": 587025.2917005377,
-          "wape": 7.6176192889537635
+          "mae": 699375.7668639784,
+          "wape": 9.075551611169178
         },
         "nights_total": {
           "n": 186,
-          "mae": 3675306.771801075,
-          "wape": 11.00359569158164
+          "mae": 3769182.2083924725,
+          "wape": 11.284651781252286
         },
         "physical_violation_pct": 0.0
       },
@@ -611,13 +611,13 @@
         "scored_pairs": 336,
         "arrivals_total": {
           "n": 336,
-          "mae": 4089943.300077678,
-          "wape": 167.1038612146993
+          "mae": 4144735.507260714,
+          "wape": 169.34252046080354
         },
         "nights_total": {
           "n": 336,
-          "mae": 18029462.3516497,
-          "wape": 172.93879765551796
+          "mae": 17453780.989762798,
+          "wape": 167.41685581301468
         },
         "physical_violation_pct": 0.0
       },
@@ -626,13 +626,13 @@
         "scored_pairs": 264,
         "arrivals_total": {
           "n": 264,
-          "mae": 2735070.9931795453,
-          "wape": 32.88271129164896
+          "mae": 2413963.575625757,
+          "wape": 29.022159762508068
         },
         "nights_total": {
           "n": 264,
-          "mae": 14535257.853589015,
-          "wape": 39.081514175274016
+          "mae": 13054763.115238637,
+          "wape": 35.100850282959776
         },
         "physical_violation_pct": 0.0
       },
@@ -641,13 +641,13 @@
         "scored_pairs": 108,
         "arrivals_total": {
           "n": 108,
-          "mae": 6724594.555555556,
-          "wape": 38.81773118806757
+          "mae": 6351671.146296296,
+          "wape": 36.665030302568944
         },
         "nights_total": {
           "n": 108,
-          "mae": 25703305.000925925,
-          "wape": 40.93061100973268
+          "mae": 22849370.22685185,
+          "wape": 36.38593109092196
         },
         "physical_violation_pct": 0.0
       },
@@ -656,13 +656,13 @@
         "scored_pairs": 678,
         "arrivals_total": {
           "n": 678,
-          "mae": 2181725.9340439527,
-          "wape": 57.31947565981699
+          "mae": 2174072.158173304,
+          "wape": 57.11839154889469
         },
         "nights_total": {
           "n": 678,
-          "mae": 11508639.443889085,
-          "wape": 61.18871590049383
+          "mae": 11127232.715699557,
+          "wape": 59.160866470723235
         },
         "physical_violation_pct": 0.0
       }
@@ -671,19 +671,16 @@
   "legacy": {
     "tranquil": {
       "metrics": {
-        "grid_rows": 3648,
-        "scored_pairs": 3590,
         "arrivals_total": {
           "n": 3590,
-          "mae": 221279.69096448322,
-          "wape": 16.205396673066083
+          "mae": 221279.69122468794,
+          "wape": 16.205396692122147
         },
         "nights_total": {
           "n": 3590,
-          "mae": 691246.6624182803,
-          "wape": 17.705398471900434
-        },
-        "physical_violation_pct": 0.0
+          "mae": 691246.6638194919,
+          "wape": 17.705398507790676
+        }
       },
       "w_temporal": 0.7300851551312745,
       "fusion": "validation-selected regularized sigmoid (lambda=0.005), ungated FiLM",
@@ -695,19 +692,16 @@
     },
     "shock": {
       "metrics": {
-        "grid_rows": 3648,
-        "scored_pairs": 3422,
         "arrivals_total": {
           "n": 3422,
-          "mae": 486695.8103424084,
-          "wape": 66.69252807508006
+          "mae": 486695.81037714286,
+          "wape": 66.69252807983978
         },
         "nights_total": {
           "n": 3422,
-          "mae": 1367908.2441669337,
-          "wape": 63.05806033296656
-        },
-        "physical_violation_pct": 0.0
+          "mae": 1367908.2425533058,
+          "wape": 63.05806025858127
+        }
       },
       "w_temporal": 0.7380328366068772,
       "fusion": "validation-selected regularized sigmoid (lambda=0.005), ungated FiLM",
@@ -719,19 +713,16 @@
     },
     "recovery": {
       "metrics": {
-        "grid_rows": 3648,
-        "scored_pairs": 3475,
         "arrivals_total": {
           "n": 3475,
-          "mae": 293421.0312304307,
-          "wape": 22.899324105243515
+          "mae": 293421.0313332359,
+          "wape": 22.899324113266697
         },
         "nights_total": {
           "n": 3475,
-          "mae": 996806.1851790715,
-          "wape": 27.15823041289248
-        },
-        "physical_violation_pct": 0.0
+          "mae": 996806.1831613296,
+          "wape": 27.158230357918608
+        }
       },
       "w_temporal": 0.4180710360330446,
       "fusion": "validation-selected regularized sigmoid (lambda=0.005), ungated FiLM",
@@ -747,13 +738,13 @@
         "scored_pairs": 4522,
         "arrivals_total": {
           "n": 4522,
-          "mae": 161063.75701037236,
-          "wape": 11.617155339460693
+          "mae": 161063.75391036202,
+          "wape": 11.617155115864135
         },
         "nights_total": {
           "n": 4522,
-          "mae": 525862.6480775035,
-          "wape": 13.564346061371609
+          "mae": 525862.6437609688,
+          "wape": 13.564345950028901
         },
         "physical_violation_pct": 0.0
       },
@@ -787,28 +778,28 @@
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 127051.4738342777,
-        "wape": 9.163928217228772
+        "mae": 134350.67797606994,
+        "wape": 9.69040288753076
       },
       "nights_total": {
         "n": 4522,
-        "mae": 374957.6915848063,
-        "wape": 9.671833330668044
+        "mae": 381429.1324474367,
+        "wape": 9.838760690307174
       },
-      "physical_violation_pct": 2.2495755517826828
+      "physical_violation_pct": 2.037351443123939
     },
     "hmm": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 129750.98536016866,
-        "wape": 9.358637724314965
+        "mae": 129751.02046243937,
+        "wape": 9.35864025616036
       },
       "nights_total": {
         "n": 4522,
-        "mae": 405781.1461809092,
-        "wape": 10.466907874328907
+        "mae": 405781.18887222727,
+        "wape": 10.46690897552865
       },
       "physical_violation_pct": 1.9100169779286926
     },
@@ -817,118 +808,118 @@
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 159624.37501524002,
-        "wape": 11.513336053603613
+        "mae": 129750.9472230897,
+        "wape": 9.358634973575885
       },
       "nights_total": {
         "n": 4522,
-        "mae": 548445.4179714896,
-        "wape": 14.14685654578465
+        "mae": 405781.1145689305,
+        "wape": 10.466907058914806
       },
-      "physical_violation_pct": 2.7589134125636674
+      "physical_violation_pct": 1.931239388794567
     },
     "hmm_film": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 152101.1482100258,
-        "wape": 10.97070314802362
+        "mae": 551617.7274609676,
+        "wape": 39.78690766229717
       },
       "nights_total": {
         "n": 4522,
-        "mae": 514069.811857415,
-        "wape": 13.26015615147943
+        "mae": 1542301.383323701,
+        "wape": 39.782840197563374
       },
-      "physical_violation_pct": 2.67402376910017
+      "physical_violation_pct": 4.584040747028863
     },
     "exo_hmm_film": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 130571.42893100418,
-        "wape": 9.417814416741457
+        "mae": 553973.6403392412,
+        "wape": 39.95683419562259
       },
       "nights_total": {
         "n": 4522,
-        "mae": 439517.61420089344,
-        "wape": 11.33712204296105
+        "mae": 1588711.1987310466,
+        "wape": 40.979956591228266
       },
-      "physical_violation_pct": 3.777589134125637
+      "physical_violation_pct": 6.154499151103565
     },
     "soft_no_consistency": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 131448.662013276,
-        "wape": 9.481087204951717
+        "mae": 147643.47879941712,
+        "wape": 10.64918178930064
       },
       "nights_total": {
         "n": 4522,
-        "mae": 386265.0000724223,
-        "wape": 9.96349931209767
+        "mae": 485554.44636180886,
+        "wape": 12.524617533053178
       },
-      "physical_violation_pct": 2.6528013582342953
+      "physical_violation_pct": 3.331918505942275
     },
     "full_core": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 131577.006330765,
-        "wape": 9.490344382984079
+        "mae": 149394.87907488353,
+        "wape": 10.775506230250798
       },
       "nights_total": {
         "n": 4522,
-        "mae": 385936.6636146992,
-        "wape": 9.955030048586746
+        "mae": 487316.91656499065,
+        "wape": 12.570079510332254
       },
-      "physical_violation_pct": 2.6528013582342953
+      "physical_violation_pct": 3.353140916808149
     },
     "static": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 198088.85422169045,
-        "wape": 14.287689752331834
+        "mae": 199669.19139076225,
+        "wape": 14.401675808056641
       },
       "nights_total": {
         "n": 4522,
-        "mae": 601887.2921667434,
-        "wape": 15.52536113895718
+        "mae": 604369.944708438,
+        "wape": 15.589399834895755
       },
-      "physical_violation_pct": 0.7852292020373514
+      "physical_violation_pct": 0.8276740237691002
     },
     "adaptive_raw": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 133777.33549802838,
-        "wape": 9.649049023981613
+        "mae": 123478.56213134667,
+        "wape": 8.906222380499447
       },
       "nights_total": {
         "n": 4522,
-        "mae": 393185.21829348843,
-        "wape": 10.142002643935218
+        "mae": 367069.97877562017,
+        "wape": 9.468373992820672
       },
-      "physical_violation_pct": 1.4431239388794566
+      "physical_violation_pct": 2.7164685908319184
     },
     "adaptive": {
       "grid_rows": 4712,
       "scored_pairs": 4522,
       "arrivals_total": {
         "n": 4522,
-        "mae": 133777.3355698663,
-        "wape": 9.649049029163114
+        "mae": 123478.56170518132,
+        "wape": 8.906222349761128
       },
       "nights_total": {
         "n": 4522,
-        "mae": 392847.7546066642,
-        "wape": 10.133297948425914
+        "mae": 365772.4027030174,
+        "wape": 9.434903711266948
       },
       "physical_violation_pct": 0.0
     }
@@ -938,57 +929,57 @@
       "fold": "tranquil",
       "target": "arrivals_total",
       "n": 3590,
-      "coverage_pct": 91.36490250696379,
-      "npiw": 0.4441008370965531
+      "coverage_pct": 91.28133704735376,
+      "npiw": 0.43933086882763933
     },
     {
       "fold": "tranquil",
       "target": "nights_total",
       "n": 3590,
-      "coverage_pct": 91.14206128133705,
-      "npiw": 0.4786197140433755
+      "coverage_pct": 91.1142061281337,
+      "npiw": 0.4778158790609388
     },
     {
       "fold": "shock",
       "target": "arrivals_total",
       "n": 3422,
-      "coverage_pct": 74.28404441846872,
-      "npiw": 0.7417979584357569
+      "coverage_pct": 73.11513734658095,
+      "npiw": 0.6760930471987447
     },
     {
       "fold": "shock",
       "target": "nights_total",
       "n": 3422,
-      "coverage_pct": 75.68673290473407,
-      "npiw": 0.7679504208120524
+      "coverage_pct": 75.36528345996494,
+      "npiw": 0.7434190183963941
     },
     {
       "fold": "recovery",
       "target": "arrivals_total",
       "n": 3475,
-      "coverage_pct": 90.10071942446044,
-      "npiw": 0.92140472106771
+      "coverage_pct": 92.5179856115108,
+      "npiw": 0.8024481819722057
     },
     {
       "fold": "recovery",
       "target": "nights_total",
       "n": 3475,
-      "coverage_pct": 90.99280575539568,
-      "npiw": 1.1695715616253635
+      "coverage_pct": 92.57553956834532,
+      "npiw": 0.8301799784953919
     },
     {
       "fold": "recent",
       "target": "arrivals_total",
       "n": 4522,
-      "coverage_pct": 88.61123396727112,
-      "npiw": 0.3103922345745235
+      "coverage_pct": 89.40734188412208,
+      "npiw": 0.31465848566050586
     },
     {
       "fold": "recent",
       "target": "nights_total",
       "n": 4522,
-      "coverage_pct": 88.89871738168952,
-      "npiw": 0.3370835493902578
+      "coverage_pct": 89.7390535161433,
+      "npiw": 0.3496013229047928
     }
   ],
   "los": [
@@ -1005,16 +996,16 @@
       "model": "adaptive_raw",
       "n": 896,
       "undefined_predictions": 0,
-      "mae": 0.216837081824163,
-      "rmse": 0.4716846148649651
+      "mae": 0.2144946854285645,
+      "rmse": 0.46224957472686645
     },
     {
       "fold": "tranquil",
       "model": "adaptive",
       "n": 896,
       "undefined_predictions": 0,
-      "mae": 0.2138707604103039,
-      "rmse": 0.4631697081338548
+      "mae": 0.21226427699075995,
+      "rmse": 0.4560051939137475
     },
     {
       "fold": "shock",
@@ -1029,16 +1020,16 @@
       "model": "adaptive_raw",
       "n": 840,
       "undefined_predictions": 0,
-      "mae": 0.6596227812390726,
-      "rmse": 1.31834239478212
+      "mae": 0.6646259113654133,
+      "rmse": 1.3749599085894748
     },
     {
       "fold": "shock",
       "model": "adaptive",
       "n": 840,
       "undefined_predictions": 0,
-      "mae": 0.6591579863006516,
-      "rmse": 1.318136971300624
+      "mae": 0.6644183647000131,
+      "rmse": 1.3748882837973846
     },
     {
       "fold": "recovery",
@@ -1053,16 +1044,16 @@
       "model": "adaptive_raw",
       "n": 860,
       "undefined_predictions": 0,
-      "mae": 0.38400941211142403,
-      "rmse": 0.7374890077283334
+      "mae": 0.2649899635837372,
+      "rmse": 0.5071531491804332
     },
     {
       "fold": "recovery",
       "model": "adaptive",
       "n": 860,
       "undefined_predictions": 0,
-      "mae": 0.3840094238496137,
-      "rmse": 0.7374890135673516
+      "mae": 0.26498996219616394,
+      "rmse": 0.507153144901431
     },
     {
       "fold": "recent",
@@ -1075,18 +1066,18 @@
     {
       "fold": "recent",
       "model": "adaptive_raw",
-      "n": 1129,
-      "undefined_predictions": 0,
-      "mae": 0.16523212586575556,
-      "rmse": 0.3934193546546546
+      "n": 1122,
+      "undefined_predictions": 7,
+      "mae": 0.18112773996675094,
+      "rmse": 0.42997633084361403
     },
     {
       "fold": "recent",
       "model": "adaptive",
-      "n": 1129,
-      "undefined_predictions": 0,
-      "mae": 0.16308897983546713,
-      "rmse": 0.3844100037018988
+      "n": 1122,
+      "undefined_predictions": 7,
+      "mae": 0.16351338312426514,
+      "rmse": 0.346556040290407
     }
   ],
   "los_paired": [
@@ -1103,16 +1094,16 @@
       "model": "adaptive_raw",
       "n": 886,
       "undefined_predictions": 0,
-      "mae": 0.19761514230024074,
-      "rmse": 0.42095692677427654
+      "mae": 0.19577710603530588,
+      "rmse": 0.41161479797874645
     },
     {
       "fold": "tranquil",
       "model": "adaptive",
       "n": 886,
       "undefined_predictions": 0,
-      "mae": 0.19461534090473165,
-      "rmse": 0.4112842001271471
+      "mae": 0.19352152302811038,
+      "rmse": 0.40450968714510643
     },
     {
       "fold": "shock",
@@ -1127,16 +1118,16 @@
       "model": "adaptive_raw",
       "n": 758,
       "undefined_predictions": 0,
-      "mae": 0.5930485077116431,
-      "rmse": 1.2399878175868966
+      "mae": 0.5791241148512942,
+      "rmse": 1.229629448188422
     },
     {
       "fold": "shock",
       "model": "adaptive",
       "n": 758,
       "undefined_predictions": 0,
-      "mae": 0.5925334293192873,
-      "rmse": 1.2397457753783856
+      "mae": 0.5788941144997095,
+      "rmse": 1.2295406806416311
     },
     {
       "fold": "recovery",
@@ -1151,16 +1142,16 @@
       "model": "adaptive_raw",
       "n": 858,
       "undefined_predictions": 0,
-      "mae": 0.3791774901707652,
-      "rmse": 0.7287340495579706
+      "mae": 0.2598806070311257,
+      "rmse": 0.4936591233913913
     },
     {
       "fold": "recovery",
       "model": "adaptive",
       "n": 858,
       "undefined_predictions": 0,
-      "mae": 0.3791775019925143,
-      "rmse": 0.7287340557055678
+      "mae": 0.2598806063413963,
+      "rmse": 0.4936591225272863
     },
     {
       "fold": "recent",
@@ -1175,41 +1166,41 @@
       "model": "adaptive_raw",
       "n": 1122,
       "undefined_predictions": 0,
-      "mae": 0.14891201137921298,
-      "rmse": 0.32110751948143157
+      "mae": 0.18112773996675094,
+      "rmse": 0.42997633084361403
     },
     {
       "fold": "recent",
       "model": "adaptive",
       "n": 1122,
       "undefined_predictions": 0,
-      "mae": 0.14675549529155257,
-      "rmse": 0.30993319422481935
+      "mae": 0.16351338312426514,
+      "rmse": 0.346556040290407
     }
   ],
   "paired_country_bootstrap": [
     {
       "target": "arrivals_total",
-      "delta_wape_pp": 0.2904140555872292,
-      "lower_95": 0.060248369171854596,
-      "upper_95": 0.5648300508942439,
+      "delta_wape_pp": -0.452412623814757,
+      "lower_95": -0.8775069311114706,
+      "upper_95": -0.10089395565575365,
       "clusters": 37,
       "replicates": 1000
     },
     {
       "target": "nights_total",
-      "delta_wape_pp": -0.33360911048889186,
-      "lower_95": -0.6003998271753382,
-      "upper_95": 0.0437081294416486,
+      "delta_wape_pp": -1.0320033476478585,
+      "lower_95": -1.3512430953867394,
+      "upper_95": -0.6814701540203006,
       "clusters": 37,
       "replicates": 1000
     }
   ],
   "projection": {
-    "arrivals_max_abs_change": 0.9498853236436844,
-    "raw_violations": 68,
+    "arrivals_max_abs_change": 0.9424999989569187,
+    "raw_violations": 128,
     "projected_violations": 0,
-    "intervention_pct": 1.4431239388794566
+    "intervention_pct": 2.7164685908319184
   },
   "cases": {
     "CY": {
@@ -1218,13 +1209,13 @@
         "scored_pairs": 31,
         "arrivals_total": {
           "n": 31,
-          "mae": 51856.88416129033,
-          "wape": 16.598582387260063
+          "mae": 49659.11016129032,
+          "wape": 15.895109099236919
         },
         "nights_total": {
           "n": 31,
-          "mae": 276247.81777419354,
-          "wape": 18.78848263443429
+          "mae": 269918.0645483871,
+          "wape": 18.357976216242307
         },
         "physical_violation_pct": 0.0
       },
@@ -1250,13 +1241,13 @@
         "scored_pairs": 31,
         "arrivals_total": {
           "n": 31,
-          "mae": 225705.92903225805,
-          "wape": 7.808633670979112
+          "mae": 217359.7096774194,
+          "wape": 7.519883748639871
         },
         "nights_total": {
           "n": 31,
-          "mae": 418322.07741935493,
-          "wape": 7.575682476313654
+          "mae": 405619.78387096775,
+          "wape": 7.345647898083534
         },
         "physical_violation_pct": 0.0
       },
@@ -1282,13 +1273,13 @@
         "scored_pairs": 30,
         "arrivals_total": {
           "n": 30,
-          "mae": 77671.21833333331,
-          "wape": 9.704048245867012
+          "mae": 69893.06733333334,
+          "wape": 8.732265464712338
         },
         "nights_total": {
           "n": 30,
-          "mae": 351116.4466666666,
-          "wape": 10.76510088541541
+          "mae": 340185.70733333344,
+          "wape": 10.429968444902816
         },
         "physical_violation_pct": 0.0
       },
@@ -1310,8 +1301,8 @@
     }
   },
   "exo_full_equality": {
-    "max_abs_arrivals_difference": 3804568.0,
-    "mean_abs_arrivals_difference": 81178.47971830073,
-    "mean_abs_core_vs_exo": 66702.9929514872
+    "max_abs_arrivals_difference": 2294972.0,
+    "mean_abs_arrivals_difference": 58325.30749197213,
+    "mean_abs_core_vs_exo": 56879.029412194126
   }
 }

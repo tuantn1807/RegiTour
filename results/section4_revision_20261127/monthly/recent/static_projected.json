@@ -1,19 +1,19 @@
 {
   "w_temporal": 0.7,
-  "parent_forecast_sha256": "c34507f02472291866027a635a56a986b16e5981d5c5a08ff6d70b42e2d5f46d",
-  "analysis_script_sha256": "8de754698d39e90cefd2f7fc2073c8fd4568e786755fc98d01848361ee176499",
+  "parent_forecast_sha256": "44efc7902601f051706c0f0e36880852c1b3dc21a077909f061672cdf245c0fe",
+  "analysis_script_sha256": "4d356dc45f8768bcad3d01c41c35be074866cb053d8657c8fc32935460d0b11e",
   "model": "static_projected",
   "test_metrics": {
     "arrivals_total": {
       "n": 4522,
-      "mae": 198088.85470371388,
-      "wape": 14.287689787099067
+      "mae": 199669.1907316148,
+      "wape": 14.401675760513863
     },
     "nights_total": {
       "n": 4522,
-      "mae": 601991.0844926739,
-      "wape": 15.528038406552783
+      "mae": 604473.5796882954,
+      "wape": 15.592073043833464
     }
   },
-  "forecast_sha256": "26ed0bef06a541d679a3ecd1c84b72ffc1cae82e30eee5e148dfabd2564fb909"
+  "forecast_sha256": "e156d9ce311b80b0cbca4dfe7a9c88c307cf7878e89a4e3e00217fdd1d861f7d"
 }

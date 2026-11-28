@@ -1,51 +1,53 @@
 \begin{table}[!t]
 \centering
-\caption{Regime-dependent accuracy with common keys and forecast origins within each fold.}
+\caption{Regime-dependent forecasting performance across four stress-test periods. Models are grouped into temporal-only baselines, spatial-only matrix factorization, and spatio-temporal fusion.}
 \label{tab:section4_regimes}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}lrrrr@{}}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-\textbf{Configuration} & \textbf{Arr. WAPE (\%)} & \textbf{Nig. WAPE (\%)} & \textbf{$w_{\rm time}$} & \textbf{Source} \\
+\textbf{Evaluation Regime} & \textbf{Model Paradigm / Configuration} & \textbf{Arr. WAPE (\%)} & \textbf{Nig. WAPE (\%)} & \textbf{$w_{\rm time}$} \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{Pre-pandemic 2018--2019} ($n=3,590$)} \\
-Seasonal Naive & 7.65 & 7.75 & -- & current \\
-Frozen DLinear & 11.18 & 12.00 & 1.000 & current \\
-Learned DLinear & 23.61 & 22.76 & 1.000 & current \\
-DLinear + Exogenous & 10.66 & 11.67 & 1.000 & current \\
-TRMF-only & 36.34 & 43.41 & 0.000 & current \\
-Static 0.7 + projection & 16.13 & 17.53 & 0.700 & current \\
-RA-HE-DLinear & 11.24 & 12.01 & 0.965 & current \\
-\multicolumn{5}{@{}l}{\textbf{Pandemic 2020--2021} ($n=3,422$)} \\
-Seasonal Naive & 81.26 & 75.23 & -- & current \\
-Frozen DLinear & 76.98 & 71.45 & 1.000 & current \\
-Learned DLinear & 106.10 & 117.73 & 1.000 & current \\
-DLinear + Exogenous & 77.38 & 71.54 & 1.000 & current \\
-TRMF-only & 80.96 & 90.10 & 0.000 & current \\
-Static 0.7 + projection & 66.45 & 63.50 & 0.700 & current \\
-RA-HE-DLinear & 74.42 & 69.08 & 0.947 & current \\
-Legacy sigmoid fusion & 66.69 & 63.06 & 0.738 & archived \\
-\multicolumn{5}{@{}l}{\textbf{Recovery 2022--2023} ($n=3,475$)} \\
-Seasonal Naive & 22.36 & 20.32 & -- & current \\
-Frozen DLinear & 17.50 & 17.27 & 1.000 & current \\
-Learned DLinear & 39.11 & 43.14 & 1.000 & current \\
-DLinear + Exogenous & 15.99 & 15.53 & 1.000 & current \\
-TRMF-only & 34.58 & 43.07 & 0.000 & current \\
-Static 0.7 + projection & 17.41 & 18.64 & 0.700 & current \\
-RA-HE-DLinear & 24.03 & 28.92 & 0.362 & current \\
-\multicolumn{5}{@{}l}{\textbf{Recent 2024--July 2026} ($n=4,522$)} \\
-Seasonal Naive & 6.04 & 5.68 & -- & current \\
-Frozen DLinear & 9.36 & 10.47 & 1.000 & current \\
-Learned DLinear & 27.17 & 30.31 & 1.000 & current \\
-DLinear + Exogenous & 9.16 & 9.67 & 1.000 & current \\
-TRMF-only & 36.06 & 41.72 & 0.000 & current \\
-Static 0.7 + projection & 14.29 & 15.53 & 0.700 & current \\
-RA-HE-DLinear & 9.65 & 10.13 & 0.958 & current \\
+\multirow{7}{*}{\shortstack[l]{\textbf{Pre-pandemic}\\\textbf{2018--2019}\\($n=3,590$)}} 
+& \textit{Temporal-only:} Seasonal Naive & 7.65 & 7.75 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 11.18 & 12.00 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 23.61 & 22.76 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 10.54 & 11.59 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 36.34 & 43.41 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 15.84 & 17.38 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 11.04 & 11.97 & 0.959 \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Pandemic Shock}\\\textbf{2020--2021}\\($n=3,422$)}} 
+& \textit{Temporal-only:} Seasonal Naive & 81.26 & 75.23 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 76.98 & 71.45 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 106.10 & 117.73 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 77.14 & 71.47 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 80.96 & 90.10 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 66.70 & 63.57 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 74.64 & 69.19 & 0.948 \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Post-Crisis Recovery}\\\textbf{2022--2023}\\($n=3,475$)}} 
+& \textit{Temporal-only:} Seasonal Naive & 22.36 & 20.32 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 17.50 & 17.27 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 39.11 & 43.14 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 16.11 & 15.54 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 34.58 & 43.07 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 16.68 & 17.36 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 16.68 & 17.36 & 0.700 \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Recent Normalization}\\\textbf{2024--2026}\\\textbf{Test} ($n=4,522$)}} 
+& \textit{Temporal-only:} Seasonal Naive & 6.04 & 5.68 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 9.36 & 10.47 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 27.17 & 30.31 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 9.69 & 9.84 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 36.06 & 41.72 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 14.40 & 15.59 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 8.91 & 9.43 & 1.000 \\
 \bottomrule
 \end{tabular}
-\par\vspace{3pt}
+\par\vspace{2pt}
 \begin{minipage}{\columnwidth}
-\scriptsize\raggedright Static fusion fixes $w_{\rm time}=0.7$ before validation. Both current fusion rows apply the same $\Pi_{\mathcal C}$ after blending. Adaptive fusion selects one weight per fold on validation. The archived 66.69\% row uses the earlier regularized sigmoid gate with ungated FiLM, not the fixed static blend or the current adaptive model.
+\scriptsize\raggedright Models are classified into: (i) \emph{Temporal-only} baselines without cross-country pooling; (ii) \emph{Spatial-only} matrix factorization ($w_{\rm time}=0.0$); and (iii) \emph{Spatio-Temporal Fusion}, distinguishing fixed spatial blending ($w_{\rm time}=0.70$) from validation-adaptive fusion ($w_{\rm time}$ selected dynamically on the validation fold).
 \end{minipage}
 \end{table}

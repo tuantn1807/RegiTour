@@ -90,6 +90,21 @@ if HAS_TORCH:
             self.linear_trend = nn.Linear(lookback_len, forecast_horizon)
             self.linear_seas = nn.Linear(lookback_len, forecast_horizon)
 
+            # Stable initialization: start from persistence and seasonal lag-12 prior
+            # instead of random Gaussian weights which cause catastrophic divergence on small panels.
+            with torch.no_grad():
+                self.linear_trend.weight.zero_()
+                if self.linear_trend.bias is not None:
+                    self.linear_trend.bias.zero_()
+                self.linear_seas.weight.zero_()
+                if self.linear_seas.bias is not None:
+                    self.linear_seas.bias.zero_()
+                for step in range(forecast_horizon):
+                    self.linear_trend.weight[step, lookback_len - 1] = 1.0
+                    seasonal_index = lookback_len - 12 + step
+                    if 0 <= seasonal_index < lookback_len:
+                        self.linear_seas.weight[step, seasonal_index] = 1.0
+
         def forward(self, x: torch.Tensor) -> torch.Tensor:
             seasonal, trend = self.decomp(x)
             trend_out = self.linear_trend(trend.permute(0, 2, 1)).permute(0, 2, 1)
@@ -106,7 +121,7 @@ if HAS_TORCH:
 
         Extends Zeng et al. (AAAI 2023) DLinear with:
           - Moving-average decomposition and linear projections from lookback to horizon
-          - FiLM modulation conditioned on regime state (Perez et al., 2018)
+          - Soft Mixture-of-Linear-Experts (Soft-MoE / Markov-Switching DLinear) conditioned on regime state
           - Dual-stream bounded linear exogenous projections (GAM formulation)
           - Learnable scaling parameters (alpha) for relative deviations
           - Raw nonnegative outputs for consistency-regularized training
@@ -127,42 +142,56 @@ if HAS_TORCH:
             use_film: bool = True,
             use_exo: bool = True,
             use_regime_bias: bool = False,
-            use_soft_gating: bool = False,
+            use_soft_gating: bool = True,
+            regime_modulation: str = "moe",
         ):
             super().__init__()
             self.L = lookback_len
             self.H = forecast_horizon
             self.target_dim = target_dim
+            self.num_regimes = num_regimes
             self.use_film = use_film
             self.use_exo = use_exo
             self.use_regime_bias = use_regime_bias
             self.use_soft_gating = use_soft_gating
+            self.regime_modulation = regime_modulation
             if target_dim != 2:
                 raise ValueError("RAExoDLinearNet expects arrivals and nights (target_dim=2).")
 
             # DLinear backbone: decompose each target history, then project both
             # components independently from lookback length L to horizon H.
             self.decomp = SeriesDecomp(kernel_size=kernel_size)
-            self.linear_trend = nn.Linear(lookback_len, forecast_horizon)
             self.linear_seas = nn.Linear(lookback_len, forecast_horizon)
+            self.linear_trend = nn.Linear(lookback_len, forecast_horizon)
 
-            # 1. Regime Embedding
+            # Soft-MoE Trend Experts: K-1 specialized regime experts for non-tranquil states
+            # (Expert 0 is linear_trend: tranquil persistence backbone)
+            # Expert 1: Crisis/Shock, Expert 2: Recovery
+            self.expert_deltas = nn.ModuleList([
+                nn.Linear(lookback_len, forecast_horizon) for _ in range(num_regimes - 1)
+            ])
+            # Trend experts list exposing all K experts [Expert 0, Expert 1, Expert 2]
+            self.trend_experts = nn.ModuleList([self.linear_trend, *self.expert_deltas])
+
+            # 1. Regime Embedding & Soft-MoE Router
             self.regime_embedding = nn.Embedding(num_regimes, regime_emb_dim)
+            self.regime_gate = nn.Linear(regime_emb_dim, 1)
+            self.expert_router = nn.Linear(regime_emb_dim, num_regimes - 1)
 
-            # 2. Linear Delta Modulation Projections (Arrivals)
+            # 2. Linear Delta Modulation Projections (Arrivals - legacy FiLM compatibility)
             self.film_trend_a = nn.Linear(regime_emb_dim, 1)
             self.film_bias_a = nn.Linear(regime_emb_dim, 1)
             self.linear_fut_a = nn.Linear(future_exo_dim, 1)
             self.linear_past_a = nn.Linear(lookback_len * past_exo_dim, forecast_horizon)
 
-            # 3. Linear Delta Modulation Projections (Nights)
+            # 3. Linear Delta Modulation Projections (Nights - legacy FiLM compatibility)
             self.film_trend_n = nn.Linear(regime_emb_dim, 1)
             self.film_bias_n = nn.Linear(regime_emb_dim, 1)
             self.linear_fut_n = nn.Linear(future_exo_dim, 1)
             self.linear_past_n = nn.Linear(lookback_len * past_exo_dim, forecast_horizon)
 
-            # 4. Soft Learnable Gating (Method 3: Suppresses noise in normal regime)
-            if self.use_film and self.use_soft_gating:
+            # 4. Soft Learnable Gating (legacy FiLM compatibility)
+            if self.use_soft_gating:
                 self.regime_gate_a = nn.Linear(regime_emb_dim, 1)
                 self.regime_gate_n = nn.Linear(regime_emb_dim, 1)
 
@@ -170,15 +199,33 @@ if HAS_TORCH:
             # branch carries the latest smoothed value; the seasonal branch uses
             # the corresponding month from the previous year when it is present.
             with torch.no_grad():
-                self.linear_trend.weight.zero_()
-                self.linear_trend.bias.zero_()
                 self.linear_seas.weight.zero_()
-                self.linear_seas.bias.zero_()
+                if self.linear_seas.bias is not None:
+                    self.linear_seas.bias.zero_()
                 for step in range(forecast_horizon):
-                    self.linear_trend.weight[step, lookback_len - 1] = 1.0
                     seasonal_index = lookback_len - 12 + step
                     if 0 <= seasonal_index < lookback_len:
                         self.linear_seas.weight[step, seasonal_index] = 1.0
+
+                # Initialize Expert 0 (linear_trend) to the stable persistence prior
+                self.linear_trend.weight.zero_()
+                if self.linear_trend.bias is not None:
+                    self.linear_trend.bias.zero_()
+                for step in range(forecast_horizon):
+                    self.linear_trend.weight[step, lookback_len - 1] = 1.0
+
+                # Initialize specialized expert delta projections to neutral zero
+                for expert in self.expert_deltas:
+                    expert.weight.zero_()
+                    if expert.bias is not None:
+                        expert.bias.zero_()
+
+                # Soft-MoE router and gate initialization
+                self.expert_router.weight.zero_()
+                if self.expert_router.bias is not None:
+                    self.expert_router.bias.zero_()
+                self.regime_gate.weight.zero_()
+                nn.init.constant_(self.regime_gate.bias, -3.0)
 
                 # Learn regime/exogenous corrections from neutral initial output.
                 for layer in (
@@ -192,7 +239,7 @@ if HAS_TORCH:
                         layer.bias.zero_()
 
                 # Soft learnable gate starts suppressed (bias=-3.0 -> sigmoid ~0.047)
-                if self.use_film and self.use_soft_gating:
+                if self.use_soft_gating:
                     for gate in (self.regime_gate_a, self.regime_gate_n):
                         gate.weight.zero_()
                         nn.init.constant_(gate.bias, -3.0)
@@ -219,13 +266,77 @@ if HAS_TORCH:
         ) -> Union[Tuple[torch.Tensor, torch.Tensor], Dict[str, torch.Tensor]]:
             # 1. DLinear backbone: X -> (X_seasonal, X_trend) -> horizon forecasts.
             seasonal, trend = self.decomp(x_target_history)
-            trend_out = self.linear_trend(trend.permute(0, 2, 1)).permute(0, 2, 1)
+            trend_transposed = trend.permute(0, 2, 1)  # (B, 2, L)
+            z_0 = self.linear_trend(trend_transposed).permute(0, 2, 1)  # (B, H, 2)
             seas_out = self.linear_seas(seasonal.permute(0, 2, 1)).permute(0, 2, 1)
             e_r = self.regime_embedding(regime_id)  # (B, regime_emb_dim)
-            horizon = trend_out.shape[1]
+            horizon = z_0.shape[1]
+            B = x_target_history.shape[0]
 
-            # 2. FiLM modulation is applied to the projected trend branch.
-            if self.use_film:
+            # 2. Regime-Aware Trend Modeling: Soft-MoE vs FiLM vs Unmodulated
+            if not self.use_film and not self.use_regime_bias:
+                # No regime conditioning -> pure DLinear trend (Expert 0)
+                trend_out = z_0
+                trend_mod_a = trend_out[:, :, 0]
+                trend_mod_n = trend_out[:, :, 1]
+                gamma_a = torch.ones(B, 1, device=x_target_history.device)
+                gamma_n = torch.ones(B, 1, device=x_target_history.device)
+                beta_a = torch.zeros(B, device=x_target_history.device)
+                beta_n = torch.zeros(B, device=x_target_history.device)
+                gate_weights = torch.zeros(B, self.num_regimes, device=x_target_history.device)
+                gate_weights[:, 0] = 1.0
+            elif self.regime_modulation == "moe" and self.use_film:
+                # Soft-MoE: Convex mixture of Expert 0 (tranquil) and specialized regime experts
+                active_mask = (regime_id != 0).float()
+                expert_outs = []
+                for idx, expert in enumerate(self.expert_deltas):
+                    delta_proj = expert(trend_transposed).permute(0, 2, 1)  # (B, H, 2)
+                    delta_a = self.alpha_trend_a * torch.tanh(delta_proj[:, :, 0])
+                    delta_n = self.alpha_trend_n * torch.tanh(delta_proj[:, :, 1])
+                    adj = torch.stack([z_0[:, :, 0] * delta_a, z_0[:, :, 1] * delta_n], dim=-1)
+                    expert_outs.append(z_0 + adj)
+                expert_stack = torch.stack(expert_outs, dim=1)  # (B, K-1, H, 2)
+
+                # Router conditioned on regime embedding
+                router_logits = self.expert_router(e_r)  # (B, K-1)
+                prior = F.one_hot((regime_id - 1).clamp_min(0), self.num_regimes - 1).float() * 2.0
+                p_experts = F.softmax(router_logits + prior, dim=-1)  # (B, K-1)
+
+                if self.use_soft_gating:
+                    g_r = torch.sigmoid(self.regime_gate(e_r)).squeeze(-1) * active_mask  # (B,)
+                else:
+                    g_r = active_mask
+
+                # Normalized Soft-MoE gating weights: w_0 = 1 - g_r, w_k = g_r * p_k
+                w_0 = (1.0 - g_r).unsqueeze(-1)
+                w_rest = g_r.unsqueeze(-1) * p_experts
+                gate_weights = torch.cat([w_0, w_rest], dim=-1)  # (B, K)
+
+                # Blended trend prediction
+                trend_non_tranquil = torch.sum(p_experts.view(B, self.num_regimes - 1, 1, 1) * expert_stack, dim=1)
+                trend_out = (1.0 - g_r).view(B, 1, 1) * z_0 + g_r.view(B, 1, 1) * trend_non_tranquil
+                trend_mod_a = trend_out[:, :, 0]
+                trend_mod_n = trend_out[:, :, 1]
+                gamma_a = torch.ones(B, 1, device=x_target_history.device)
+                gamma_n = torch.ones(B, 1, device=x_target_history.device)
+                beta_a = torch.zeros(B, device=x_target_history.device)
+                beta_n = torch.zeros(B, device=x_target_history.device)
+            elif self.use_regime_bias and not self.use_film:
+                # Standalone HMM intercept bias ablation
+                active_mask = (regime_id != 0).float()
+                trend_out = self.trend_experts[0](trend.permute(0, 2, 1)).permute(0, 2, 1)
+                beta_a = self.film_bias_a(e_r).squeeze(-1) * active_mask
+                beta_n = self.film_bias_n(e_r).squeeze(-1) * active_mask
+                gamma_a = torch.ones(B, 1, device=x_target_history.device)
+                gamma_n = torch.ones(B, 1, device=x_target_history.device)
+                trend_mod_a = trend_out[:, :, 0] + beta_a.unsqueeze(1)
+                trend_mod_n = trend_out[:, :, 1] + beta_n.unsqueeze(1)
+                gate_weights = torch.zeros(B, self.num_regimes, device=x_target_history.device)
+                gate_weights[:, 0] = 1.0
+            else:
+                # Legacy FiLM modulation
+                active_mask = (regime_id != 0).float()
+                trend_out = self.trend_experts[0](trend.permute(0, 2, 1)).permute(0, 2, 1)
                 gain_raw_a = self.alpha_trend_a * torch.tanh(self.film_trend_a(e_r).squeeze(-1))
                 gain_raw_n = self.alpha_trend_n * torch.tanh(self.film_trend_n(e_r).squeeze(-1))
                 b_raw_a = self.film_bias_a(e_r).squeeze(-1)
@@ -233,29 +344,22 @@ if HAS_TORCH:
                 if self.use_soft_gating:
                     gate_a = torch.sigmoid(self.regime_gate_a(e_r)).squeeze(-1)
                     gate_n = torch.sigmoid(self.regime_gate_n(e_r)).squeeze(-1)
-                    film_gain_a = gate_a * gain_raw_a
-                    film_gain_n = gate_n * gain_raw_n
-                    beta_a = gate_a * b_raw_a
-                    beta_n = gate_n * b_raw_n
+                    film_gain_a = gate_a * gain_raw_a * active_mask
+                    film_gain_n = gate_n * gain_raw_n * active_mask
+                    beta_a = gate_a * b_raw_a * active_mask
+                    beta_n = gate_n * b_raw_n * active_mask
                 else:
-                    film_gain_a = gain_raw_a
-                    film_gain_n = gain_raw_n
-                    beta_a = b_raw_a
-                    beta_n = b_raw_n
-            elif self.use_regime_bias:
-                film_gain_a = x_target_history.new_zeros(x_target_history.shape[0])
-                film_gain_n = torch.zeros_like(film_gain_a)
-                beta_a = self.film_bias_a(e_r).squeeze(-1)
-                beta_n = self.film_bias_n(e_r).squeeze(-1)
-            else:
-                film_gain_a = x_target_history.new_zeros(x_target_history.shape[0])
-                film_gain_n = torch.zeros_like(film_gain_a)
-                beta_a = torch.zeros_like(film_gain_a)
-                beta_n = torch.zeros_like(film_gain_n)
-            gamma_a = 1.0 + film_gain_a.unsqueeze(1)
-            gamma_n = 1.0 + film_gain_n.unsqueeze(1)
-            trend_mod_a = trend_out[:, :, 0] * gamma_a + beta_a.unsqueeze(1)
-            trend_mod_n = trend_out[:, :, 1] * gamma_n + beta_n.unsqueeze(1)
+                    film_gain_a = gain_raw_a * active_mask
+                    film_gain_n = gain_raw_n * active_mask
+                    beta_a = b_raw_a * active_mask
+                    beta_n = b_raw_n * active_mask
+                gamma_a = 1.0 + film_gain_a.unsqueeze(1)
+                gamma_n = 1.0 + film_gain_n.unsqueeze(1)
+                trend_mod_a = trend_out[:, :, 0] * gamma_a + beta_a.unsqueeze(1)
+                trend_mod_n = trend_out[:, :, 1] * gamma_n + beta_n.unsqueeze(1)
+                gate_weights = torch.zeros(B, self.num_regimes, device=x_target_history.device)
+                gate_weights[:, 0] = 1.0
+
             base_a = trend_mod_a + seas_out[:, :, 0]
             base_n = trend_mod_n + seas_out[:, :, 1]
 
@@ -444,6 +548,7 @@ class RAExoDLinearForecaster:
         self.use_exo = kwargs.get("use_exo", True)
         self.use_regime_bias = kwargs.get("use_regime_bias", False)
         self.use_soft_gating = kwargs.get("use_soft_gating", True)
+        self.regime_modulation = kwargs.get("regime_modulation", "moe")
         self.observed_target_col = kwargs.get("observed_target_col")
         self.use_consistency = kwargs.get("use_consistency", True)
         self.lambda_cons = float(lambda_cons) if self.use_consistency else 0.0
@@ -660,6 +765,7 @@ class RAExoDLinearForecaster:
             use_exo=self.use_exo,
             use_regime_bias=self.use_regime_bias,
             use_soft_gating=self.use_soft_gating,
+            regime_modulation=self.regime_modulation,
         ).to(self.device)
 
         backbone_params = list(self.net.linear_trend.parameters()) + list(self.net.linear_seas.parameters())

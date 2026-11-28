@@ -1,8 +1,8 @@
 {
-  "fit_seconds": 8.9236359000206,
-  "forecast_seconds_median3": 3.4385763998143375,
-  "registered_parameters": 4752,
-  "trainable_parameters": 4152,
+  "fit_seconds": 5.405650026999865,
+  "forecast_seconds_median3": 2.3799803669999164,
+  "registered_parameters": 5379,
+  "trainable_parameters": 4779,
   "components": {
     "use_exo": false,
     "use_film": true,
@@ -14,14 +14,14 @@
   "test_metrics": {
     "arrivals_total": {
       "n": 4522,
-      "mae": 152101.1482100258,
-      "wape": 10.97070314802362
+      "mae": 551617.7274609676,
+      "wape": 39.78690766229717
     },
     "nights_total": {
       "n": 4522,
-      "mae": 514069.811857415,
-      "wape": 13.26015615147943
+      "mae": 1542301.383323701,
+      "wape": 39.782840197563374
     }
   },
-  "forecast_sha256": "4e77c86245699dda21551d76b265fadfe9ff5c81cd8c731ebe055b7f61dbfa2c"
+  "forecast_sha256": "0d06ba72b2073c0ae8180ebd6a8ff1f462db990427779e15f2dca5d9b25aff14"
 }
