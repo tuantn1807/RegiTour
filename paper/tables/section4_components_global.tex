@@ -1,0 +1,57 @@
+\begin{table*}[!t]
+\centering
+\caption{Component contributions on Eurostat (Panel A) and re-estimated annual global benchmark (Panel B). Each cell reports WAPE and MAE in original counts.}
+\label{tab:section4_components_global}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tabular}[t]{@{}lrr@{}}
+\toprule
+\textbf{Panel A: Eurostat components} & \textbf{Arrivals} & \textbf{Nights} \\
+\midrule
+Frozen DLinear & \shortstack{9.36\%\\129,751} & \shortstack{10.47\%\\405,781} \\
+DLinear + Exogenous & \shortstack{9.69\%\\134,351} & \shortstack{9.84\%\\381,429} \\
+DLinear + HMM bias & \shortstack{9.36\%\\129,751} & \shortstack{10.47\%\\405,781} \\
+DLinear + static MoE & \shortstack{9.36\%\\129,751} & \shortstack{10.47\%\\405,781} \\
+DLinear + HMM + hard MoE & \shortstack{39.79\%\\551,618} & \shortstack{39.78\%\\1,542,301} \\
+Exogenous + HMM + hard MoE & \shortstack{39.96\%\\553,974} & \shortstack{40.98\%\\1,588,711} \\
+Soft-MoE, no coupled loss & \shortstack{10.65\%\\147,643} & \shortstack{12.52\%\\485,554} \\
+Full temporal core (Soft-MoE) & \shortstack{10.78\%\\149,395} & \shortstack{12.57\%\\487,317} \\
+Static blend (0.7), raw & \shortstack{14.40\%\\199,669} & \shortstack{15.59\%\\604,370} \\
+Adaptive before projection & \shortstack{8.91\%\\123,479} & \shortstack{9.47\%\\367,070} \\
+RA-HE-DLinear (Adaptive) & \shortstack{8.91\%\\123,479} & \shortstack{9.43\%\\365,772} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tabular}[t]{@{}lrr@{}}
+\toprule
+\textbf{Panel B: Annual global benchmark} & \textbf{Arrivals} & \textbf{Nights} \\
+\midrule
+Persistence (all, $n=786$) & \shortstack{43.12\%\\2,442,014} & \shortstack{45.58\%\\11,328,118} \\
+Frozen DLinear (all) & \shortstack{46.77\%\\2,648,641} & \shortstack{50.30\%\\12,502,092} \\
+TRMF-only factor (all) & \shortstack{51.30\%\\2,905,214} & \shortstack{58.73\%\\14,594,838} \\
+RA-HE-DLinear (all) & \shortstack{48.52\%\\2,748,093} & \shortstack{51.25\%\\12,737,908} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Regime-Specific Dynamics}} \\
+Pre-COVID: Full (vs Naive 5.60\%) & \shortstack{9.08\%\\699,376} & \shortstack{11.28\%\\3,769,182} \\
+Shock: TRMF spatial factor & \shortstack{\textbf{112.04\%}\\2,742,158} & \shortstack{\textbf{129.22\%}\\13,471,608} \\
+Shock: Persistence baseline & \shortstack{141.75\%\\3,469,424} & \shortstack{149.24\%\\15,558,699} \\
+Shock: Full model (temporal gate) & \shortstack{169.34\%\\4,144,736} & \shortstack{167.42\%\\17,453,781} \\
+Recovery: Persistence & \shortstack{30.67\%\\2,551,078} & \shortstack{32.48\%\\12,079,520} \\
+Recovery: Full model & \shortstack{\textbf{29.02\%}\\2,413,964} & \shortstack{35.10\%\\13,054,763} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Nights Ground-Truth Audit ($n=786$)}} \\
+Verified OECD Nights ($n=108$) & -- & \shortstack{\textbf{36.39\%}\\22,849,370} \\
+Constructed Nights ($n=678$) & -- & \shortstack{59.16\%\\11,127,233} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize\raggedright Panel A uses 4,522 observed pairs on the monthly Eurostat panel. Panel B evaluates 203 global economies ($L=4, H=1$, $n=786$ total test observations partitioned into 2019 pre-COVID $n=186$, 2020--2021 shock $n=336$, and 2022--2024 recovery $n=264$). In recovery, the full model outperforms Persistence on arrivals by 1.65 percentage points WAPE (reducing arrivals MAE by 137,114 on the recovery test set), while Persistence achieves lower nights WAPE (32.48\% vs.\ 35.10\%). During the 2020--2021 shock, TRMF spatial factorization achieves the lowest error among the evaluated models on this subset (112.04\% vs.\ 141.75\% for Persistence). The Nights audit separates verified OECD observations ($n=108$) from heuristic constructed targets ($n=678$).
+\end{minipage}
+\end{table*}

@@ -1,0 +1,51 @@
+\begin{table*}[!t]
+\centering
+\caption{Component contributions on Eurostat (Panel A) and re-estimated annual global benchmark (Panel B). Each cell reports WAPE and MAE in original counts.}
+\label{tab:section4_components_global}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tabular}[t]{@{}lrr@{}}
+\toprule
+\textbf{Panel A: Eurostat components} & \textbf{Arrivals} & \textbf{Nights} \\
+\midrule
+Frozen DLinear & \shortstack{9.36\%\\129,751} & \shortstack{10.47\%\\405,781} \\
+DLinear + Exogenous & \shortstack{9.69\%\\134,351} & \shortstack{9.84\%\\381,429} \\
+DLinear + HMM bias & \shortstack{9.36\%\\129,751} & \shortstack{10.47\%\\405,781} \\
+DLinear + static MoE & \shortstack{9.36\%\\129,751} & \shortstack{10.47\%\\405,781} \\
+DLinear + HMM + hard MoE & \shortstack{39.79\%\\551,618} & \shortstack{39.78\%\\1,542,301} \\
+Exogenous + HMM + hard MoE & \shortstack{39.96\%\\553,974} & \shortstack{40.98\%\\1,588,711} \\
+Soft-MoE, no coupled loss & \shortstack{10.65\%\\147,643} & \shortstack{12.52\%\\485,554} \\
+Full temporal core (Soft-MoE) & \shortstack{10.78\%\\149,395} & \shortstack{12.57\%\\487,317} \\
+Static blend (0.7), raw & \shortstack{14.40\%\\199,669} & \shortstack{15.59\%\\604,370} \\
+Adaptive before projection & \shortstack{8.91\%\\123,479} & \shortstack{9.47\%\\367,070} \\
+RA-HE-DLinear (Adaptive) & \shortstack{8.91\%\\123,479} & \shortstack{9.43\%\\365,772} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tabular}[t]{@{}lrr@{}}
+\toprule
+\textbf{Panel B: Annual global benchmark} & \textbf{Arrivals} & \textbf{Nights} \\
+\midrule
+Persistence (all) & \shortstack{43.12\%\\2,442,014} & \shortstack{45.58\%\\11,328,118} \\
+Frozen DLinear (all) & \shortstack{46.77\%\\2,648,641} & \shortstack{50.30\%\\12,502,092} \\
+DLinear + Exogenous (all) & \shortstack{49.81\%\\2,821,282} & \shortstack{54.16\%\\13,461,130} \\
+TRMF-only (all) & \shortstack{51.30\%\\2,905,214} & \shortstack{58.73\%\\14,594,838} \\
+RA-HE-DLinear (Adaptive) (all) & \shortstack{48.52\%\\2,748,093} & \shortstack{51.25\%\\12,737,908} \\
+\midrule
+Full: pre-COVID 2019 & \shortstack{9.08\%\\699,376} & \shortstack{11.28\%\\3,769,182} \\
+Full: shock 2020--2021 & \shortstack{169.34\%\\4,144,736} & \shortstack{167.42\%\\17,453,781} \\
+Full: recovery 2022--2024 & \shortstack{29.02\%\\2,413,964} & \shortstack{35.10\%\\13,054,763} \\
+Persistence: recovery & \shortstack{30.67\%\\2,551,078} & \shortstack{32.48\%\\12,079,520} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize\raggedright Panel A uses 4,522 observed pairs and a single seed. Hard routing and Soft-MoE are separate controls; static fusion uses $w_{\rm time}=0.7$. Panel B scores 786 reported arrivals paired with mixed-source nights, of which 678 nights targets are constructed and 108 are OECD observations. Annual models are retrained with $L=4$, $H=1$ on a calendar-year grid; this is cross-dataset re-estimation rather than zero-shot transfer.
+\end{minipage}
+\end{table*}

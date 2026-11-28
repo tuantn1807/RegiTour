@@ -1,0 +1,50 @@
+\begin{table}[!t]
+\centering
+\caption{Regime-dependent accuracy with common keys and forecast origins within each fold.}
+\label{tab:section4_regimes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Arr. WAPE (\%)} & \textbf{Nig. WAPE (\%)} & \textbf{$w_{\rm time}$} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Pre-pandemic 2018--2019} ($n=3,590$)} \\
+Seasonal Naive & 7.65 & 7.75 & -- \\
+Frozen DLinear & 11.18 & 12.00 & 1.000 \\
+Learned DLinear & 23.61 & 22.76 & 1.000 \\
+DLinear + Exogenous & 10.54 & 11.59 & 1.000 \\
+TRMF-only & 36.34 & 43.41 & 0.000 \\
+RA-HE-DLinear (Static) & 15.84 & 17.38 & 0.700 \\
+RA-HE-DLinear (Adaptive) & 11.04 & 11.97 & 0.959 \\
+\multicolumn{4}{@{}l}{\textbf{Pandemic 2020--2021} ($n=3,422$)} \\
+Seasonal Naive & 81.26 & 75.23 & -- \\
+Frozen DLinear & 76.98 & 71.45 & 1.000 \\
+Learned DLinear & 106.10 & 117.73 & 1.000 \\
+DLinear + Exogenous & 77.14 & 71.47 & 1.000 \\
+TRMF-only & 80.96 & 90.10 & 0.000 \\
+RA-HE-DLinear (Static) & 66.70 & 63.57 & 0.700 \\
+RA-HE-DLinear (Adaptive) & 74.64 & 69.19 & 0.948 \\
+\multicolumn{4}{@{}l}{\textbf{Recovery 2022--2023} ($n=3,475$)} \\
+Seasonal Naive & 22.36 & 20.32 & -- \\
+Frozen DLinear & 17.50 & 17.27 & 1.000 \\
+Learned DLinear & 39.11 & 43.14 & 1.000 \\
+DLinear + Exogenous & 16.11 & 15.54 & 1.000 \\
+TRMF-only & 34.58 & 43.07 & 0.000 \\
+RA-HE-DLinear (Static) & 16.68 & 17.36 & 0.700 \\
+RA-HE-DLinear (Adaptive) & 16.68 & 17.36 & 0.700 \\
+\multicolumn{4}{@{}l}{\textbf{Recent 2024--July 2026} ($n=4,522$)} \\
+Seasonal Naive & 6.04 & 5.68 & -- \\
+Frozen DLinear & 9.36 & 10.47 & 1.000 \\
+Learned DLinear & 27.17 & 30.31 & 1.000 \\
+DLinear + Exogenous & 9.69 & 9.84 & 1.000 \\
+TRMF-only & 36.06 & 41.72 & 0.000 \\
+RA-HE-DLinear (Static) & 14.40 & 15.59 & 0.700 \\
+RA-HE-DLinear (Adaptive) & 8.91 & 9.43 & 1.000 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}
+\begin{minipage}{\columnwidth}
+\scriptsize\raggedright RA-HE-DLinear (Static) uses the fixed spatial prior $w_{\rm time}=0.70$. RA-HE-DLinear (Adaptive) selects $w_{\rm time}$ per fold on the validation set. Both fusion models enforce physical consistency via $\Pi_{\mathcal C}$.
+\end{minipage}
+\end{table}

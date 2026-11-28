@@ -1,0 +1,16 @@
+{
+  "model": "trmf_all",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 1170,
+      "mae": 2471663.856825095,
+      "wape": 40.25477805446395
+    },
+    "nights_total": {
+      "n": 1170,
+      "mae": 12449807.371549636,
+      "wape": 46.04565767780678
+    }
+  },
+  "forecast_sha256": "405fac8044af6268830fdb9bdcae5c92d64f4ebdcdd4d979eb768c1464de6de2"
+}

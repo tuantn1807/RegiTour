@@ -1,0 +1,19 @@
+{
+  "w_temporal": 0.7,
+  "parent_forecast_sha256": "44efc7902601f051706c0f0e36880852c1b3dc21a077909f061672cdf245c0fe",
+  "analysis_script_sha256": "4d356dc45f8768bcad3d01c41c35be074866cb053d8657c8fc32935460d0b11e",
+  "model": "static_projected",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 4522,
+      "mae": 199669.1907316148,
+      "wape": 14.401675760513863
+    },
+    "nights_total": {
+      "n": 4522,
+      "mae": 604473.5796882954,
+      "wape": 15.592073043833464
+    }
+  },
+  "forecast_sha256": "e156d9ce311b80b0cbca4dfe7a9c88c307cf7878e89a4e3e00217fdd1d861f7d"
+}

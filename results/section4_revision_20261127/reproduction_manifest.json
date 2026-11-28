@@ -1,0 +1,57 @@
+{
+  "created_on": "2026-11-27",
+  "python": "3.14.4",
+  "python_executable": "/home/tuantn1807/project/RegiTour/.venv/bin/python",
+  "processor": "",
+  "logical_cpus": 16,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "torch": "2.15.0",
+    "scipy": "1.18.1",
+    "hmmlearn": "0.3.3",
+    "statsmodels": "0.15.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "openpyxl": "3.1.5"
+  },
+  "source_hashes": {
+    "scripts/section4_experiments.py": "fac854e82416bbea412bd6a5e7b204b73382f48a445651b81e9f436f5bd14c5e",
+    "scripts/section4_extra_baselines.py": "7f241a191dd7815c6e5c0f99775bb4494ae5f97ddfd262aaa42cce979022360f",
+    "scripts/analyze_section4.py": "4d356dc45f8768bcad3d01c41c35be074866cb053d8657c8fc32935460d0b11e",
+    "scripts/revise_section4_manuscript.py": "7b7ff771abf63b6553564cba653fdf5c8766ab836e12cba9cf201f8cbf92d34f",
+    "scripts/reproduce_section4.py": "ba11f0baa0b59399f827290ad05c1b9bdcd697b44a07b0b044256e158174393b",
+    "scripts/tune_ets_baseline.py": "a2651786c83ce496dcd6899a0281edb130ad6574fd0c49c8b454b5fdd72ee369",
+    "scripts/reviewer_experiments.py": "a57b708609bb4b3102e902b4e52bf2abe507be60bae0d6a159b1142b28177b5b",
+    "src/data/dataset_loader.py": "cb45e20d05bbf7dd2646717fb863790faac0b33a3ac5da6069f24c8f64b9251e",
+    "src/models/ra_exo_dlinear.py": "9ceacae533fd779a9140587b52d0d99566621480f26816d50a56b3eb16419f31",
+    "src/models/trmf_spatial.py": "58df7e4efa0dbd3a0342253fb33190185c3683fd36b83e99cff65e79ab059d33",
+    "src/models/transformer_baselines.py": "fa5d82f1f398114275e7f9880631a615286d31599d5018f7b1581b6e67dd4ac5",
+    "src/models/coupled_optimizer.py": "45a3647e566a1a8e8c51bf7f20e3dc5c5fb7d1980e6177155df71fec76d15558",
+    "src/models/dcqf_conformal.py": "175596bbdff5ed523d73bcbc0804afb10d48236d67640424bd369ddb3437b248",
+    "tests/test_section4_protocol.py": "a4b5a3f73a5703cbc1cbe1883cc09ba8eb4c0e70d38102e757221fc5624818a4"
+  },
+  "input_hashes": {
+    "src/data/tourism_europe_enriched.csv": "a2f70a0c96672d50cb6c6873940d09940a13a00d7d82082ae4103ee70bfe18ea",
+    "data/processed/tourism_un_tourism_enriched.csv": "c9564fc2957a60cc96d6bf15605f2aea376011f5217f8862acb8dee1dbd8f44b",
+    "data_oced/tourism_economics_worldbank-3.xlsx": "e84ce4ee235ec3e1cd8eed8ce741a3b9fc0e421ad6d919234222f33259f633e4"
+  },
+  "artifact_hashes": {
+    "paper/paper_en.tex": "4ef38d767d824f6990a8c5a832899cf8f81009605fa51f7e89bbd696871ee8b3",
+    "paper/paper_en.pdf": "d150fcd889bfcef844b846138f6fda4b42918c623ce6926ab877559c5649a669",
+    "paper/tables/section4_numbers.tex": "f11bfde1619f1ad586c4c28ce5995d37708d4b53f30b06adcb54a6e1ffcc4b5b",
+    "paper/tables/section4_benchmark.tex": "0c309ee3931d60b048a903a982d6859050ebdb9fea7984f1f5d116bf1fd5f94d",
+    "paper/tables/section4_regimes.tex": "15e11abf120b20f4de80b4047206a1720b3f4af0b36f1ff6a502fa111fa8d7f1",
+    "paper/tables/section4_components_global.tex": "ef164dedd87a23425e1e6697c2918f6c62a8b05ab794c3b6e03ae413e3471d41",
+    "paper/figures/section4_country_cases.png": "ed392f5f3ef62e6fd058fa140b795369f14092ced6af3936ba1ca02221df2096",
+    "paper/figures/section4_architecture.pdf": "02ce5ccc2233029b6a496e752b6ee5acb3528944b1762921c8facb486a8fcbad"
+  },
+  "limitations": [
+    "No historical publication vintages; retrospective reference-period evaluation",
+    "Monthly source-stage HICP imputation cannot be fully undone",
+    "Annual nights mostly constructed; source-specific errors reported",
+    "Main results use one seed and finite tuning budgets; bootstrap resamples destinations"
+  ]
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "fold": "tranquil",
+    "model": "dlinear",
+    "grid_rows": 3648,
+    "scored_pairs": 3590,
+    "arrivals_total": {
+      "n": 3590,
+      "mae": 152671.7769145806,
+      "wape": 11.180902752072901
+    },
+    "nights_total": {
+      "n": 3590,
+      "mae": 468357.6163948463,
+      "wape": 11.996380852834255
+    },
+    "physical_violation_pct": 2.2203947368421053
+  },
+  {
+    "fold": "tranquil",
+    "model": "adaptive_raw",
+    "grid_rows": 3648,
+    "scored_pairs": 3590,
+    "arrivals_total": {
+      "n": 3590,
+      "mae": 150759.5954095624,
+      "wape": 11.040864325298822
+    },
+    "nights_total": {
+      "n": 3590,
+      "mae": 467820.09752925957,
+      "wape": 11.98261299510879
+    },
+    "physical_violation_pct": 1.3980263157894737
+  },
+  {
+    "fold": "tranquil",
+    "model": "adaptive",
+    "grid_rows": 3648,
+    "scored_pairs": 3590,
+    "arrivals_total": {
+      "n": 3590,
+      "mae": 150759.59326299347,
+      "wape": 11.040864168095053
+    },
+    "nights_total": {
+      "n": 3590,
+      "mae": 467494.1019811682,
+      "wape": 11.974263036414117
+    },
+    "physical_violation_pct": 0.0
+  },
+  {
+    "fold": "shock",
+    "model": "dlinear",
+    "grid_rows": 3648,
+    "scored_pairs": 3422,
+    "arrivals_total": {
+      "n": 3422,
+      "mae": 561755.7582094982,
+      "wape": 76.97808544800687
+    },
+    "nights_total": {
+      "n": 3422,
+      "mae": 1550034.9525599433,
+      "wape": 71.45376743910012
+    },
+    "physical_violation_pct": 1.9736842105263157
+  },
+  {
+    "fold": "shock",
+    "model": "adaptive_raw",
+    "grid_rows": 3648,
+    "scored_pairs": 3422,
+    "arrivals_total": {
+      "n": 3422,
+      "mae": 544693.986618086,
+      "wape": 74.64008981153259
+    },
+    "nights_total": {
+      "n": 3422,
+      "mae": 1500957.7885939614,
+      "wape": 69.19140022292585
+    },
+    "physical_violation_pct": 1.8640350877192982
+  },
+  {
+    "fold": "shock",
+    "model": "adaptive",
+    "grid_rows": 3648,
+    "scored_pairs": 3422,
+    "arrivals_total": {
+      "n": 3422,
+      "mae": 544693.9872353908,
+      "wape": 74.64008989612262
+    },
+    "nights_total": {
+      "n": 3422,
+      "mae": 1500893.4037877144,
+      "wape": 69.1884322014857
+    },
+    "physical_violation_pct": 0.0
+  },
+  {
+    "fold": "recovery",
+    "model": "dlinear",
+    "grid_rows": 3648,
+    "scored_pairs": 3475,
+    "arrivals_total": {
+      "n": 3475,
+      "mae": 224230.75674974182,
+      "wape": 17.4995389786628
+    },
+    "nights_total": {
+      "n": 3475,
+      "mae": 633715.5183117324,
+      "wape": 17.26573562486855
+    },
+    "physical_violation_pct": 1.343201754385965
+  },
+  {
+    "fold": "recovery",
+    "model": "adaptive_raw",
+    "grid_rows": 3648,
+    "scored_pairs": 3475,
+    "arrivals_total": {
+      "n": 3475,
+      "mae": 213776.5574642003,
+      "wape": 16.683666657934644
+    },
+    "nights_total": {
+      "n": 3475,
+      "mae": 637080.5077367426,
+      "wape": 17.357415591847243
+    },
+    "physical_violation_pct": 0.7675438596491228
+  },
+  {
+    "fold": "recovery",
+    "model": "adaptive",
+    "grid_rows": 3648,
+    "scored_pairs": 3475,
+    "arrivals_total": {
+      "n": 3475,
+      "mae": 213776.55854353058,
+      "wape": 16.683666742168327
+    },
+    "nights_total": {
+      "n": 3475,
+      "mae": 637080.5101501908,
+      "wape": 17.357415657602235
+    },
+    "physical_violation_pct": 0.0
+  },
+  {
+    "fold": "recent",
+    "model": "dlinear",
+    "grid_rows": 4712,
+    "scored_pairs": 4522,
+    "arrivals_total": {
+      "n": 4522,
+      "mae": 129750.9472230897,
+      "wape": 9.358634973575885
+    },
+    "nights_total": {
+      "n": 4522,
+      "mae": 405781.1145689305,
+      "wape": 10.466907058914806
+    },
+    "physical_violation_pct": 1.931239388794567
+  },
+  {
+    "fold": "recent",
+    "model": "adaptive_raw",
+    "grid_rows": 4712,
+    "scored_pairs": 4522,
+    "arrivals_total": {
+      "n": 4522,
+      "mae": 123478.56213134667,
+      "wape": 8.906222380499447
+    },
+    "nights_total": {
+      "n": 4522,
+      "mae": 367069.97877562017,
+      "wape": 9.468373992820672
+    },
+    "physical_violation_pct": 2.7164685908319184
+  },
+  {
+    "fold": "recent",
+    "model": "adaptive",
+    "grid_rows": 4712,
+    "scored_pairs": 4522,
+    "arrivals_total": {
+      "n": 4522,
+      "mae": 123478.56170518132,
+      "wape": 8.906222349761128
+    },
+    "nights_total": {
+      "n": 4522,
+      "mae": 365772.4027030174,
+      "wape": 9.434903711266948
+    },
+    "physical_violation_pct": 0.0
+  }
+]

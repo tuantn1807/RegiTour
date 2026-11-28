@@ -1,0 +1,17 @@
+{
+  "fit_and_forecast_seconds": 0.04508351599997695,
+  "model": "trmf",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 786,
+      "mae": 2905213.9901813553,
+      "wape": 51.29634305820754
+    },
+    "nights_total": {
+      "n": 786,
+      "mae": 14594838.342665894,
+      "wape": 58.725359943707275
+    }
+  },
+  "forecast_sha256": "c5df4efc8f443741a539955742b112707c2e1e35fa5df9a778e0b0910d166ce4"
+}

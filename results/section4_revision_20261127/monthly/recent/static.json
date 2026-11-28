@@ -1,0 +1,28 @@
+{
+  "w_temporal": 0.7,
+  "stein_weights_arr": [
+    0.65,
+    0.32375,
+    0.026249999999999996
+  ],
+  "stein_weights_nig": [
+    0.75,
+    0.24375000000000002,
+    0.006249999999999978
+  ],
+  "selection": "fixed prior",
+  "model": "static",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 4522,
+      "mae": 199669.19139076225,
+      "wape": 14.401675808056641
+    },
+    "nights_total": {
+      "n": 4522,
+      "mae": 604369.944708438,
+      "wape": 15.589399834895755
+    }
+  },
+  "forecast_sha256": "44efc7902601f051706c0f0e36880852c1b3dc21a077909f061672cdf245c0fe"
+}

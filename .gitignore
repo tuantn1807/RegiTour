@@ -74,3 +74,5 @@ results/reviewer_experiments/*/*.csv
 *.fls
 *.fdb_latexmk
 
+
+!paper/figures/*.pdf

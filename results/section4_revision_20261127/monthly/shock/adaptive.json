@@ -1,0 +1,32 @@
+{
+  "w_temporal": 0.9476209627738149,
+  "calibration_pairs": 1769,
+  "stein_weights_arr": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "stein_weights_nig": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "calibration_quantiles": [
+    328822.0,
+    1088286.0
+  ],
+  "model": "adaptive",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 3422,
+      "mae": 544693.9869780741,
+      "wape": 74.64008986086219
+    },
+    "nights_total": {
+      "n": 3422,
+      "mae": 1500893.4082879766,
+      "wape": 69.18843240893953
+    }
+  },
+  "forecast_sha256": "76f4212b5a271782fdc9a0c286574cfe62851232d4a0e6f31568414c07a2bbfc"
+}

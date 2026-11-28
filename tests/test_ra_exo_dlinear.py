@@ -44,7 +44,7 @@ def panel(annual: bool = False) -> pd.DataFrame:
 
 class ForecastEquationTests(unittest.TestCase):
     def test_forward_matches_independent_numpy_equation(self):
-        """Oracle includes moving average, affine branches, FiLM, and both streams."""
+        """Oracle includes moving average, affine branches, Soft-MoE, and both streams."""
         torch.manual_seed(19)
         net = RAExoDLinearNet(lookback_len=5, forecast_horizon=2, past_exo_dim=2, future_exo_dim=2, kernel_size=3)
         with torch.no_grad():
@@ -59,18 +59,42 @@ class ForecastEquationTests(unittest.TestCase):
         def affine(layer, values):
             return values @ layer.weight.detach().numpy().T + layer.bias.detach().numpy()
 
+        def softmax(x, axis=-1):
+            e_x = np.exp(x - np.max(x, axis=axis, keepdims=True))
+            return e_x / e_x.sum(axis=axis, keepdims=True)
+
         x = history.numpy()
         padded = np.pad(x, ((0, 0), (1, 1), (0, 0)), mode="edge")
         trend = np.stack([padded[:, i:i + 3].mean(axis=1) for i in range(5)], axis=1)
         seasonal = x - trend
-        trend_projection = affine(net.linear_trend, trend.transpose(0, 2, 1)).transpose(0, 2, 1)
         seasonal_projection = affine(net.linear_seas, seasonal.transpose(0, 2, 1)).transpose(0, 2, 1)
+
+        z_0 = affine(net.linear_trend, trend.transpose(0, 2, 1)).transpose(0, 2, 1)
+        expert_outs = []
+        for expert in net.expert_deltas:
+            delta_proj = affine(expert, trend.transpose(0, 2, 1)).transpose(0, 2, 1)
+            delta_a = net.alpha_trend_a.item() * np.tanh(delta_proj[:, :, 0])
+            delta_n = net.alpha_trend_n.item() * np.tanh(delta_proj[:, :, 1])
+            adj = np.stack([z_0[:, :, 0] * delta_a, z_0[:, :, 1] * delta_n], axis=-1)
+            expert_outs.append(z_0 + adj)
+        expert_stack = np.stack(expert_outs, axis=1)
+
         embedding = net.regime_embedding.weight.detach().numpy()[regimes.numpy()]
+        router_logits = affine(net.expert_router, embedding)
+        prior = np.eye(2)[np.clip(regimes.numpy() - 1, 0, 1)] * 2.0
+        p_experts = softmax(router_logits + prior, axis=-1)
+
+        active_mask = (regimes.numpy() != 0).astype(float)
+        gate_bias = net.regime_gate.bias.detach().numpy()
+        gate_weight = net.regime_gate.weight.detach().numpy()
+        g_r = 1.0 / (1.0 + np.exp(-(embedding @ gate_weight.T + gate_bias).squeeze(-1))) * active_mask
+
+        trend_non_tranquil = np.sum(p_experts[:, :, None, None] * expert_stack, axis=1)
+        trend_moe = (1.0 - g_r)[:, None, None] * z_0 + g_r[:, None, None] * trend_non_tranquil
+
         expected = []
         for channel, suffix in enumerate(("a", "n")):
-            gain = getattr(net, f"alpha_trend_{suffix}").item() * np.tanh(affine(getattr(net, f"film_trend_{suffix}"), embedding))
-            beta = affine(getattr(net, f"film_bias_{suffix}"), embedding)
-            temporal = (1 + gain) * trend_projection[:, :, channel] + beta + seasonal_projection[:, :, channel]
+            temporal = trend_moe[:, :, channel] + seasonal_projection[:, :, channel]
             delta_future = getattr(net, f"alpha_fut_{suffix}").item() * np.tanh(affine(getattr(net, f"linear_fut_{suffix}"), future.numpy()).squeeze(-1))
             delta_past = getattr(net, f"alpha_past_{suffix}").item() * np.tanh(affine(getattr(net, f"linear_past_{suffix}"), past.numpy().reshape(3, -1)))
             expected.append(np.maximum(temporal + np.maximum(scales[channel].numpy(), 1) * (delta_future + delta_past), 0))

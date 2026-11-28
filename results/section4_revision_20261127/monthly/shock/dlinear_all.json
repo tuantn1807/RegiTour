@@ -1,0 +1,26 @@
+{
+  "fit_seconds": 2.504337593999935,
+  "forecast_seconds_median3": 1.4695577219999905,
+  "registered_parameters": 5397,
+  "trainable_parameters": 4797,
+  "components": {
+    "use_exo": false,
+    "use_film": false,
+    "use_consistency": false,
+    "hmm": false
+  },
+  "model": "dlinear_all",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 7012,
+      "mae": 352156.90496473643,
+      "wape": 33.3725154141932
+    },
+    "nights_total": {
+      "n": 7012,
+      "mae": 995823.7268154386,
+      "wape": 32.56983079964333
+    }
+  },
+  "forecast_sha256": "62dccb8a8387c83a6ba5848242cdc26288b67acadd5c4c29e42c38bd215c87d0"
+}

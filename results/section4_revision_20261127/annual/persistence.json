@@ -1,0 +1,16 @@
+{
+  "model": "persistence",
+  "test_metrics": {
+    "arrivals_total": {
+      "n": 786,
+      "mae": 2442013.962086514,
+      "wape": 43.117782846799116
+    },
+    "nights_total": {
+      "n": 786,
+      "mae": 11328117.598637404,
+      "wape": 45.581031310218144
+    }
+  },
+  "forecast_sha256": "0e8b787ed951b5c52104f462176acd9e35573565a1da23446b50e42896c553c3"
+}
