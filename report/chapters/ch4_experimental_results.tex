@@ -1,252 +1,291 @@
-\chapter{KẾT QUẢ THỰC NGHIỆM VÀ THẢO LUẬN}
+\chapter{EXPERIMENTAL RESULTS AND DISCUSSION}
 \label{ch:experimental_results}
 
-\section{Môi Trường Thực Nghiệm và Kịch Bản Thử Nghiệm}
+\section{Experimental Setup and Evaluation Protocol}
 \label{sec:experimental_setup}
 
-\subsection{Môi Trường Phần Cứng và Ngăn Xếp Phần Mềm}
-Toàn bộ các thực nghiệm trong đồ án được triển khai trên hệ thống máy chủ tính toán khoa học với cấu hình:
+\subsection{Hardware and Software Environment}
+All experiments, training runs, and runtime benchmarks were executed on a standard workstation equipped with an Intel Core i7 CPU (benchmarked with a single PyTorch CPU thread for fair computational cost comparison), Python 3.10+, PyTorch 2.1+, scikit-learn, statsmodels, hmmlearn, LightGBM, and CatBoost. The reproducibility package preserves exact source data hashes, model checkpoints, prediction arrays, and validation logs.
+
+\subsection{Datasets and Statistical Scope}
+We evaluate two frozen multi-country panels with distinct statistical populations (Table~\ref{tab:datasets}):
 \begin{itemize}
-    \item \textbf{Phần cứng:} Vi xử lý AMD Ryzen 9 5900X (12 nhân, 24 luồng, xung nhịp 3.7--4.8 GHz), bộ nhớ RAM 64GB DDR4-3200, đồ họa tăng tốc NVIDIA GeForce RTX 3090 (24GB VRAM GDDR6X).
-    \item \textbf{Hệ điều hành và nền tảng phần mềm:} Ubuntu Linux 22.04 LTS (x86\_64), môi trường Python 3.12, PyTorch 2.4.0 (CUDA 12.4), Scikit-learn 1.5.1, Statsmodels 0.14.2, LightGBM 4.5.0, CatBoost 1.2.25, SHAP 0.46.0, SciPy 1.14.0.
+    \item \textbf{Eurostat Monthly Panel:} Covers 38 European destinations across 4 collective accommodation categories (152 series, 30,248 source rows) spanning January 2010 to July 2026 \cite{eurostat_tourism_scope}. It measures domestic and international guest registrations (arrivals) and overnight stays at collective accommodation establishments (hotels, holiday dwellings, campsites), where the $\text{LOS} \ge 1.0$ operational floor applies. Lookback is $L = 24$ months and forecast horizon is $H = 12$ months, enriched with 14 deterministic future calendar features and 7 historical macroeconomic/policy covariates. The recent test fold (Jan.\ 2024--Jul.\ 2026) contains 4,522 observed pairs out of 4,712 total grid pairs across 37 observed destinations.
+    \item \textbf{Global Annual Panel (UN Tourism / World Bank WDI / OECD):} Covers 203 global economies (5,444 unbalanced source rows) spanning 1995--2024 \cite{un_tourism_database}, measuring international inbound tourist arrivals at national frontiers ($L = 4$ years, $H = 1$ year; 2 calendar/event and 6 historical macroeconomic covariates). Crucially, UN Tourism does not systematically record overnight stays for developing economies: in the 5,444-row panel, only 315 rows (5.8\%) originate from verified OECD accommodation registries, while 5,129 rows (94.2\%) were constructed via income-adjusted LOS heuristics. Both panels are evaluated separately, and an explicit target verification audit disentangles real from constructed targets.
 \end{itemize}
 
-\subsection{Mô Tả Tập Dữ Liệu Thực Nghiệm}
-Nghiên cứu đánh giá hiệu năng trên hai nguồn dữ liệu thống kê quốc tế quy mô lớn:
-\begin{enumerate}
-    \item \textbf{Tập dữ liệu tháng Eurostat (Eurostat Tourism Panel):}
-    \begin{itemize}
-        \item Bao gồm 38 quốc gia Châu Âu (27 nước EU cùng 11 quốc gia lân cận) phân rã theo 4 nhóm loại hình cơ sở lưu trú NACE Rev. 2 (\texttt{hotel}, \texttt{short\_stay}, \texttt{camping}, \texttt{total}), tạo thành 152 chuỗi thời gian song hành.
-        \item Thời gian thu thập: Từ tháng 01/2010 đến tháng 07/2026 (tổng cộng 199 mốc thời gian liên tục, $30.248$ bản ghi lưới ma trận).
-        \item Hai biến mục tiêu đồng thời: Lượt khách du lịch đến ($Y_{\text{arr}}$) và Số đêm lưu trú ($Y_{\text{nig}}$).
-        \item Biến ngoại sinh tích hợp: 21 biến số bao gồm 14 đặc trưng lịch biểu/ngày lễ quốc gia từ thư viện Python \texttt{holidays} (phân loại ngày cuối tuần, lễ Phục sinh, Giáng sinh, ngày bắc cầu) và 7 biến trễ kinh tế vĩ mô/dịch bệnh (chỉ số lạm phát dịch vụ lưu trú HICP CP112, HICP tổng thể CP00, chỉ số nghiêm ngặt Oxford OxCGRT).
-    \end{itemize}
-    \item \textbf{Tập dữ liệu năm World Bank (World Development Indicators -- WDI):}
-    \begin{itemize}
-        \item Bao gồm 203 nền kinh tế trên toàn cầu từ năm 1995 đến năm 2020 ($4.683$ bản ghi không cân bằng).
-        \item Mục đích: Đánh giá khả năng thích ứng và khái quát hóa của kiến trúc mô hình trên dữ liệu vĩ mô tần suất thấp có độ thưa thời gian lớn và kiểm chứng khả năng chống chịu trước cú sốc đại dịch năm 2020.
-        \item \textit{Lưu ý về nguồn dữ liệu:} Chỉ tiêu lượt khách $Y_{\text{arr}}$ là dữ liệu thực tế từ chỉ số WDI \texttt{ST.INT.ARVL}. Chỉ tiêu số đêm $Y_{\text{nig}}$ được ưu tiên trích xuất từ dữ liệu lưu trú thực tế của OECD; với các quốc gia ngoài OECD, chỉ tiêu này đóng vai trò mốc chuẩn bán nhân tạo (semi-synthetic benchmark) ước lượng từ lượt khách nhân với hệ số thời gian lưu trú bình quân vùng của UNWTO có điều chỉnh theo nhóm thu nhập.
-    \end{itemize}
-\end{enumerate}
+\begin{table}[H]
+\centering
+\caption{Dataset Snapshots (Panel A) and Strict Chronological Evaluation Folds (Panel B)}
+\label{tab:datasets}
+\begin{tabular}{@{}p{3.6cm}p{5.2cm}p{5.2cm}@{}}
+\toprule
+\textbf{Panel A: Dataset} & \textbf{Eurostat Monthly} & \textbf{Global Annual} \\
+\midrule
+Coverage & 38 destinations, 152 series & 203 economies, 203 series \\
+Reference span & Jan.\ 2010--Jul.\ 2026 & 1995--2024 \\
+Source rows & 30,248 & 5,444 (unbalanced) \\
+Lookback / horizon & 24 / 12 months & 4 / 1 calendar years \\
+Exogenous inputs & 14 calendar, 7 historical & 2 calendar/event, 6 historical \\
+Recent test set & 4,522 / 4,712 grid pairs (37 observed destinations) & 786 / 1,218 grid pairs (186 observed economies) \\
+\bottomrule
+\end{tabular}
+\par\vspace{8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Panel B: Chronological Fold} & \textbf{Train End} & \textbf{Validation} & \textbf{Calibration} & \textbf{Test Window} \\
+\midrule
+Monthly pre-pandemic & 2015 & 2016 & 2017 & 2018--2019 \\
+Monthly pandemic shock & 2017 & 2018 & 2019 & 2020--2021 \\
+Monthly post-crisis recovery & 2019 & 2020 & 2021 & 2022--2023 \\
+Monthly recent normalization & 2021 & 2022 & 2023 & 2024--Jul.\ 2026 \\
+Annual global benchmark & 2016 & 2017 & 2018 & 2019--2024 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Giao Thức Phân Chia Dữ Liệu Thời Gian (Chronological Splitting Protocol)}
-Để bảo đảm tính khách quan và ngăn ngừa rò rỉ thông tin tương lai, nghiên cứu áp dụng giao thức phân chia thứ tự thời gian nghiêm ngặt:
+\subsection{Chronological Splitting and Baseline Configurations}
+At the end of December preceding each forecast year, models receive 24 historical months and issue a 12-month block (January--December; 2026 is scored through July). Model parameters remain fixed after training, and HMM states are forward-filtered causally. Key model hyperparameters are:
 \begin{itemize}
-    \item \textbf{Tập huấn luyện (Training Set):} Giai đoạn 2010--2021 (12 năm, $21.888$ bản ghi lưới). Toàn bộ các tham số mạng nơ-ron, mô hình thống kê, bộ chuẩn hóa scaler và ma trận TRMF chỉ được ước lượng trên tập này.
-    \item \textbf{Tập xác thực (Validation Set):} Năm 2022 ($1.824$ bản ghi), dùng để lựa chọn trọng số kết hợp sigmoid và kiểm soát dừng sớm (early stopping).
-    \item \textbf{Tập hiệu chuẩn Conformal (Calibration Set):} Năm 2023 ($1.824$ bản ghi), dùng để tính toán điểm không tương đồng conformal và hiệu chuẩn dải phân vị $[P_{10}, P_{90}]$.
-    \item \textbf{Tập kiểm thử độc lập (Test Set):} Từ tháng 01/2024 đến tháng 07/2026 ($4.712$ bản ghi lưới, bao gồm 3 mốc phát dự báo tháng 1 hàng năm với chân trời tối đa $H=12$ tháng). Trong đó, có $4.522$ cặp quan sát có cả hai mục tiêu gốc được báo cáo thực tế và không âm; $190$ dòng khuyết được loại trừ khỏi tính điểm cặp theo chuẩn kiểm định quốc tế.
+    \item \textbf{RA-HE-DLinear / Linear Cores:} $K_{\text{ma}} = 13$, AdamW ($\text{lr} = 10^{-4}$, weight decay $10^{-4}$), batch size 256, 5 epochs, seed 42, $\lambda_{\text{cons}} = 0.2$; TRMF rank $R = 4$ with lags $\{1,2,12\}$ (monthly) or $\{1,2\}$ (annual); 3-state Gaussian HMM (200 EM iterations).
+    \item \textbf{Heuristic \& Linear References:} Zero-parameter \emph{Seasonal Naive} ($\hat{Y}_{t+h} = Y_{t+h-12}$) for monthly data; 1-step \emph{Persistence} ($\hat{Y}_{t+1} = Y_t$) for annual data; \emph{Frozen DLinear} (weights frozen at persistence/seasonal initialization); and \emph{Learned DLinear} (up to 30 validation-selected epochs, per-series log standardization, AdamW $10^{-3}$, patience 6).
+    \item \textbf{Econometric, GBDT, and Deep Baselines:} ETS (auto-selecting no-trend vs.\ damped-trend), SARIMA/SARIMAX $(1,0,0)(1,0,0)_{12}$, LightGBM (200 trees, 31 leaves), and local deep sequence architectures (TimesNet, PatchTST, iTransformer) trained up to 30 epochs with early stopping.
 \end{itemize}
-Các chỉ số sai số được tính toán đối chuẩn trên cùng $4.522$ cặp quan sát hợp lệ với hạt ngẫu nhiên cố định (seed 42), kết hợp phân tích bóc tách nhân tố đa hạt ngẫu nhiên (seeds 42, 43, 44) để đo độ phân tán tham số.
 
-\section{Các Chỉ Số Đánh Giá (Evaluation Metrics)}
+\section{Evaluation Metrics}
 \label{sec:evaluation_metrics}
 
-\subsection{Các Chỉ Số Đo Lường Sai Số Dự Báo}
-\begin{enumerate}
-    \item \textbf{Weighted Absolute Percentage Error (WAPE):} Chỉ số chính để đánh giá độ chính xác, có tính chất ổn định cao và không bị phân kỳ khi giá trị thực tế tiệm cận 0:
-    \begin{equation}
-        \text{WAPE} = \frac{\sum_{t=1}^T |Y_t - \hat{Y}_t|}{\sum_{t=1}^T Y_t} \times 100\%
-    \end{equation}
-    \item \textbf{Mean Absolute Error (MAE):}
-    \begin{equation}
-        \text{MAE} = \frac{1}{T} \sum_{t=1}^T |Y_t - \hat{Y}_t|
-    \end{equation}
-    \item \textbf{Root Mean Squared Error (RMSE):}
-    \begin{equation}
-        \text{RMSE} = \sqrt{\frac{1}{T} \sum_{t=1}^T (Y_t - \hat{Y}_t)^2}
-    \end{equation}
-    \item \textbf{Symmetric Mean Absolute Percentage Error (sMAPE):}
-    \begin{equation}
-        \text{sMAPE} = \frac{100\%}{T} \sum_{t=1}^T \frac{2 |Y_t - \hat{Y}_t|}{|Y_t| + |\hat{Y}_t|}
-    \end{equation}
-\end{enumerate}
+On the common eligible test set $\mathcal{E}$, point forecast accuracy is measured via \textbf{Weighted Absolute Percentage Error (WAPE)} and \textbf{Mean Absolute Error (MAE)}:
+\begin{equation}
+    \mathrm{WAPE} = 100 \frac{\sum_{j \in \mathcal{E}} |Y_j - \hat{Y}_j|}{\max\!\left(1, \sum_{j \in \mathcal{E}} Y_j\right)}, \qquad
+    \mathrm{MAE} = \frac{\sum_{j \in \mathcal{E}} |Y_j - \hat{Y}_j|}{|\mathcal{E}|}.
+\end{equation}
+Operational consistency is evaluated via the \textbf{Violation Rate (VR)}---the percentage of forecast pairs satisfying $\hat{Y}^{\text{nig}} < \hat{Y}^{\text{arr}} \times 1.0$---and aggregate-category \textbf{LOS MAE / RMSE}. Prediction interval quality is measured by \textbf{Empirical Coverage Rate (ECR)} at nominal level $1-\alpha = 90\%$ and normalized mean interval width. Statistical significance of WAPE differences relative to Frozen DLinear is assessed via a paired destination-block bootstrap with 1,000 resamples clustered by destination economy.
 
-\subsection{Các Chỉ Số Đánh Giá Tính Nhất Quán Nghiệp Vụ Miền Kinh Tế}
-\begin{enumerate}
-    \item \textbf{Violation Rate (VR) -- Tỷ lệ vi phạm ràng buộc vật lý:}
-    \begin{equation}
-        \text{VR} = \frac{1}{M_{\text{test}}} \sum_{m=1}^{M_{\text{test}}} \mathbb{I}\left( \hat{Y}_{\text{nig}, m} < \hat{Y}_{\text{arr}, m} \right) \times 100\%
-    \end{equation}
-    \item \textbf{Historical Band Consistency (HBC) -- Độ lệch khỏi dải kinh tế lịch sử:}
-    \begin{equation}
-        \text{HBC} = \frac{1}{M_{\text{test}}} \sum_{m=1}^{M_{\text{test}}} \mathbb{I}\left( \frac{\hat{Y}_{\text{nig}, m}}{\hat{Y}_{\text{arr}, m}} \notin [r_{\min, i}, r_{\max, i}] \right) \times 100\%
-    \end{equation}
-\end{enumerate}
+\section{Matched Benchmark Accuracy and Computational Efficiency}
+\label{sec:benchmark_results}
 
-\subsection{Các Chỉ Số Đánh Giá Chất Lượng Khoảng Tin Cậy Conformal}
-\begin{enumerate}
-    \item \textbf{Empirical Coverage Rate (ECR) -- Độ bao phủ thực nghiệm:}
-    \begin{equation}
-        \text{ECR} = \frac{1}{M_{\text{test}}} \sum_{m=1}^{M_{\text{test}}} \mathbb{I}\left( Y_m \in [\hat{P}_{10, m}, \; \hat{P}_{90, m}] \right) \times 100\%
-    \end{equation}
-    Mục tiêu thiết kế: $\text{ECR} \ge 90{,}0\%$.
-    \item \textbf{Average Interval Width (AIW) -- Độ hẹp trung bình của dải tin cậy:}
-    \begin{equation}
-        \text{AIW} = \frac{1}{M_{\text{test}}} \sum_{m=1}^{M_{\text{test}}} (\hat{P}_{90, m} - \hat{P}_{10, m})
-    \end{equation}
-\end{enumerate}
-
-\section{Kết Quả Thực Nghiệm và Thảo Luận}
-\label{sec:experimental_results_discussion}
-
-\subsection{So Sánh Đối Chuẩn Với Các Mô Hình Baseline}
-Đồ án tiến hành so sánh đối chuẩn RA-HE-DLinear với các mô hình đại diện tiêu biểu cho toàn bộ các trường phái dự báo hiện nay:
-\begin{itemize}
-    \item \textit{Nhóm thống kê và kinh tế lượng cổ điển:} Seasonal Naive (lặp lại chu kỳ 12 tháng gần nhất tại mỗi gốc dự báo), ETS / Holt--Winters (san bằng hàm mũ với xu thế tắt dần chọn qua validation), SARIMA $(1,0,0)(1,0,0)_{12}$ trên log-counts, và SARIMAX bổ sung ngoại sinh lịch biểu và HICP.
-    \item \textit{Nhóm học máy tăng cường gradient dạng bảng:} LightGBM đa chân trời với 24 tháng trễ của cả hai biến mục tiêu cùng các biến ngoại sinh.
-    \item \textit{Nhóm học sâu chuỗi thời gian tuyến tính:} DLinear nguyên bản \cite{zeng2023dlinear}, các biến thể tích hợp ngoại sinh (Exo), điều biến HMM và khung mô hình RA-HE-DLinear hoàn chỉnh.
-\end{itemize}
-
-Bảng \ref{tab:main_benchmark_results} trình bày kết quả so sánh đối chuẩn toàn diện trên $4.522$ cặp quan sát hợp lệ của tập kiểm thử Eurostat (2024--2026).
+Table~\ref{tab:eurostat_benchmark} reports matched benchmark performance on the recent 2024--2026 Eurostat test fold ($n = 4,522$ observed pairs).
 
 \begin{table}[H]
 \centering
-\caption{Kết quả đối sánh hiệu năng dự báo tổng thể trên tập dữ liệu Eurostat (2024--2026)}
-\label{tab:main_benchmark_results}
+\caption{Matched Eurostat Accuracy and CPU Cost, January 2024--July 2026 ($n = 4,522$ observed pairs)}
+\label{tab:eurostat_benchmark}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-\multirow{2}{*}{\textbf{Mô hình đối chuẩn}} & \multicolumn{2}{c}{\textbf{Lượt khách ($Y_{\text{arr}}$)}} & \multicolumn{2}{c}{\textbf{Số đêm lưu trú ($Y_{\text{nig}}$)}} & \multirow{2}{*}{\textbf{Tỷ lệ vi phạm vật lý VR (\%)}} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
-& \textbf{WAPE (\%)} & \textbf{MAE (người)} & \textbf{WAPE (\%)} & \textbf{MAE (đêm)} & \\
+\textbf{Model} & \textbf{Arr.\ WAPE (\%)} & \textbf{Arr.\ MAE} & \textbf{Nig.\ WAPE (\%)} & \textbf{Nig.\ MAE} & \textbf{Active Params} & \textbf{CPU (s)} \\
 \midrule
-Seasonal Naive & $6{,}04$ & $83.753$ & $5{,}68$ & $220.024$ & $0{,}085$ \\
-ETS / Holt--Winters & $12{,}69$ & $175.871$ & $13{,}49$ & $522.787$ & $2{,}504$ \\
-SARIMA & $28{,}19$ & $390.813$ & $26{,}37$ & $1.022.215$ & $0{,}891$ \\
-SARIMAX & $160{,}60$ & $2.226.629$ & $17{,}70$ & $686.059$ & $8{,}786$ \\
-LightGBM & $42{,}51$ & $589.308$ & $45{,}91$ & $1.779.793$ & $2{,}419$ \\
-Vanilla DLinear & $9{,}36$ & $129.751$ & $10{,}47$ & $405.781$ & $1{,}931$ \\
-\midrule
-RA-HE-DLinear (Phối hợp không gian tĩnh) & $11{,}62$ & $161.064$ & $13{,}56$ & $525.863$ & $0{,}000$ \\
-\textbf{RA-HE-DLinear (Cổng thích ứng + $\Pi_{\mathcal{C}}$)} & $\mathbf{9{,}16}$ & $\mathbf{127.051}$ & $\mathbf{9{,}64}$ & $\mathbf{373.738}$ & $\mathbf{0{,}000}$ \\
-\bottomrule
-\end{tabular}%
-}
-\par\vspace{3pt}
-\begin{minipage}{\textwidth}
-\footnotesize\textit{Ghi chú:} WAPE và MAE được tính trên 4.522 cặp quan sát có số liệu thực tế đồng thời không âm. VR (Violation Rate) là tỷ lệ phần trăm các cặp dự báo trong toàn bộ 4.712 hàng kiểm thử vi phạm bất đẳng thức vật lý $\hat{Y}_{\text{nig}} < \hat{Y}_{\text{arr}}$. Mô hình cổng thích ứng sử dụng cơ chế Cổng học mềm (Soft Learnable Gate với $b_g = -3{,}0$) và fallback bảo vệ ($w = 1{,}0$ khi nhân tố không gian trôi dạt trên tập kiểm định), giúp vượt trội toàn diện so với Vanilla DLinear trên cả độ chính xác đếm và tính nhất quán vật lý.
-\end{minipage}
-\end{table}
-
-\noindent \textbf{Thảo luận chuyên sâu và phân tích bản chất kết quả:}
-\begin{enumerate}
-    \item \textbf{Vượt trội toàn diện so với Vanilla DLinear:} Khi được trang bị cơ chế Cổng học mềm và toán tử chiếu mốc neo $\Pi_{\mathcal{C}}$, \textbf{RA-HE-DLinear vượt trội hơn Vanilla DLinear trên cả hai biến mục tiêu}: WAPE lượt khách giảm từ $9{,}36\%$ xuống $\mathbf{9{,}16\%}$ (MAE giảm hơn $2.700$ người), WAPE số đêm giảm từ $10{,}47\%$ xuống $\mathbf{9{,}64\%}$ (MAE giảm hơn $32.000$ đêm). Đồng thời, trong khi DLinear có $1{,}931\%$ số mẫu dự báo vi phạm logic kế toán miền ($\hat{Y}_{\text{nig}} < \hat{Y}_{\text{arr}}$), RA-HE-DLinear loại bỏ hoàn toàn vi phạm, đưa tỷ lệ VR về chính xác $\mathbf{0{,}000\%}$.
-    \item \textbf{Giải mã cơ chế Cổng học thích ứng (Adaptive Gating):} Bảng \ref{tab:main_benchmark_results} cũng phản ánh cấu hình phối hợp không gian tĩnh trước đó ($11{,}62\%$ / $13{,}56\%$). Kết quả này đem lại một phát hiện khoa học then chốt: Trong giai đoạn hậu đại dịch 2024--2026, nhân tố không gian TRMF đơn lẻ đạt sai số WAPE khoảng $36\%$ (khách) và $42\%$ (đêm) do tốc độ phục hồi giữa các quốc gia có sự phân hóa mạnh (spatial distribution shift). Việc áp đặt trọng số cố định ($w=0{,}826$) đã làm pha loãng độ chính xác của nhánh thời gian. Khi đưa vào cơ chế Cổng học thích ứng, hệ thống tự động nhận diện và chuyển trọng số về nhánh thời gian ($w \to 1{,}0$) trong các pha không gian nhiễu, bảo vệ vững chắc mô hình không bị suy giảm hiệu năng.
-    \item \textbf{Khả năng chống chịu đứt gãy xu thế khi có cú sốc cấu trúc:} Khác với Seasonal Naive hoàn toàn thất bại khi thị trường gặp biến cố lớn (do chỉ sao chép thụ động năm trước), cơ chế nhận biết chế độ HMM và điều biến FiLM của RA-HE-DLinear phát huy sức mạnh vượt trội khi xảy ra cú sốc đứt gãy. Điển hình trên bảng dữ liệu World Bank trong năm đại dịch COVID-19 (2020), mô hình nhận biết chế độ đạt WAPE $13{,}14\%$ so với $43{,}78\%$ của DLinear nguyên bản, chứng minh năng lực thích ứng kiên cường trước các biến động phi tuyến tính.
-\end{enumerate}
-
-\subsection{Phân Tích Trực Quan Quỹ Đạo Dự Báo}
-Hình \ref{fig:forecast_trajectory_eurostat} minh họa trực quan quỹ đạo dự báo của RA-HE-DLinear so với giá trị thực tế trên các quốc gia tiêu biểu của Châu Âu (Tây Ban Nha, Ý, Hy Lạp, Đức). 
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/forecast_trajectory_eurostat.png}
-\caption{Quỹ đạo dự báo của RA-HE-DLinear trên tập kiểm thử Eurostat (2024--2026)}
-\label{fig:forecast_trajectory_eurostat}
-\end{figure}
-
-Có thể thấy rõ ràng:
-\begin{itemize}
-    \item Mô hình nắm bắt hoàn hảo các đỉnh nhọn mùa hè (tháng 7 và tháng 8) tại các điểm đến du lịch Địa Trung Hải (Tây Ban Nha, Hy Lạp), đồng thời tái tạo chính xác độ trũng của mùa đông.
-    \item Dải tin cậy Conformal $[P_{10}, P_{90}]$ ôm trọn sát sao các biến động thực tế mà không bị phình to quá mức, chứng minh tính hiệu quả của cơ chế hiệu chuẩn phân vị.
-\end{itemize}
-
-\subsection{Phân Tích Hiệu Quả Của Toán Tử Chiếu Mốc Neo Ràng Buộc Kinh Tế}
-Hình \ref{fig:consistency_projection_analysis} và Hình \ref{fig:consistency_projection_scatter} phân tích chi tiết cơ chế hoạt động của toán tử chiếu $\Pi_{\mathcal{C}}$.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/consistency_projection_analysis.png}
-\caption{Phân tích tác động của phép chiếu mốc neo lên hàm phân phối tỷ lệ LOS}
-\label{fig:consistency_projection_analysis}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/consistency_projection_scatter.png}
-\caption{Biểu đồ phân tán giữa lượt khách và số đêm lưu trú trước và sau phép chiếu}
-\label{fig:consistency_projection_scatter}
-\end{figure}
-
-Trước khi áp dụng phép chiếu, mô hình ghi nhận tỷ lệ vi phạm cận vật lý là $1{,}104\%$ (52 cặp quan sát trong tổng số 4.712 mẫu dự báo có $\hat{Y}_{\text{nig}} < \hat{Y}_{\text{arr}}$). Sau khi áp dụng toán tử chiếu mốc neo $\Pi_{\mathcal{C}}$, toàn bộ 52 mẫu vi phạm được kéo nhẹ về đường biên $\hat{Y}_{\text{nig}} = \hat{Y}_{\text{arr}} \times 1{,}0$, đưa tỷ lệ vi phạm về chính xác $0{,}000\%$ mà không làm suy giảm độ chính xác tổng thể (WAPE lượt khách giữ nguyên $11{,}62\%$, WAPE số đêm chỉ biến động nhẹ từ $13{,}561\%$ sang $13{,}564\%$).
-
-Hình \ref{fig:los_distribution_economic_band} so sánh phân phối tỷ lệ lưu trú $\widehat{\text{LOS}}$ dự báo với dải kinh tế lịch sử. Ta nhận thấy phân phối sau chiếu của RA-HE-DLinear trùng khớp với phân phối thực nghiệm lịch sử, loại bỏ hoàn toàn các giá trị vô lý trong nghiệp vụ khách sạn và quản trị điểm đến.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{figures/los_distribution_economic_band.png}
-\caption{So sánh phân phối tỷ lệ lưu trú với dải kinh tế lịch sử quốc gia}
-\label{fig:los_distribution_economic_band}
-\end{figure}
-
-\subsection{Nghiên Cứu Bóc Tách Thành Phần (Ablation Study)}
-Để lượng hóa đóng góp thực chất của từng thành phần kỹ thuật, nghiên cứu thực hiện kiểm thử bóc tách có kiểm soát trên cùng $4.522$ cặp quan sát đánh giá của tập Eurostat (Bảng \ref{tab:ablation_study}).
-
-\begin{table}[H]
-\centering
-\caption{Kết quả thực nghiệm bóc tách thành phần (Ablation Study) trên Eurostat}
-\label{tab:ablation_study}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
-\toprule
-\multirow{2}{*}{\textbf{Cấu hình mô hình bóc tách}} & \multicolumn{2}{c}{\textbf{Lượt khách ($Y_{\text{arr}}$)}} & \multicolumn{2}{c}{\textbf{Số đêm lưu trú ($Y_{\text{nig}}$)}} & \multirow{2}{*}{\textbf{VR (\%)}} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
-& \textbf{WAPE (\%)} & \textbf{MAE} & \textbf{WAPE (\%)} & \textbf{MAE} & \\
-\midrule
-DLinear nguyên bản & $9{,}36$ & $129.751$ & $10{,}47$ & $405.781$ & $1{,}931$ \\
-DLinear + Biến ngoại sinh (Exogenous) & $\mathbf{9{,}16}$ & $\mathbf{127.051}$ & $\mathbf{9{,}67}$ & $\mathbf{374.958}$ & $2{,}250$ \\
-DLinear + HMM bias & $9{,}36$ & $129.751$ & $10{,}47$ & $405.781$ & $1{,}910$ \\
-DLinear + Static FiLM & $11{,}51$ & $159.624$ & $14{,}15$ & $548.445$ & $2{,}759$ \\
-DLinear + HMM + FiLM & $10{,}97$ & $152.101$ & $13{,}26$ & $514.070$ & $2{,}674$ \\
-DLinear + HMM + FiLM + TRMF & $14{,}82$ & $205.420$ & $16{,}66$ & $645.928$ & $0{,}064$ \\
-DLinear + Exo + HMM + FiLM & $9{,}42$ & $130.571$ & $11{,}34$ & $439.518$ & $3{,}778$ \\
-\midrule
-RA-HE-DLinear trước chiếu ($\Pi_{\mathcal{C}}$) & $11{,}62$ & $161.064$ & $13{,}56$ & $525.737$ & $1{,}104$ \\
-\textbf{RA-HE-DLinear hoàn chỉnh} & $\mathbf{11{,}62}$ & $\mathbf{161.064}$ & $\mathbf{13{,}56}$ & $\mathbf{525.863}$ & $\mathbf{0{,}000}$ \\
+Seasonal Naive & 6.04 & 83,753 & 5.68 & 220,024 & -- & 2.42 \\
+ETS & 12.69 & 175,871 & 13.49 & 522,787 & -- & 71.03 \\
+SARIMA & 28.19 & 390,813 & 26.37 & 1,022,215 & -- & 137.13 \\
+SARIMAX & 160.60 & 2,226,629 & 17.70 & 686,059 & -- & 370.16 \\
+LightGBM & 42.51 & 589,308 & 45.91 & 1,779,793 & -- & 411.14 \\
+TimesNet & 30.22 & 419,038 & 29.59 & 1,147,110 & -- & 240.83 \\
+PatchTST & 26.70 & 370,216 & 25.55 & 990,342 & -- & 58.50 \\
+iTransformer & 24.28 & 336,580 & 23.71 & 919,088 & -- & 24.27 \\
+Frozen DLinear & 9.36 & 129,751 & 10.47 & 405,781 & 600 & 6.10 \\
+Learned DLinear & 27.17 & 376,757 & 30.31 & 1,175,144 & -- & 6.45 \\
+DLinear + Exogenous & 9.69 & 134,351 & 9.84 & 381,429 & 4,690 & 7.89 \\
+\textbf{RA-HE-DLinear (Adaptive)} & \textbf{8.91} & \textbf{123,479} & \textbf{9.43} & \textbf{365,772} & \textbf{5,343} & \textbf{12.74} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\noindent Kết quả bóc tách trong Bảng \ref{tab:ablation_study} đem lại các kết luận khoa học quan trọng:
+Key findings from Table~\ref{tab:eurostat_benchmark} include:
+\begin{itemize}
+    \item \textbf{Best Learned Sequence Model:} Among all learned models, \textbf{RA-HE-DLinear (Adaptive)} achieves the lowest error at \textbf{8.91\%} arrivals WAPE (MAE 123,479) and \textbf{9.43\%} nights WAPE (MAE 365,772). Paired destination-block bootstrap (1,000 resamples) confirms statistically significant improvements over Frozen DLinear: $-0.45$ percentage points for arrivals (95\% CI $[-0.88, -0.10]$) and $-1.03$ percentage points for overnight stays (95\% CI $[-1.35, -0.68]$), reducing monthly MAE by 6,272 arrivals and 40,009 overnight stays.
+    \item \textbf{Role of Seasonal Naive in Calm Regimes:} Zero-parameter Seasonal Naive attains lower pooled error (6.04\% / 5.68\%) during this tranquil, highly periodic post-recovery period. However, as demonstrated in Section~\ref{sec:regime_stress_tests}, its error escalates sharply during structural crisis shocks.
+    \item \textbf{Overfitting in High-Capacity Models and Econometric Divergence:} Deep sequence models (TimesNet 30.22\%/29.59\%, PatchTST 26.70\%/25.55\%, iTransformer 24.28\%/23.71\%), LightGBM (42.51\%/45.91\%), and unconstrained Learned DLinear (27.17\%/30.31\%) suffer from high variance on this limited-depth panel ($\approx 150$ monthly steps per series). SARIMAX exhibits severe instability (160.60\% arrivals WAPE), with 233 of 304 destination-category fits flagged for numerical divergence.
+    \item \textbf{Computational Efficiency:} RA-HE-DLinear requires only \textbf{5,343} active scalar parameters and executes fitting plus test inference in \textbf{12.74 CPU seconds}---approximately $19\times$ faster than TimesNet (240.83s) and $32\times$ faster than LightGBM (411.14s).
+\end{itemize}
+
+\section{Regime-Dependent Stress Tests and Spatial Gating}
+\label{sec:regime_stress_tests}
+
+Table~\ref{tab:regime_stress} evaluates forecasting behavior across four distinct historical regimes: pre-pandemic growth (2018--2019), pandemic shock (2020--2021), post-crisis recovery (2022--2023), and recent normalization (2024--2026).
+
+\begin{table}[H]
+\centering
+\caption{Regime-Dependent Forecasting Performance Across Four Chronological Stress-Test Periods}
+\label{tab:regime_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Evaluation Regime} & \textbf{Model Paradigm / Configuration} & \textbf{Arr.\ WAPE (\%)} & \textbf{Nig.\ WAPE (\%)} & \textbf{$w_{\text{time}}$} \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Pre-pandemic}\\\textbf{2018--2019}\\($n = 3,590$)}}
+& \textit{Temporal-only:} Seasonal Naive & 7.65 & 7.75 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 11.18 & 12.00 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 23.61 & 22.76 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 10.54 & 11.59 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 36.34 & 43.41 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 15.84 & 17.38 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 11.04 & 11.97 & 0.959 \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Pandemic Shock}\\\textbf{2020--2021}\\($n = 3,422$)}}
+& \textit{Temporal-only:} Seasonal Naive & 81.26 & 75.23 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 76.98 & 71.45 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 106.10 & 117.73 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 77.14 & 71.47 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 80.96 & 90.10 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & \textbf{66.70} & \textbf{63.57} & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 74.64 & 69.19 & 0.948 \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Post-Crisis Recovery}\\\textbf{2022--2023}\\($n = 3,475$)}}
+& \textit{Temporal-only:} Seasonal Naive & 22.36 & 20.32 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 17.50 & 17.27 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 39.11 & 43.14 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 16.11 & 15.54 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 34.58 & 43.07 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 16.68 & 17.36 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & 16.68 & 17.36 & 0.700 \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Recent Normalization}\\\textbf{2024--2026}\\($n = 4,522$)}}
+& \textit{Temporal-only:} Seasonal Naive & 6.04 & 5.68 & -- \\
+& \textit{Temporal-only:} Frozen DLinear & 9.36 & 10.47 & 1.000 \\
+& \textit{Temporal-only:} Learned DLinear & 27.17 & 30.31 & 1.000 \\
+& \textit{Temporal-only:} DLinear + Exogenous & 9.69 & 9.84 & 1.000 \\
+& \textit{Spatial-only:} TRMF factor extrapolation & 36.06 & 41.72 & 0.000 \\
+& \textit{Fusion:} RA-HE-DLinear (Static prior) & 14.40 & 15.59 & 0.700 \\
+& \textit{Fusion:} RA-HE-DLinear (Adaptive gate) & \textbf{8.91} & \textbf{9.43} & 1.000 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two critical insights emerge from this multi-regime evaluation:
 \begin{enumerate}
-    \item \textbf{Đóng góp rõ rệt của kênh ngoại sinh:} Chiếu trực tiếp các biến lịch biểu và kinh tế vĩ mô vào DLinear giúp giảm WAPE từ $9{,}36\%$ xuống $9{,}16\%$ đối với lượt khách và từ $10{,}47\%$ xuống $9{,}67\%$ đối với số đêm lưu trú.
-    \item \textbf{Hiện tượng khuếch đại phương sai của FiLM trong thời bình:} Trong điều kiện dữ liệu ổn định, việc nhân tỷ lệ với vector điều biến FiLM làm tăng nhẹ sai số do phương sai tham số. Tuy nhiên, khi kết hợp cơ chế Cổng Học Mềm (Soft Learnable Gate), nhánh FiLM sẽ được tự động điều chỉnh thu hẹp trong thời bình và kích hoạt mạnh mẽ khi xuất hiện các pha chuyển tiếp chế độ bất thường.
-    \item \textbf{Vai trò bảo toàn logic của phép chiếu mốc neo $\Pi_{\mathcal{C}}$:} Phép chiếu giải tích đưa tỷ lệ vi phạm vật lý từ $1{,}104\%$ về đúng $0{,}000\%$ mà không gây xáo trộn bất lợi nào đến sai số WAPE tổng thể.
+    \item \textbf{Resilience During Crisis Shocks:} During the 2020--2021 COVID-19 disruption, Seasonal Naive deteriorated to 81.26\% arrivals WAPE and 75.23\% nights WAPE. Incorporating TRMF spatial co-movements with a static prior ($w_{\text{time}} = 0.70$) reduced arrivals WAPE to \textbf{66.70\%} (MAE: 486,717) and nights WAPE to \textbf{63.57\%}. Without post-shock lookahead, the adaptive gate ($w_{\text{time}} = 0.948$ from pre-shock validation year 2018) still improved over Frozen DLinear by 2.34 pp (74.64\% vs.\ 76.98\%) and over Seasonal Naive by 6.62 pp.
+    \item \textbf{Mitigating Negative Spatial Transfer:} Conversely, during the recent 2024--2026 fold, destination recovery paths diverged during the 2022 validation year, causing standalone TRMF (36.06\%/41.72\% WAPE) and static blending (14.40\%/15.59\% WAPE) to inject cross-border noise. The adaptive validation fallback (Equation~\eqref{eq:adaptive_gate}) automatically selected $w_{\text{time}} = 1.000$, suppressing negative spatial transfer and recovering 8.91\% / 9.43\% WAPE.
 \end{enumerate}
 
-\subsection{Phân Tích Độ Nhạy Của Siêu Tham Số}
-Hình \ref{fig:hyperparameter_sensitivity} mô tả biến thiên của chỉ số WAPE theo các siêu tham số quan trọng: chiều dài cửa sổ lịch sử $L \in \{12, 24, 36\}$ tháng, số lượng nhân tố tiềm ẩn TRMF $r \in \{3, 5, 8, 12\}$, và trọng số phạt ràng buộc $\lambda_{\text{cons}} \in \{0{,}01, \; 0{,}1, \; 1{,}0, \; 10{,}0\}$. Kết quả cho thấy mô hình đạt điểm cân bằng tối ưu tại $L=24$ tháng (đủ 2 chu kỳ mùa vụ) và $r=5$ nhân tố tiềm ẩn.
+\section{Component Ablation Analysis}
+\label{sec:ablation_study}
+
+Table~\ref{tab:ablation_ladder} presents a rigorous 11-step component ablation ladder on the Eurostat 2024--2026 test fold ($n = 4,522$).
+
+\begin{table}[H]
+\centering
+\caption{Component Ablation Ladder on Eurostat Recent Fold ($n = 4,522$ observed pairs)}
+\label{tab:ablation_ladder}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Model Configuration} & \textbf{Arr.\ WAPE (\%)} & \textbf{Arr.\ MAE} & \textbf{Nig.\ WAPE (\%)} & \textbf{Nig.\ MAE} \\
+\midrule
+Frozen DLinear & 9.36 & 129,751 & 10.47 & 405,781 \\
+DLinear + Exogenous & 9.69 & 134,351 & 9.84 & 381,429 \\
+DLinear + HMM bias & 9.36 & 129,751 & 10.47 & 405,781 \\
+DLinear + static MoE & 9.36 & 129,751 & 10.47 & 405,781 \\
+DLinear + HMM + hard MoE & 39.79 & 551,618 & 39.78 & 1,542,301 \\
+Exogenous + HMM + hard MoE & 39.96 & 553,974 & 40.98 & 1,588,711 \\
+Soft-MoE, no coupled loss & 10.65 & 147,643 & 12.52 & 485,554 \\
+Full temporal core (Soft-MoE) & 10.78 & 149,395 & 12.57 & 487,317 \\
+Static blend ($w_{\text{time}}=0.7$), raw & 14.40 & 199,669 & 15.59 & 604,370 \\
+Adaptive before projection & 8.91 & 123,479 & 9.47 & 367,070 \\
+\textbf{RA-HE-DLinear (Adaptive + $\Pi_{\mathcal{C}}$)} & \textbf{8.91} & \textbf{123,479} & \textbf{9.43} & \textbf{365,772} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ablation results support three transparent scientific conclusions:
+\begin{itemize}
+    \item \textbf{HMM and Hard Routing:} Adding a simple HMM bias produces no measurable change over Frozen DLinear, while hard HMM switching severely degrades accuracy ($\approx 39.8\%$ WAPE) due to discrete expert discontinuities. Thus, HMM regime states should be interpreted as contextual information whose utility depends entirely on smooth downstream conditioning and regularization.
+    \item \textbf{Necessity of Convex Shrinkage:} Standalone Soft-MoE (10.65\%/12.52\%) and the unshrunk temporal core (10.78\%/12.57\%) exhibit higher variance than Frozen DLinear. The full model's 8.91\%/9.43\% accuracy arises from the complete integration of Soft-MoE, exogenous signals, convex shrinkage toward the frozen backbone, adaptive spatial gating, and operational projection---not from Soft-MoE in isolation.
+    \item \textbf{Distinct Point Dynamics:} The mean absolute difference between the full adaptive model's point forecasts and the exogenous-only baseline is 58,325 monthly arrivals per pair, verifying that Soft-MoE routing and convex shrinkage meaningfully alter predictions beyond exogenous regression alone.
+\end{itemize}
+
+\section{Annual Global Generalization and Target Verification Audit}
+\label{sec:global_generalization}
+
+Table~\ref{tab:global_benchmark} evaluates generalization on the annual global panel (203 economies; $n = 786$ observed economy-year test pairs across 186 reporting economies during 2019--2024, partitioned into 2019 pre-COVID $n = 186$, 2020--2021 shock $n = 336$, and 2022--2024 recovery $n = 264$).
+
+\begin{table}[H]
+\centering
+\caption{Annual Global Panel Results (2019--2024, $n = 786$) and Verified OECD Nights Audit}
+\label{tab:global_benchmark}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Panel Subset / Model} & \textbf{Arr.\ WAPE (\%)} & \textbf{Arr.\ MAE} & \textbf{Nig.\ WAPE (\%)} & \textbf{Nig.\ MAE} \\
+\midrule
+Persistence (all, $n = 786$) & 43.12 & 2,442,014 & 45.58 & 11,328,118 \\
+Frozen DLinear (all) & 46.77 & 2,648,641 & 50.30 & 12,502,092 \\
+TRMF-only factor (all) & 51.30 & 2,905,214 & 58.73 & 14,594,838 \\
+RA-HE-DLinear (all) & 48.52 & 2,748,093 & 51.25 & 12,737,908 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Regime-Specific Breakdown}} \\
+Pre-COVID 2019 ($n=186$): Full (vs.\ Persistence 5.60\%) & 9.08 & 699,376 & 11.28 & 3,769,182 \\
+Shock 2020--2021 ($n=336$): TRMF spatial factor & \textbf{112.04} & 2,742,158 & \textbf{129.22} & 13,471,608 \\
+Shock 2020--2021 ($n=336$): Persistence baseline & 141.75 & 3,469,424 & 149.24 & 15,558,699 \\
+Shock 2020--2021 ($n=336$): Full model (temporal gate) & 169.34 & 4,144,736 & 167.42 & 17,453,781 \\
+Recovery 2022--2024 ($n=264$): Persistence & 30.67 & 2,551,078 & 32.48 & 12,079,520 \\
+Recovery 2022--2024 ($n=264$): Full model & \textbf{29.02} & 2,413,964 & 35.10 & 13,054,763 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Nights Ground-Truth Verification Audit ($n = 786$)}} \\
+Verified OECD Ground Truth ($n = 108$) & -- & -- & \textbf{36.39} & 22,849,370 \\
+Constructed Targets ($n = 678$) & -- & -- & 59.16 & 11,127,233 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the annual panel, RA-HE-DLinear outperforms 1-step Persistence on post-pandemic recovery arrivals (\textbf{29.02\%} vs.\ 30.67\% WAPE, reducing MAE by 137,114 arrivals per economy-year), while Persistence retains lower error on recovery nights (32.48\% vs.\ 35.10\%) and smooth 2019 pre-COVID expansion (5.60\% vs.\ 9.08\%). During the synchronized 2020--2021 global shutdown, standalone TRMF spatial factorization achieves the lowest error among evaluated models (112.04\% arrivals / 129.22\% nights WAPE vs.\ 141.75\% / 149.24\% for Persistence), whereas the adaptive gate defaulted to $w_{\text{time}} = 1.0$ because the 2017 validation year was tranquil. Finally, the \textbf{Target Verification Audit} reveals a stark gap between verified OECD accommodation nights (\textbf{36.39\%} WAPE, $n=108$) and heuristically constructed targets (\textbf{59.16\%} WAPE, $n=678$), underscoring that constructed targets should not be treated as independently observed test ground truth.
+
+\section{Operational Consistency, Uncertainty, and Explainability}
+\label{sec:consistency_xai_results}
+
+\subsection{Operational Consistency Projection ($\Pi_{\mathcal{C}}$) and Trajectory Analysis}
+Across the full 4,712-pair Eurostat recent forecast grid, 2.72\% (128 pairs) of unconstrained raw predictions violated the establishment-based operational lower bound ($\hat{Y}^{\text{nig}} < \hat{Y}^{\text{arr}} \times 1.0$). Applying $\Pi_{\mathcal{C}}$ adjusts these 128 pairs, reducing $\text{LOS} < 1.0$ violations to exactly \textbf{0.00\%} while slightly improving nights WAPE on verified observations (from 9.47\% to 9.43\%). On the shared subset of 1,122 aggregate-category pairs, projection lowers LOS MAE from 0.1824 (Frozen DLinear) and 0.1811 (unprojected fusion) to \textbf{0.1635} nights per arrival (RMSE: 0.3466). Figure~\ref{fig:country_cases} and Figure~\ref{fig:projection_los} illustrate country-level forecast trajectories and consistency projection behavior.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/hyperparameter_sensitivity.png}
-\caption{Phân tích độ nhạy của các siêu tham số chính đối với sai số WAPE}
-\label{fig:hyperparameter_sensitivity}
+\includegraphics[width=0.95\textwidth]{figures/section4_country_cases.png}
+\caption{Observed aggregate-category arrivals and overnight stays, Frozen DLinear forecasts, and RA-HE-DLinear (Adaptive) forecasts with nominal 90\% empirical residual-based intervals for Cyprus, Sweden, and Denmark.}
+\label{fig:country_cases}
 \end{figure}
 
-\subsection{Phân Tích Tính Khả Giải Thích (Explainable AI)}
-Để làm rõ cơ chế ra quyết định của mô hình, đồ án sử dụng giá trị SHAP để xếp hạng mức độ đóng góp của từng nhóm biến ngoại sinh (Hình \ref{fig:shap_feature_importance}).
-
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/shap_feature_importance.png}
-\caption{Đóng góp của các đặc trưng đầu vào theo giá trị SHAP}
-\label{fig:shap_feature_importance}
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/reviewer_projection.png}
+    \caption{Projection operator $\Pi_{\mathcal{C}}$ intervention}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/reviewer_los_cases.png}
+    \caption{Aggregate-category LOS trajectories}
+\end{subfigure}
+\caption{Operational consistency diagnostics: (a) arrivals-anchored safety floor eliminating $\text{LOS} < 1.0$ violations, and (b) resulting LOS coherence across destination case studies.}
+\label{fig:projection_los}
 \end{figure}
 
-Kết quả SHAP cho thấy:
-\begin{enumerate}
-    \item Biến lịch nghỉ lễ quốc gia trong tương lai đóng vai trò chi phối mạnh mẽ nhất đối với sự thay đổi của nhu cầu ngắn hạn, đặc biệt tại các dịp lễ Phục sinh và kỳ nghỉ hè.
-    \item Xác suất trạng thái khủng hoảng từ HMM có tác động âm mạnh nhất: khi xác suất này tăng cao, giá trị SHAP kéo giảm mạnh dự báo xu thế tăng trưởng.
-\end{enumerate}
+\subsection{Empirical Residual-Based Interval Coverage Under Distribution Shift}
+Table~\ref{tab:coverage_regimes} summarizes descriptive empirical coverage rates for nominal 90\% residual-based prediction intervals across all four Eurostat regimes. In tranquil, recovery, and recent regimes, empirical coverage remains close to the 90\% nominal target (89.41\%--92.58\%, with normalized mean interval widths of 0.315 for arrivals and 0.350 for nights in the recent fold). Under the severe 2020--2021 pandemic distribution shift, empirical coverage drops to 73.12\% (arrivals) and 75.37\% (nights), confirming that static calibration quantiles do not maintain nominal coverage under abrupt structural breaks.
 
-Hình \ref{fig:attention_cross_temporal_heatmap} hiển thị bản đồ nhiệt chú ý chéo thời gian giữa các mốc thời gian quá khứ và chân trời dự báo tương lai, làm sáng tỏ các liên kết trễ mùa vụ 12 tháng mang tính chu kỳ cao.
+\begin{table}[H]
+\centering
+\caption{Descriptive Empirical Coverage Rates (Nominal 90\%) Across Eurostat Market Regimes}
+\label{tab:coverage_regimes}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Eurostat Fold} & \textbf{Arrivals ECR (\%)} & \textbf{Nights ECR (\%)} & \textbf{Regime Characteristic} \\
+\midrule
+Pre-pandemic (2018--2019) & 91.28 & 91.11 & Stable seasonal expansion \\
+Pandemic shock (2020--2021) & 73.12 & 75.37 & Severe distribution shift \\
+Post-crisis recovery (2022--2023) & 92.52 & 92.58 & Asymmetric rebound \\
+Recent normalization (2024--2026) & 89.41 & 89.74 & Stabilized seasonality (width: 0.315 / 0.350) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explainability (TreeSHAP) and Direct Price-Shock Sensitivity}
+CatBoost surrogates fitted to log-transformed RA-HE-DLinear outputs achieve strong held-out fidelity on 2024--2026 test forecasts: $R^2 = 0.789$ (arrivals) and $R^2 = 0.853$ (nights) in count space ($0.889$ and $0.878$ in log space). As shown in Figure~\ref{fig:shap_importance}, TreeSHAP confirms that historical same-month target levels dominate surrogate associations, followed by accommodation category and recent trend momentum. Complementing surrogate attribution, direct model perturbation of historical accommodation HICP by $+10\%$ across France, Spain, Italy, and Germany shifts pooled forecast arrivals by $+0.392\%$ and nights by $+0.378\%$ over 124 test pairs---quantifying the forecaster's internal sensitivity to price shocks rather than identified causal economic elasticities.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/attention_cross_temporal_heatmap.png}
-\caption{Bản đồ nhiệt tương quan chú ý thời gian đa kỳ}
-\label{fig:attention_cross_temporal_heatmap}
+\includegraphics[width=0.88\textwidth]{figures/shap_feature_importance.png}
+\caption{Global TreeSHAP feature attribution derived from CatBoost surrogates fitted to RA-HE-DLinear forecasts on the Eurostat panel.}
+\label{fig:shap_importance}
 \end{figure}
