@@ -1,193 +1,171 @@
-\chapter{PHƯƠNG PHÁP NGHIÊN CỨU ĐỀ XUẤT}
+\chapter{PROPOSED METHODOLOGY AND SYSTEM ARCHITECTURE}
 \label{ch:proposed_method}
 
-\section{Mô Hình Tổng Quát (System Models)}
-\label{sec:system_models}
+\section{System Overview}
+\label{sec:system_overview}
 
-\subsection{Kiến Trúc Tổng Thể Của Khung RA-HE-DLinear}
-Để giải quyết đồng thời các thách thức về tính phi dừng do thay đổi chế độ thị trường, tương quan lan tỏa liên quốc gia và sự vi phạm các ràng buộc nghiệp vụ kinh tế, đồ án đề xuất khung mô hình toàn diện \textbf{RA-HE-DLinear} (\textit{Regime-Aware Hierarchical-Economic DLinear}). 
-
-Kiến trúc tổng thể của hệ thống được mô tả trực quan trong Hình \ref{fig:ra_he_dlinear_architecture}. Hệ thống bao gồm 5 tầng thành phần phối hợp chặt chẽ theo luồng xử lý khép kín:
+\subsection{End-to-End Architecture of RA-HE-DLinear}
+We propose \textbf{RA-HE-DLinear} (\emph{Regime-Aware Hierarchical-Economic DLinear}), where ``hierarchical'' refers to disaggregating country-level spatial factor forecasts into destination accommodation categories via historical shares, and ``economic'' reflects both macroeconomic covariate integration and operational accounting consistency. As illustrated in Figure~\ref{fig:architecture}, the framework consists of four sequentially integrated stages:
 \begin{enumerate}
-    \item \textbf{Tầng tiền xử lý và suy diễn chế độ thị trường (Regime Inference):} Tiếp nhận các chuỗi kinh tế vĩ mô và chỉ số tăng trưởng, huấn luyện mô hình Markov ẩn (HMM) để suy diễn phân phối xác suất hậu nghiệm của các trạng thái thị trường $\bm{\pi}_t = [P(s_t = 1), P(s_t = 2), P(s_t = 3)]^\top$.
-    \item \textbf{Tầng bóc tách nhân tố liên quốc gia (Cross-Country TRMF):} Sử dụng thuật toán phân rã ma trận điều chuẩn theo thời gian TRMF để bóc tách các nhân tố tiềm ẩn chung $\mathbf{Z} \in \mathbb{R}^{T \times r}$ và ma trận nhúng không gian $\mathbf{W} \in \mathbb{R}^{N \times r}$, phản ánh các mẫu biến động chung và hiệu ứng lan tỏa xuyên biên giới giữa các thị trường du lịch liên kết.
-    \item \textbf{Động cơ thời gian thích ứng chế độ RA-Exo-DLinear:} Mở rộng kiến trúc DLinear bằng cách áp dụng cơ chế FiLM điều biến nhánh xu thế theo vector xác suất $\bm{\pi}_t$, phân rã nhánh mùa vụ và bổ sung các nhánh ánh xạ tham số học được cho biến ngoại sinh lịch nghỉ lễ $\mathbf{X}_{\text{cal}}$ cùng biến kinh tế vĩ mô $\mathbf{X}_{\text{macro}}$.
-    \item \textbf{Tầng hiệu chỉnh chiếu mốc neo ràng buộc kinh tế ($\Pi_{\mathcal{C}}$):} Tiếp nhận dự báo thô hai biến mục tiêu $(\hat{Y}_{\text{arr}}, \hat{Y}_{\text{nig}})$, áp dụng toán tử chiếu mốc neo giải tích dạng đóng để loại bỏ triệt để $100\%$ các trường hợp vi phạm cận vật lý $\hat{Y}_{\text{nig}} < \hat{Y}_{\text{arr}}$, đồng thời điều chỉnh tỷ lệ lưu trú $\widehat{\text{LOS}}$ quay trở về dải phân vị kinh tế lịch sử của quốc gia.
-    \item \textbf{Tầng lượng hóa độ bất định Conformal (DCQF):} Dự báo đồng thời các phân vị biên $[P_{10}, P_{50}, P_{90}]$ và áp dụng hiệu chuẩn Conformal Prediction để thiết lập dải dự báo tin cậy có bảo đảm toán học trên mẫu hữu hạn.
+    \item \textbf{Causal Regime-Aware Temporal Core:} Combines moving-average linear decomposition, forward-filtered Gaussian HMM state conditioning, a Soft Mixture-of-Linear-Experts (Soft-MoE) trend module, and bounded exogenous pathways for future calendar events and historical macroeconomic variables.
+    \item \textbf{Cross-Country Spatial Factorization (TRMF):} Extracts shared regional latent dynamics across destination countries without predefined geographical graphs and disaggregates extrapolated factors to accommodation categories.
+    \item \textbf{Convex Shrinkage and Adaptive Validation Gate:} Shrinks flexible neural corrections toward a frozen persistence-initialized DLinear backbone on the calibration fold, and dynamically selects the temporal--spatial blending weight $w_{\text{time}}^{\text{adapt}} \in [0.7, 1.0]$ on the pre-test validation year to prevent negative spatial transfer.
+    \item \textbf{Operational Consistency Projection and Uncertainty Calibration:} Enforces $\text{LOS} \ge 1.0$ via closed-form arrivals-anchored projection $\Pi_{\mathcal{C}}$ and constructs empirical 90\% residual-based prediction intervals alongside surrogate TreeSHAP explanations.
 \end{enumerate}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/ra_he_dlinear_architecture.png}
-\caption{Kiến trúc tổng thể của khung dự báo RA-HE-DLinear}
-\label{fig:ra_he_dlinear_architecture}
+\includegraphics[width=0.98\textwidth]{figures/section4_architecture.png}
+\caption{End-to-end architecture of RA-HE-DLinear, integrating the regime-aware temporal core, forward-filtered HMM regime conditioning, TRMF cross-country factorization, adaptive validation gating, and operational consistency projection $\Pi_{\mathcal{C}}$.}
+\label{fig:architecture}
 \end{figure}
 
-\subsection{Luồng Dữ Liệu và Quy Trình Dự Báo Đa Tầng}
-Quy trình vận hành từ đầu vào thô đến kết quả dự báo tin cậy cuối cùng trải qua các bước chuẩn hóa nghiêm ngặt:
-\begin{equation}
-    \mathbf{X}_{1:t} \xrightarrow{\text{Phân rã \& Ngoại sinh}} \left\{ \mathbf{X}_{\text{trend}}, \mathbf{X}_{\text{seasonal}}, \mathbf{X}_{\text{cal}}, \mathbf{X}_{\text{macro}}, \mathbf{Z}_{\text{trmf}} \right\} \xrightarrow{\text{RA-Exo-DLinear}} \hat{\mathbf{Y}}_{\text{raw}} \xrightarrow{\Pi_{\mathcal{C}}} \hat{\mathbf{Y}}_{\text{cons}} \xrightarrow{\text{DCQF}} \left[ \hat{\mathbf{Y}}^{P_{10}}, \hat{\mathbf{Y}}^{P_{90}} \right]
-\end{equation}
-
-\subsection{Ký Hiệu Toán Học và Các Giả Thuyết Nghiên Cứu}
-Bảng \ref{tab:math_notations} tổng hợp các ký hiệu toán học chính được sử dụng xuyên suốt đồ án.
+\subsection{Mathematical Notation}
+Table~\ref{tab:notation} summarizes the key mathematical symbols used throughout this chapter.
 
 \begin{table}[H]
 \centering
-\caption{Bảng quy ước ký hiệu toán học}
-\label{tab:math_notations}
-\begin{tabular}{ll}
+\caption{Summary of Mathematical Notation}
+\label{tab:notation}
+\begin{tabular}{p{3.5cm} p{10.5cm}}
 \toprule
-\textbf{Ký hiệu} & \textbf{Ý nghĩa định nghĩa} \\
+\textbf{Symbol} & \textbf{Description} \\
 \midrule
-$N$ & Số lượng quốc gia hoặc nền kinh tế quan trắc ($N=38$ với Eurostat, $N=203$ với World Bank) \\
-$T$ & Tổng số mốc thời gian quan sát trong tập dữ liệu \\
-$L$ & Chiều dài cửa sổ quan sát lịch sử ($L=24$ tháng đối với dữ liệu tháng) \\
-$H$ & Chân trời dự báo tương lai ($H \in \{3, 6, 12\}$ tháng) \\
-$Y_{\text{arr}, i, t}$ & Số lượt khách du lịch đến quốc gia $i$ tại thời điểm $t$ \\
-$Y_{\text{nig}, i, t}$ & Số đêm lưu trú tại cơ sở lưu trú của quốc gia $i$ tại thời điểm $t$ \\
-$\text{LOS}_{i, t}$ & Thời gian lưu trú trung bình: $\text{LOS}_{i, t} = Y_{\text{nig}, i, t} / Y_{\text{arr}, i, t}$ \\
-$\mathbf{X}_{\text{cal}}$ & Ma trận biến ngoại sinh lịch lễ đã biết trước trong tương lai \\
-$\mathbf{X}_{\text{macro}}$ & Ma trận biến ngoại sinh kinh tế vĩ mô trễ trong quá khứ \\
-$\bm{\pi}_t$ & Vector xác suất hậu nghiệm chế độ thị trường từ HMM tại thời điểm $t$ \\
-$\mathbf{Z}_t, \mathbf{W}$ & Nhân tố tiềm ẩn thời gian và ma trận trọng số không gian của TRMF \\
-$\Pi_{\mathcal{C}}$ & Toán tử chiếu mốc neo bảo đảm ràng buộc kinh tế \\
-$\mathcal{L}_{\text{cons}}$ & Hàm mất mát phạt vi phạm ràng buộc liên kết \\
+$Y_{i,t}^{\text{arr}}, Y_{i,t}^{\text{nig}}$ & Observed tourist arrivals and overnight stays for entity $i$ at time $t$ \\
+$\text{LOS}_{i,t}$ & Average Length of Stay, defined as $Y_{i,t}^{\text{nig}} / Y_{i,t}^{\text{arr}}$ \\
+$L, H$ & Lookback window length ($24$ months / $4$ years) and forecast horizon ($12$ months / $1$ year) \\
+$K_{\text{ma}}$ & Centered moving-average decomposition kernel size ($K_{\text{ma}} = 13$) \\
+$\mathbf{u}_t, \hat{s}_o, \mathbf{e}_r$ & Macro-regime indicators, causal argmax HMM state $\hat{s}_o \in \{0,1,2\}$, and embedding $\mathbf{e}_r \in \mathbb{R}^8$ \\
+$\mathbf{X}^{\text{past}}, \mathbf{x}^{\text{fut}}$ & Historical macroeconomic window and deterministic future calendar features \\
+$\mathbf{S}_{\text{base}, k}$ & Training monthly median baseline scale for target $k \in \{\text{arr}, \text{nig}\}$ \\
+$R, \mathcal{L}$ & TRMF latent rank ($R=4$) and autoregressive lag set ($\{1,2,12\}$ monthly; $\{1,2\}$ annual) \\
+$w_{\text{dlin},k}, w_{\text{exo},k}, w_{\text{core},k}$ & Convex shrinkage weights in simplex $\Delta^2$ optimized on the calibration fold \\
+$w_{\text{time}}^{\text{adapt}}$ & Validation-selected temporal--spatial blending weight in $[0.7, 1.0]$ \\
+$\Pi_{\mathcal{C}}$ & Arrivals-anchored operational consistency safety floor operator \\
+$\hat{Q}_{1-\alpha, k}$ & Empirical residual order-statistic quantile at nominal level $1-\alpha = 0.90$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent \textbf{Các giả thuyết nghiên cứu chính:}
-\begin{itemize}
-    \item \textbf{Giả thuyết H1 (Tính thích ứng chế độ):} Việc điều biến nhánh xu thế tuyến tính bằng cơ chế FiLM phụ thuộc vào trạng thái HMM sẽ làm giảm đáng kể sai số dự báo trong các giai đoạn đứt gãy cấu trúc so với mô hình tuyến tính tĩnh.
-    \item \textbf{Giả thuyết H2 (Hiệu ứng lan tỏa liên quốc gia):} Việc bổ sung biểu diễn nhân tố tiềm ẩn TRMF cho phép mô hình khai thác hiệu quả các dao động chung khu vực, cải thiện độ chính xác dự báo so với tiếp cận dự báo độc lập từng quốc gia.
-    \item \textbf{Giả thuyết H3 (Tính nhất quán miền):} Việc áp dụng toán tử chiếu mốc neo $\Pi_{\mathcal{C}}$ bảo đảm loại bỏ hoàn toàn vi phạm vật lý mà không làm méo mó phân phối hoặc suy giảm độ chính xác tổng thể.
-\end{itemize}
+\section{Core Forecasting Components}
+\label{sec:core_components}
 
-\section{Phương Pháp Nghiên Cứu Đề Xuất (Proposed Approaches)}
-\label{sec:proposed_approaches}
+\subsection{Forward-Filtered Gaussian HMM State Conditioning}
+To infer latent market regimes without future data leakage, we fit a three-state ($K=3$) Gaussian HMM strictly on the training partition ($t \le \text{train\_end}$) using three aggregate macroeconomic regime indicators $\mathbf{u}_t$: aggregate year-over-year (YoY) arrivals growth, the Oxford COVID-19 Government Response Stringency Index \cite{hale2021oxford}, and Eurostat accommodation HICP inflation. All indicators are standardized using sample means and standard deviations computed solely over the training horizon. Missing covariate values are imputed causally via within-series forward-fill followed by training-period destination medians.
 
-\subsection{Động Cơ Chuỗi Thời Gian RA-Exo-DLinear}
-\label{subsec:ra_exo_dlinear}
-Động cơ thời gian cốt lõi của hệ thống mở rộng kiến trúc DLinear cổ điển theo hướng tích hợp đa thành phần biến đổi học được:
+HMM parameters $(\mathbf{A}, \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k, \boldsymbol{\pi})$ remain fixed after training. At each forecast origin $o$, filtered state probabilities are updated causally without backward smoothing:
+\begin{equation}
+    \alpha_t^{(o)}(k) \propto p\big(\mathbf{u}_t^{(o)} \mid S_t = k\big) \sum_{j=0}^{K-1} \alpha_{t-1}^{(o)}(j) A_{j,k}.
+    \label{eq:hmm_forward}
+\end{equation}
+The discrete maximum-a-posteriori state $\hat{s}_o = \operatorname*{arg\,max}_{k} \alpha_o^{(o)}(k) \in \{0, 1, 2\}$ is held constant across the subsequent $H$-step forecast block and indexes a learned regime embedding $\mathbf{e}_r = \mathbf{E}_{\hat{s}_o, :} \in \mathbb{R}^{8}$.
 
-\subsubsection{Phân Rã Chuỗi Đa Kênh Bằng Bộ Lọc Trung Bình Trượt}
-Chuỗi quan trắc lịch sử độ dài $L$ của biến mục tiêu (lượt khách hoặc số đêm) được phân rã thành hai thành phần cơ sở:
+\subsection{Linear Decomposition and Soft Mixture-of-Linear-Experts (Soft-MoE)}
+Each target series $k \in \{\text{arr}, \text{nig}\}$ is decomposed using a centered moving average of width $K_{\text{ma}} = 13$ \cite{zeng2023dlinear}, with $(K_{\text{ma}}-1)/2 = 6$ boundary steps padded by edge replication on both ends:
+\begin{equation}
+    \mathbf{X}_{\text{trend}, k} = \operatorname{AvgPool}(\mathbf{X}_k, K_{\text{ma}}), \qquad \mathbf{X}_{\text{seasonal}, k} = \mathbf{X}_k - \mathbf{X}_{\text{trend}, k}.
+\end{equation}
+The baseline linear projection matrices $\mathbf{W}_T^{(0)}, \mathbf{W}_S \in \mathbb{R}^{H \times L}$ are initialized to persistence and seasonal-lag replication, respectively. To allow regime-dependent trend adjustments without destabilizing tranquil periods, we formulate a \textbf{Soft-MoE} trend module \cite{jacobs1991adaptive}. Around the tranquil baseline expert $\mathbf{z}_{T,k}^{(0)} = \mathbf{W}_T^{(0)} \mathbf{X}_{\text{trend}, k}$, additional non-tranquil experts ($j \in \{1, \dots, K-1\}$) compute bounded multiplicative adjustments:
+\begin{equation}
+    \mathbf{z}_{T,k}^{(j)} = \mathbf{z}_{T,k}^{(0)} + \alpha_{\text{trend}, k} \tanh\!\left(\mathbf{W}_T^{(j)} \mathbf{X}_{\text{trend}, k} + \mathbf{b}_T^{(j)}\right) \odot \mathbf{z}_{T,k}^{(0)}.
+    \label{eq:expert_j}
+\end{equation}
+A context router $\mathbf{p} = \operatorname{Softmax}(\mathbf{W}_{\text{router}} \mathbf{e}_r + \mathbf{b}_{\text{router}}) \in \Delta^{K-2}$ and a shock gate $g_r = \sigma(\mathbf{w}_g^T \mathbf{e}_r + b_g) \cdot \mathbb{I}(\hat{s}_o \ne 0)$ blend the tranquil and regime-adjusted trend projections:
+\begin{equation}
+    f_{\text{trend}, k} = (1 - g_r)\mathbf{z}_{T,k}^{(0)} + g_r \sum_{j=1}^{K-1} p_j \mathbf{z}_{T,k}^{(j)}.
+    \label{eq:moe_trend}
+\end{equation}
+Initializing $b_g = \operatorname{logit}(g_0) = -3.0$ anchors the initial gate at $g_r \approx 0.047$, preserving the unperturbed persistence baseline during tranquil regimes ($\hat{s}_o = 0$) while permitting smooth adjustments when $\hat{s}_o \ne 0$.
+
+Deterministic future calendar features $\mathbf{x}^{\text{fut}}_h$ (e.g., month harmonics, Easter/holiday indicators, peak-season flags) and historical macroeconomic windows $\mathbf{X}^{\text{past}}$ generate bounded additive adjustments:
 \begin{align}
-    \mathbf{X}_{\text{trend}} &= \text{AvgPool}(\text{Pad}(\mathbf{X}, k_{\text{ma}})) \in \mathbb{R}^{L} \\
-    \mathbf{X}_{\text{seasonal}} &= \mathbf{X} - \mathbf{X}_{\text{trend}} \in \mathbb{R}^{L}
+    \delta_{\text{fut}, k, h} &= \alpha_{\text{fut}, k} \tanh\!\left(\mathbf{w}_{F,k}^T \mathbf{x}^{\text{fut}}_h + b_{F,k}\right), \\
+    \boldsymbol{\delta}_{\text{past}, k} &= \alpha_{\text{past}, k} \tanh\!\left(\mathbf{W}_{P,k} \operatorname{vec}(\mathbf{X}^{\text{past}}) + \mathbf{b}_{P,k}\right).
 \end{align}
-
-\subsubsection{Cơ Chế FiLM Điều Biến Nhánh Xu Thế Theo Trạng Thái HMM}
-Đối với nhánh xu thế, thay vì sử dụng ánh xạ affine cố định, mô hình tính toán các tham số điều biến động $\bm{\gamma} \in \mathbb{R}^H$ và $\bm{\beta} \in \mathbb{R}^H$ từ vector xác suất trạng thái thị trường $\bm{\pi}_t \in \mathbb{R}^K$:
-\begin{align}
-    \bm{\gamma}(\bm{\pi}_t) &= \mathbf{W}_{\gamma} \bm{\pi}_t + \mathbf{b}_{\gamma} \\
-    \bm{\beta}(\bm{\pi}_t)  &= \mathbf{W}_{\beta} \bm{\pi}_t + \mathbf{b}_{\beta}
-\end{align}
-Dự báo nhánh xu thế ban đầu được tạo ra bởi ma trận trọng số $\mathbf{W}_{\text{trend}} \in \mathbb{R}^{H \times L}$, sau đó được điều biến bởi FiLM:
+Scaled by the training monthly median baseline $\mathbf{S}_{\text{base}, k}$, the temporal core forecast is:
 \begin{equation}
-    \hat{\mathbf{Y}}_{\text{trend}} = \bm{\gamma}(\bm{\pi}_t) \odot \left( \mathbf{W}_{\text{trend}} \mathbf{X}_{\text{trend}} \right) + \bm{\beta}(\bm{\pi}_t) + \mathbf{b}_{\text{trend}}
-\end{equation}
-Cơ chế này cho phép mô hình: khi thị trường bước vào trạng thái khủng hoảng ($P(s_t = \text{Crisis}) \approx 1$), $\bm{\gamma}$ tự động giảm xuống dưới $1{,}0$ và $\bm{\beta} < 0$ để làm phẳng độ dốc xu thế tăng trưởng quá khứ, ngăn ngừa việc dự báo quá lạc quan.
-
-\subsubsection{Nhánh Mùa Vụ và Các Nhánh Ngoại Sinh Học Được}
-\begin{itemize}
-    \item \textbf{Nhánh mùa vụ:} Duy trì ánh xạ tuyến tính trực tiếp để bảo toàn các chu kỳ dao động định kỳ:
-    \begin{equation}
-        \hat{\mathbf{Y}}_{\text{seasonal}} = \mathbf{W}_{\text{seasonal}} \mathbf{X}_{\text{seasonal}} + \mathbf{b}_{\text{seasonal}}
-    \end{equation}
-    \item \textbf{Nhánh biến ngoại sinh lịch lễ đã biết trước:} Tiếp nhận ma trận biến lịch lễ trong tương lai $\mathbf{X}_{\text{cal}} \in \mathbb{R}^{H \times d_{\text{cal}}}$ (số ngày lễ, số ngày cuối tuần trong $H$ tháng tới):
-    \begin{equation}
-        \hat{\mathbf{Y}}_{\text{cal}} = \sum_{j=1}^{d_{\text{cal}}} \mathbf{w}_{\text{cal}, j} \odot \mathbf{X}_{\text{cal}, :, j} + \mathbf{b}_{\text{cal}}
-    \end{equation}
-    \item \textbf{Nhánh biến kinh tế vĩ mô trễ:} Tiếp nhận biến kinh tế trễ trong quá khứ $\mathbf{X}_{\text{macro}} \in \mathbb{R}^{L \times d_{\text{macro}}}$:
-    \begin{equation}
-        \hat{\mathbf{Y}}_{\text{macro}} = \mathbf{W}_{\text{macro}} \text{vec}(\mathbf{X}_{\text{macro}}) + \mathbf{b}_{\text{macro}}
-    \end{equation}
-    \item \textbf{Nhánh nhân tố liên quốc gia TRMF:} Tiếp nhận vector nhúng không gian $\mathbf{w}_i \in \mathbb{R}^r$ và dự báo nhân tố tiềm ẩn tương lai $\hat{\mathbf{Z}}_{t+1:t+H} \in \mathbb{R}^{H \times r}$:
-    \begin{equation}
-        \hat{\mathbf{Y}}_{\text{trmf}} = \hat{\mathbf{Z}}_{t+1:t+H} \mathbf{w}_i
-    \end{equation}
-\end{itemize}
-
-Dự báo thô tổng hợp của mô hình là tổng tuyến tính của toàn bộ các nhánh:
-\begin{equation}
-    \hat{\mathbf{Y}}_{\text{raw}} = \hat{\mathbf{Y}}_{\text{trend}} + \hat{\mathbf{Y}}_{\text{seasonal}} + \hat{\mathbf{Y}}_{\text{cal}} + \hat{\mathbf{Y}}_{\text{macro}} + \hat{\mathbf{Y}}_{\text{trmf}}
+    \hat{\mathbf{Y}}_{\text{core}, k} = \operatorname{ReLU}\!\Big(f_{\text{trend}, k} + \mathbf{W}_S \mathbf{X}_{\text{seasonal}, k} + \mathbf{S}_{\text{base}, k} \odot (\boldsymbol{\delta}_{\text{fut}, k} + \boldsymbol{\delta}_{\text{past}, k})\Big).
+    \label{eq:temporal_core}
 \end{equation}
 
-\subsection{Toán Tử Chiếu Mốc Neo Ràng Buộc Kinh Tế $\Pi_{\mathcal{C}}$}
-\label{subsec:projection_operator}
-Sau khi thu được cặp dự báo thô $\hat{\mathbf{Y}}_{\text{raw}} = [\hat{Y}_{\text{arr}}, \hat{Y}_{\text{nig}}]^\top$, mô hình áp dụng toán tử chiếu mốc neo để bảo đảm hai cấp độ ràng buộc nghiệp vụ:
-
-\subsubsection{Cấp Độ 1: Bảo Đảm Cận Vật Lý Không Thể Phá Vỡ}
-Theo định nghĩa, số đêm lưu trú phải luôn lớn hơn hoặc bằng số lượt khách: $\hat{Y}_{\text{nig}} \ge \hat{Y}_{\text{arr}}$. Vì lượt khách được kiểm đếm với độ chính xác cao tại cửa khẩu, ta giữ $\hat{Y}_{\text{arr}}$ làm mốc neo chuẩn và thực hiện phép chiếu cận dưới lên số đêm lưu trú:
+\subsection{Cross-Country Factorization (TRMF), Convex Shrinkage, and Adaptive Gating}
+\textbf{Spatial TRMF Module.} To model cross-country demand co-movement, normalized country-level matrices $\widetilde{\mathbf{Y}}_k$ are factorized via TRMF \cite{yu2016trmf} with rank $R=4$ and lag set $\mathcal{L} = \{1, 2, 12\}$ (monthly) or $\{1, 2\}$ (annual):
 \begin{equation}
-    \hat{Y}_{\text{nig}}^{(1)} = \max\left( \hat{Y}_{\text{nig}}, \; \hat{Y}_{\text{arr}} \right)
+    \min_{\mathbf{W}_k, \mathbf{X}_k, \boldsymbol{\Theta}_k} \|\widetilde{\mathbf{Y}}_k - \mathbf{W}_k \mathbf{X}_k^T\|_F^2 + \lambda_w \|\mathbf{W}_k\|_F^2 + \lambda_x \mathcal{R}_{\text{AR}}(\mathbf{X}_k, \boldsymbol{\Theta}_k).
+    \label{eq:trmf_obj}
 \end{equation}
-Công thức giải tích đơn giản này bảo đảm triệt để rằng sau phép chiếu, tỷ lệ vi phạm vật lý luôn bằng chính xác $0\%$.
+The solver alternates ridge updates for country loadings and latent factors, fits clipped ridge AR coefficients, and applies forecast damping of $0.96$. Extrapolated factors are rescaled and disaggregated into accommodation categories using historical training shares to produce $\hat{\mathbf{Y}}_{\text{spatial}}$.
 
-\subsubsection{Cấp Độ 2: Bảo Đảm Tính Nhất Quán Theo Dải Kinh Tế Lịch Sử}
-Mỗi quốc gia có đặc thù du lịch riêng: các quốc gia du lịch biển đảo (như Hy Lạp, Tây Ban Nha, Croatia) có thời gian lưu trú trung bình dài ($\text{LOS} \in [3{,}0, 6{,}5]$), trong khi các quốc gia du lịch công vụ hoặc trung chuyển ngắn ngày (như Luxembourg, Bỉ) có $\text{LOS} \in [1{,}2, 2{,}5]$.
-
-Dựa trên dữ liệu lịch sử trong cửa sổ huấn luyện của quốc gia $i$, ta xác định dải phân vị kinh tế thực nghiệm của tỷ lệ lưu trú: $[r_{\min, i}, r_{\max, i}] = [Q_{0{,}05}(\text{LOS}_i), Q_{0{,}95}(\text{LOS}_i)]$. Khi đó, dự báo số đêm lưu trú được chiếu nhẹ vào dải phân vị kinh tế:
+\textbf{Convex Shrinkage Combination.} Grounded in forecast combination theory \cite{bates1969combination}, the temporal forecast shrinks flexible neural corrections toward the low-variance frozen backbone:
 \begin{equation}
-    \hat{Y}_{\text{nig}}^{(2)} = \text{clip}\left( \hat{Y}_{\text{nig}}^{(1)}, \; r_{\min, i} \cdot \hat{Y}_{\text{arr}}, \; r_{\max, i} \cdot \hat{Y}_{\text{arr}} \right)
+    \hat{\mathbf{Y}}_{\text{temporal}, k} = w_{\text{dlin}, k} \hat{\mathbf{Y}}_{\text{dlin}, k} + w_{\text{exo}, k} \hat{\mathbf{Y}}_{\text{exo}, k} + w_{\text{core}, k} \hat{\mathbf{Y}}_{\text{core}, k},
+    \label{eq:convex_shrinkage}
 \end{equation}
+where $(w_{\text{dlin}, k}, w_{\text{exo}, k}, w_{\text{core}, k}) \in \Delta^2$ are selected via grid search on the calibration fold to minimize empirical WAPE.
 
-\subsubsection{Hàm Mất Mát Phạt Ràng Buộc Liên Kết ($\mathcal{L}_{\text{cons}}$)}
-Để mô hình nơ-ron chủ động học được cấu trúc tương quan này ngay trong quá trình lan truyền ngược mà không chỉ phụ thuộc vào phép chiếu hậu kỳ, ta bổ sung số hạng phạt vi phạm liên kết vào hàm mất mát huấn luyện:
+\textbf{Adaptive Validation Gate.} Temporal and spatial forecasts are blended via:
 \begin{equation}
-    \mathcal{L}_{\text{cons}} = \frac{1}{H} \sum_{h=1}^H \text{ReLU}\left( \hat{Y}_{\text{arr}, t+h} - \hat{Y}_{\text{nig}, t+h} \right)^2 + \lambda_{\text{band}} \left[ \text{ReLU}\left( r_{\min} \hat{Y}_{\text{arr}} - \hat{Y}_{\text{nig}} \right)^2 + \text{ReLU}\left( \hat{Y}_{\text{nig}} - r_{\max} \hat{Y}_{\text{arr}} \right)^2 \right]
+    \hat{\mathbf{Y}}_{\text{fused}} = w_{\text{time}}^{\text{adapt}} \hat{\mathbf{Y}}_{\text{temporal}} + (1 - w_{\text{time}}^{\text{adapt}}) \hat{\mathbf{Y}}_{\text{spatial}}.
 \end{equation}
-
-\subsection{Lượng Hóa Độ Bất Định Bằng Deep Conformal Quantile Forecasting}
-\label{subsec:conformal_prediction}
-Để cung cấp dải dự báo tin cậy $[P_{10}, P_{90}]$, kiến trúc đầu ra của mô hình dự báo đồng thời ba giá trị phân vị $\hat{q}_{\tau}$ với $\tau \in \{0{,}10, \; 0{,}50, \; 0{,}90\}$ thông qua hàm mất mát Pinball Loss (Quantile Loss):
+Candidate weights $w_{\text{time}} \in [0.7, 1.0]$ are evaluated exclusively on the pre-test validation year (strictly prior to calibration and testing). The lower bound $w_{\text{time}} \ge 0.7$ retains at least 70\% temporal weight. If no spatial blend improves validation WAPE over the pure temporal forecast by at least $\epsilon = 10^{-5}$, the gate falls back to $w_{\text{time}}^{\text{adapt}} = 1.0$:
 \begin{equation}
-    \mathcal{L}_{\text{pinball}}(y, \hat{q}_\tau) = \max\left( \tau (y - \hat{q}_\tau), \; (1 - \tau) (\hat{q}_\tau - y) \right)
+    w_{\text{time}}^{\text{adapt}} = \begin{cases}
+        \hat{w}, & \text{if } \mathcal{L}_{\text{val}}(\hat{w}) < \mathcal{L}_{\text{val}}(1.0) - \epsilon, \\
+        1.0, & \text{otherwise.}
+    \end{cases}
+    \label{eq:adaptive_gate}
 \end{equation}
 
-Sau đó, trên tập dữ liệu hiệu chuẩn gồm $M$ mẫu độc lập $\mathcal{D}_{\text{cal}} = \{(\mathbf{x}_m, y_m)\}_{m=1}^M$, ta tính toán điểm không tương đồng Conformal (\textit{conformity score}) cho từng mẫu:
+\subsection{Operational Consistency and Empirical Residual-Based Uncertainty}
+\textbf{Coupled Training Loss and Projection $\Pi_{\mathcal{C}}$.} During training, a coupled normalized loss penalizes joint predictions violating $\text{LOS} < 1.0$ with fixed weight $\lambda_{\text{cons}} = 0.2$:
 \begin{equation}
-    s_m = \max\left( \hat{q}_{0{,}10}(\mathbf{x}_m) - y_m, \; y_m - \hat{q}_{0{,}90}(\mathbf{x}_m) \right)
+    \mathcal{L}_{\text{total}} = \sum_{k \in \{\text{arr}, \text{nig}\}} \left\|\frac{\hat{\mathbf{Y}}_k - \mathbf{Y}_k}{\mathbf{S}_{\text{base}, k}}\right\|_2^2 + \lambda_{\text{cons}} \left\|\frac{\operatorname{ReLU}(\hat{\mathbf{Y}}_{\text{arr}} - \hat{\mathbf{Y}}_{\text{nig}})}{\mathbf{S}_{\text{base}, \text{arr}}}\right\|_2^2.
+    \label{eq:coupled_loss}
 \end{equation}
-Gọi $\hat{s}_{1-\alpha}$ là giá trị phân vị bậc $\lceil (M + 1)(1 - \alpha) \rceil / M$ của tập hợp điểm sai số $\{s_m\}_{m=1}^M$. Khi đó, khoảng dự báo Conformal hiệu chỉnh cho mẫu thử nghiệm mới $\mathbf{x}_{\text{test}}$ được xác lập bởi:
+At inference, the closed-form arrivals-anchored operational safety floor operator $\Pi_{\mathcal{C}}$ guarantees strict adherence to $\text{LOS} \ge 1.0$ on establishment-based accommodation point forecasts:
 \begin{equation}
-    \hat{C}_{1-\alpha}(\mathbf{x}_{\text{test}}) = \left[ \hat{q}_{0{,}10}(\mathbf{x}_{\text{test}}) - \hat{s}_{1-\alpha}, \; \hat{q}_{0{,}90}(\mathbf{x}_{\text{test}}) + \hat{s}_{1-\alpha} \right]
-\end{equation}
-Định lý Conformal Prediction bảo đảm rằng:
-\begin{equation}
-    P\left( Y_{\text{test}} \in \hat{C}_{1-\alpha}(\mathbf{x}_{\text{test}}) \right) \ge 1 - \alpha
+    \Pi_{\mathcal{C}}(\hat{Y}_{\text{arr}}, \hat{Y}_{\text{nig}}) = \Big(\hat{Y}_{\text{arr}}, \; \max(\hat{Y}_{\text{nig}}, \, \hat{Y}_{\text{arr}} \times 1.0)\Big).
+    \label{eq:projection}
 \end{equation}
 
-\subsection{Thuật Toán Tối Ưu Hóa Liên Hợp (Coupled Optimizer)}
-\label{subsec:coupled_optimizer}
-Quá trình huấn luyện toàn bộ hệ thống được thực hiện liên hợp thông qua thuật toán được trình bày chi tiết trong Khối Thuật toán \ref{alg:coupled_optimizer}.
+\textbf{Empirical Residual-Based Prediction Intervals.} Following split-conformal quantile construction \cite{vovk2005algorithmic,barber2023conformal}, absolute residuals $s_{i,k} = |y_{i,k} - \hat{Y}_{i,k}^*|$ are collected on the calibration fold ($N_{\text{cal}} \ge 190$ across all partitions). For nominal coverage $1 - \alpha = 0.90$, the order-statistic rank is $r = \lceil (N_{\text{cal}}+1)(1-\alpha) \rceil$ and $\hat{Q}_{1-\alpha, k} = s_{(r)}$, yielding:
+\begin{equation}
+    \hat{\mathcal{I}}_{1-\alpha, k} = \Big[\max\!\big(0, \hat{Y}_k^* - \hat{Q}_{1-\alpha, k}\big), \; \hat{Y}_k^* + \hat{Q}_{1-\alpha, k}\Big].
+\end{equation}
+Because the same calibration fold also selects the convex shrinkage weights in Equation~\eqref{eq:convex_shrinkage}, the predictor is not independent of the calibration residuals; consequently, formal split-conformal finite-sample coverage guarantees do not directly apply, and empirical coverage is reported descriptively across regimes.
+
+\subsection{End-to-End Training and Inference Algorithm}
+Algorithm~\ref{alg:ra_he_dlinear} summarizes the complete leakage-free training, calibration, and inference procedure of RA-HE-DLinear.
 
 \begin{algorithm}[H]
-\caption{Thuật toán huấn luyện liên hợp RA-HE-DLinear (Coupled Optimizer)}
-\label{alg:coupled_optimizer}
+\caption{RA-HE-DLinear Chronological Training, Gating, and Inference}
+\label{alg:ra_he_dlinear}
 \begin{algorithmic}[1]
-\REQUIRE Bảng dữ liệu chuỗi thời gian đa quốc gia $\mathbf{Y}$, biến ngoại sinh lịch lễ $\mathbf{X}_{\text{cal}}$, biến vĩ mô $\mathbf{X}_{\text{macro}}$, độ dài lịch sử $L$, chân trời $H$, tốc độ học $\eta$, trọng số phạt $\lambda_{\text{cons}}$.
-\ENSURE Các tham số mô hình tối ưu $\bm{\Theta}^*$ và tham số hiệu chuẩn Conformal $\hat{s}_{1-\alpha}$.
-\STATE \textbf{Bước 1: Huấn luyện HMM và TRMF trước}
-\STATE Ước lượng mô hình Markov ẩn 3 trạng thái trên biến động kinh tế $\mathbf{u}_{1:T}$ bằng giải thuật Baum-Welch, thu được vector phân phối xác suất hậu nghiệm $\bm{\pi}_t$.
-\STATE Phân rã ma trận TRMF trên $\mathbf{Y}_{1:T}$ với hạng $r=5$, thu được ma trận không gian $\mathbf{W}$ và chuỗi nhân tố $\mathbf{Z}_{1:T}$.
-\STATE \textbf{Bước 2: Huấn luyện mạng RA-Exo-DLinear}
-\FOR{mỗi epoch $e = 1, 2, \dots, E_{\max}$}
-    \FOR{mỗi mini-batch $(\mathbf{X}_{\text{batch}}, \mathbf{Y}_{\text{batch}})$}
-        \STATE Phân rã xu thế và mùa vụ: $\mathbf{X}_{\text{trend}}, \mathbf{X}_{\text{seasonal}} \leftarrow \text{Decompose}(\mathbf{X}_{\text{batch}})$
-        \STATE Điều biến FiLM nhánh xu thế: $\hat{\mathbf{Y}}_{\text{trend}} \leftarrow \bm{\gamma}(\bm{\pi}_t) \odot (\mathbf{W}_{\text{trend}} \mathbf{X}_{\text{trend}}) + \bm{\beta}(\bm{\pi}_t)$
-        \STATE Tính toán các nhánh: $\hat{\mathbf{Y}}_{\text{seasonal}}, \hat{\mathbf{Y}}_{\text{cal}}, \hat{\mathbf{Y}}_{\text{macro}}, \hat{\mathbf{Y}}_{\text{trmf}}$
-        \STATE Tổng hợp dự báo thô: $\hat{\mathbf{Y}}_{\text{raw}} = \hat{\mathbf{Y}}_{\text{trend}} + \hat{\mathbf{Y}}_{\text{seasonal}} + \hat{\mathbf{Y}}_{\text{cal}} + \hat{\mathbf{Y}}_{\text{macro}} + \hat{\mathbf{Y}}_{\text{trmf}}$
-        \STATE Tính hàm mất mát tổng hợp:
-        \STATE $\quad \mathcal{L}_{\text{total}} = \mathcal{L}_{\text{pinball}}(\mathbf{Y}, \hat{\mathbf{Y}}_{\text{raw}}) + \lambda_{\text{cons}} \mathcal{L}_{\text{cons}}(\hat{\mathbf{Y}}_{\text{raw}})$
-        \STATE Cập nhật trọng số bằng thuật toán AdamW: $\bm{\Theta} \leftarrow \bm{\Theta} - \eta \nabla_{\bm{\Theta}} \mathcal{L}_{\text{total}}$
-    \ENDFOR
+\REQUIRE Training, validation, calibration, and test splits; lookback $L$, horizon $H$, $\lambda_{\text{cons}} = 0.2$, $\alpha = 0.10$.
+\STATE Standardize macro-regime indicators $\mathbf{u}_t$ using training-only statistics; fit 3-state Gaussian HMM on training split.
+\STATE Initialize Frozen DLinear backbone $(\mathbf{W}_T^{(0)}, \mathbf{W}_S)$ to persistence and seasonal-lag replication.
+\STATE Train Exogenous DLinear and Soft-MoE temporal core on training split via AdamW ($\text{lr}=10^{-4}$, 5 epochs) minimizing coupled loss $\mathcal{L}_{\text{total}}$ in Eq.~\eqref{eq:coupled_loss}.
+\STATE Fit TRMF ($R=4$) on normalized training country matrices; extrapolate latent factors with damping $0.96$ and disaggregate to categories via historical shares.
+\STATE Optimize convex shrinkage weights $(w_{\text{dlin},k}, w_{\text{exo},k}, w_{\text{core},k}) \in \Delta^2$ on calibration fold to minimize WAPE.
+\STATE Select $w_{\text{time}}^{\text{adapt}} \in [0.7, 1.0]$ on pre-test validation year using the fallback rule in Eq.~\eqref{eq:adaptive_gate}.
+\STATE Compute calibration residuals $s_{i,k} = |y_{i,k} - \hat{Y}_{i,k}^*|$ after projection $\Pi_{\mathcal{C}}$ and extract empirical quantile $\hat{Q}_{1-\alpha, k}$.
+\FOR{each test forecast origin $o$}
+    \STATE Run causal forward HMM filtering Eq.~\eqref{eq:hmm_forward} to obtain $\hat{s}_o$ and embedding $\mathbf{e}_r$.
+    \STATE Compute temporal, spatial, and fused forecasts $\hat{\mathbf{Y}}_{\text{fused}}$.
+    \STATE Apply operational projection $\hat{\mathbf{Y}}^* = \Pi_{\mathcal{C}}(\hat{\mathbf{Y}}_{\text{fused}})$ and output intervals $\hat{\mathcal{I}}_{1-\alpha, k}$.
 \ENDFOR
-\STATE \textbf{Bước 3: Hiệu chuẩn Conformal Prediction}
-\STATE Tính toán điểm không tương đồng $\{s_m\}_{m=1}^M$ trên tập hiệu chuẩn $\mathcal{D}_{\text{cal}}$.
-\STATE Xác định ngưỡng phân vị $\hat{s}_{1-\alpha} \leftarrow \text{Quantile}(\{s_m\}, 1 - \alpha)$.
-\RETURN Mô hình tối ưu $\bm{\Theta}^*$ và ngưỡng $\hat{s}_{1-\alpha}$.
 \end{algorithmic}
 \end{algorithm}
+
+\section{Model Interpretation and Sensitivity Diagnostics}
+\label{sec:interpretation_method}
+To audit how calendar periodicity, trend momentum, and macroeconomic signals shape predictions, we fit CatBoost surrogate regressors \cite{dorogush2018catboost} to the log-transformed outputs of the fused, projected RA-HE-DLinear model using 2022--2023 forecasts for surrogate training and 2024--2026 forecasts for held-out fidelity evaluation. TreeSHAP \cite{lundberg2020treeshap} decomposes surrogate predictions into additive feature contributions in log-output units. Complementing surrogate attribution, we perform direct model sensitivity interventions by perturbing historical accommodation HICP levels by $\pm 5\%$ and $+10\%$ while holding all other covariates, HMM states, and fusion weights fixed, directly measuring the forecaster's internal price-shock response.
+
+\section{RegiTour Operational Decision Support Platform}
+\label{sec:regitour_platform}
+Beyond offline experimentation, we engineered \textbf{RegiTour}, a modular software platform that operationalizes RA-HE-DLinear for destination planners and hospitality analysts:
+\begin{itemize}
+    \item \textbf{Unified Command-Line Interface (\texttt{cli.py}):} Provides reproducible commands for capacity planning (\texttt{plan}), hospitality staffing estimation (\texttt{staffing}), macroeconomic stress testing (\texttt{stress}), automated executive report generation (\texttt{report}), and model/data verification (\texttt{audit}).
+    \item \textbf{Enterprise REST Microservice (FastAPI):} Exposes forecasting, staffing, and stress-testing engines via documented OpenAPI/Swagger endpoints for integration into external booking or DMO software stacks.
+    \item \textbf{Interactive DSS Dashboard (\texttt{dashboard/app.py}):} A Streamlit web application enabling analysts to inspect destination trajectories, empirical 90\% prediction bands, accommodation-type breakdowns, LOS compliance checks, and interactive HICP/stringency stress scenarios.
+\end{itemize}
